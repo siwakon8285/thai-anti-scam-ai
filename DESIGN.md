@@ -1,6 +1,6 @@
 # DESIGN — Thai Rule-based Anti-Scam AI
 
-> สถาปัตยกรรม แผนพัฒนา และหลักฐานการทดลองของโครงการ `thai-anti-scam-ai` อัปเดตสถานะ 1 ธันวาคม 2569 (2026-12-01)
+> สถาปัตยกรรม แผนพัฒนา และหลักฐานการทดลองของโครงการ `thai-anti-scam-ai` อัปเดตสถานะ 2 ธันวาคม 2569 (2026-12-02)
 
 ## Development Progress
 
@@ -24,11 +24,12 @@
 - [x] TASK-017 — `research/pybot-capability-gap` — ศึกษาช่องว่าง PyBot และออกแบบ Session [H-070](#h-070--featv01-session-memory--task-018-r1)
 - [x] TASK-018 — `feat/v0.1-session-memory` — Name Memory ผ่าน Session API [Owner Gate, CI และ Merge](#task-018--หลักฐานจาก-owner)
 - [x] TASK-019 — `docs/markdown-cleanup` — จัดระเบียบ Markdown และคู่มือติดตั้ง Python [Owner Gate, CI และ Merge](#task-019--หลักฐานจาก-owner)
-- [ ] TASK-020 — `feat/v0.1-session-terminal-integration` — เชื่อม Session กับ Terminal Chat [พร้อมตรวจ Owner Final Gate](#h-082--featv01-session-terminal-integration--task-020-r4)
+- [ ] TASK-020 — `feat/v0.1-session-terminal-integration` — เชื่อม Session กับ Terminal Chat · Owner ยืนยัน Commit แล้ว · รอผล Final Gate และหลักฐาน Merge [ผล R4](#h-082--featv01-session-terminal-integration--task-020-r4)
+- [ ] TASK-021 — `research/thai-conversational-understanding` — วิจัยภาษาไทยและการเข้าใจบทสนทนา [ผล R1](#h-083--researchthai-conversational-understanding--task-021-r1) · [สัญญา R2](#h-084--researchthai-conversational-understanding--task-021-r2) · [Test-first R3](#h-085--researchthai-conversational-understanding--task-021-r3) · [ผล R4](#h-086--researchthai-conversational-understanding--task-021-r4) · [ผล R5](#h-087--researchthai-conversational-understanding--task-021-r5)
 
 **สถานะระบบ** Name Memory ใช้ผ่าน Terminal Chat และ Python Session API ส่วนข้อความทั่วไปใช้ผลจาก Engine แบบข้อความเดี่ยวผ่าน Session delegation Manual Review ของ TASK-012 ยัง Pending 32/32 รายการ [สถาปัตยกรรมปัจจุบัน](#5-สถาปัตยกรรม-ai-ของเรา) · [รายงาน TASK-012](reports/v0.1-development-evaluation.md)
 
-**งานถัดไป** Owner รัน Full Suite และ Live Suite ใน Clean Clone ของ revision ที่จะส่ง ตรวจ Name Memory, Reset และการแยก Session ตามสัญญา [คำสั่ง Owner Final Gate](docs/v0.1-session-terminal-integration.md#owner-final-gate-จาก-clean-clone)
+**งานถัดไป** Owner ทบทวนผล R5 และข้อเสนอ Context Adapter ที่สร้างบริบทจาก Turn จริง ใช้ candidate worktree สำหรับ Owner Final Gate ของ TASK-021 ส่วน TASK-020 ยังรอหลักฐาน [ผลสำรวจ R5](reports/thai-conversation-refinement-r5.md) · [Source Integrity Gate](AGENTS.md#source-integrity-ก่อน-commit-และ-push)
 
 ## 1. วัตถุประสงค์และขอบเขต
 
@@ -147,21 +148,13 @@ Codex เสนอ Memory ใน V0.1; เอกสารนี้เสนอ�
 
 ### 5.1 Prototype V0.1
 
-```mermaid
-flowchart LR
-    CLI[Terminal Chat] --> Session[transition]
-    App[Python Caller] --> API
-    App --> Session[transition]
-    Session --> Name[Name Memory]
-    Session -->|Delegated| API
-    API --> Normalize[Validation / Normalization]
-    Normalize --> Decide[Candidates / Guards / Decision]
-    Decide --> Result[Response Template / Result]
-```
+ภาพรวมแบ่งเส้นทางที่เชื่อมใช้งานจริงของ Terminal Chat, Session และ Engine ออกจาก Linguistic Analyzer และ Response Planner ที่เรียกแบบ Standalone [แผนภาพระบบใน README](README.md#system-architecture)
 
 Engine ให้ผลซ้ำเมื่อ Input กับชุดกฎตรงกัน `process_text()` คืน Intent เดียวจากแปดประเภท ส่วน `decide()` เปิดผลตัดสินและหลักฐานสำหรับการตรวจย้อนกลับ พฤติกรรม `UNKNOWN` และ `EMPTY_INPUT` ใช้เส้นทางตามสัญญา [Behavioral Specification](docs/v0.1-behavior.md) · [Engine Integration Contract](#54-engine-integration-contract-v01)
 
 ### 5.2 เป้าหมายสถาปัตยกรรมระยะยาว
+
+**Future work · เป้าหมายสถาปัตยกรรมระยะยาว**
 
 ```mermaid
 flowchart TD
@@ -306,6 +299,9 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 | Session และ Name Memory | [Multi-turn Design](docs/v0.1-multi-turn-behavior-design.md) · [Name Memory Research](docs/v0.1-name-memory-research.md) · [Contract R2.1 และ Amendment R5.1](docs/v0.1-name-memory-contract.md) · [ร่าง R2 ที่เก็บเดิม](docs/v0.1-name-memory-contract-r2-draft.md) · [Name Memory Evaluation](docs/v0.1-name-memory-evaluation.md) · [Terminal Integration Contract ที่เสนอ](docs/v0.1-session-terminal-integration.md) |
 | PyBot และการพอร์ต | [PyBot Reference Mapping](docs/pybot-reference-and-design-rationale.md) · [Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) · [Repository Architecture](docs/pybot-repository-architecture.md) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) |
 | หลักฐานประเมิน | [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) · [Engine Integration Report](reports/engine-integration-v0.1.md) · [TASK-012 Development Evaluation](reports/v0.1-development-evaluation.md) |
+| วิจัยความเข้าใจบทสนทนา TASK-021 | [หลักฐานภาษาไทย](docs/thai-conversation-linguistics.md) · [กลไก PyBot](docs/pybot-conversational-mechanisms.md) · [ผลสำรวจ Runtime](reports/thai-conversation-exploratory-r1.md) · [ข้อเสนอและแผน Test-first](docs/thai-conversation-architecture-proposal.md) |
+| สัญญาตัววิเคราะห์ภาษาไทย TASK-021 | [ข้อกำหนด](docs/thai-linguistic-analysis-contract.md) · [ผลคาดหวังก่อน Implement](docs/thai-linguistic-analysis-test-spec.md) · [ข้อชี้แจงสำหรับ executable tests](docs/thai-linguistic-analysis-test-first.md) |
+| ผลทดลองตัววิเคราะห์แบบ standalone | [Analyzer–Planner R4](reports/thai-conversation-standalone-r4.md) |
 
 ## 7. Roadmap ตาม Branch (Adaptive Roadmap)
 
@@ -315,7 +311,7 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 
 เมื่อพัฒนาความสามารถใหม่ ให้ตรวจว่าผู้ใช้ที่ Clone Repository ใหม่ตั้งค่าและใช้งานได้ตาม README บนสภาพแวดล้อมที่ตั้งใจรองรับ ใช้หลักฐานการทดสอบจริงระบุสถานะของแต่ละแพลตฟอร์ม
 
-- [ ] **Context-aware Conversation และ Response Diversity** ศึกษาการตอบรับ ปฏิเสธ เล่าเรื่อง และถามต่อเนื่อง ทดลองอ้างบริบทแบบระบุชนิด แล้วกำหนดเกณฑ์วัดการตอบซ้ำและ Decision Evidence ก่อนขยาย State [ผลประเมิน Name Memory](docs/v0.1-name-memory-evaluation.md#ข้อเสนอด้าน-context-aware-conversation-และ-response-diversity) · [ผลประเมิน Terminal R4](docs/v0.1-session-terminal-integration.md#ผลที่พบผ่าน-terminal-จริง)
+- [ ] **พฤติกรรม Context-aware Conversation และ Response Diversity** ใช้ผลวิจัย TASK-021 ออกแบบคำถามที่ละคำ การตอบรับและปฏิเสธตามบริบท และเกณฑ์วัด Decision Evidence กับการตอบซ้ำ ขอบเขต Implementation รอ Owner อนุมัติ [ข้อเสนอและแผน Test-first](docs/thai-conversation-architecture-proposal.md)
 - [ ] **ประเมิน Session Memory ใน Terminal Chat และตรวจ Clean Clone** ตรวจการสนทนาหลาย Turn, Reset, isolation และ Feedback บน macOS, Linux และ Windows ตามหลักฐานจริง [Acceptance Plan](docs/v0.1-session-terminal-integration.md#test-first-และเกณฑ์-clean-clone)
 - [ ] **การประเมินบทสนทนาและการพอร์ต** ดำเนิน Manual Review ของ TASK-012 และกำหนดเกณฑ์หลาย Turn ก่อนขยายพฤติกรรม ส่วน Native PoC และ Benchmark รอขอบเขตที่อนุมัติ [Evaluation Plan](docs/v0.1-development-evaluation-plan.md) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md)
 - [ ] **Scam Detection และแอปพลิเคชัน** พิจารณาเมื่อพื้นฐานบทสนทนา ภาษาไทย การอธิบายผล และเกณฑ์ทดสอบพร้อมตามที่ Owner อนุมัติ [Conversation Readiness](docs/v0.1-thai-conversation-quality.md#conversation-readiness-ก่อนพิจารณา-scam-detection)
@@ -1245,6 +1241,64 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 - **บทสนทนา 34 Turn** เทียบความหมายที่เขียนไว้ก่อนรัน Intent 6/10, Context 3/9, Memory 13/13 และ fallback เดิม 17/34 มี 10 ครั้งติดกัน ตัวอย่างคำถามอ้างเรื่องเดิม การเล่าเรื่อง และอารมณ์ยังได้ fallback ใช้ PyBot R1 ประกอบข้อเสนอเพื่อศึกษาคำถามละประธาน การตอบรับหรือปฏิเสธตามบริบท และวัดการตอบซ้ำก่อนเพิ่มกฎ [วิธีและผล R4](docs/v0.1-session-terminal-integration.md#การประเมิน-terminal-r4)
 - **Closing Gate** R4 แก้ `README.md`, `DESIGN.md` และเอกสาร Terminal ฉบับเดิม ตรวจด้วย `python3 -B -` Exit 0 ไฟล์นอก Markdown SHA-256 ตรงเดิม 68/68 รวม dataset JSON 6/6 ฉบับร่าง Name Memory ที่ตรึงไว้และประวัติถึง H-081 ตรงทุกไบต์ ตรวจ Python syntax 49/49, Markdown 24 ไฟล์และลิงก์ภายใน 557 จุด, ตัวอย่าง Python 2/2, `bash -n` 6/6 และอ่านตัวอย่าง PowerShell ผล schema v1/v2 จาก PTY ผ่าน 3/3 และกรณีปฏิเสธ schema 4/4 ใช้ข้อมูลสมมติในโฟลเดอร์ชั่วคราวเท่านั้น
 - **งานถัดไป** Owner รัน Test Runner 251 methods และ live suite 4 methods รวม 255 methods ตาม [ขั้นตอน Clean Clone](docs/v0.1-session-terminal-integration.md#owner-final-gate-จาก-clean-clone) Clean Clone, Linux และ Windows ยัง `NOT_TESTED` ผล Full Suite, Remote CI และ Merge ของ TASK-020 ยังรอหลักฐาน Manual Review TASK-012 Pending 32/32
+
+### H-083 — `research/thai-conversational-understanding` / TASK-021-R1
+
+- 2026-12-01 · `DEEP_THAI_CONVERSATIONAL_RESEARCH_READY_FOR_OWNER_REVIEW`
+- ศึกษาขอบเขตคำ การละคำ แง่กริยา หน้าที่สนทนา การอ้างถึง และผู้ถืออารมณ์จากงานภาษาไทยกับแหล่งปฐมภูมิ เปรียบเทียบ PyBot ที่ revision `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e` เลือกแนวหลักฐานเรื่องขอบเขต การพึ่ง Turn ก่อนหน้า และการกรองทางตอบก่อนลดความซ้ำ คงโมเดล commit และการแยก Session ของโครงการ [ภาษาไทย](docs/thai-conversation-linguistics.md) · [PyBot](docs/pybot-conversational-mechanisms.md)
+- เขียนผลคาดหวังก่อนรันและตรึง SHA-256 ชุดสมมติ 63 Turn ใน 38 Session ผ่าน Python Session API สองรอบได้ผลซ้ำ Exit 0 การตีความตรง 14/63 บริบทตรง 7/18 โดยกรณีอ้างเรื่องทั่วไปตรง 0/10 ความจำชื่อตรง 63/63 และพบ generic fallback 49/63 ซ้ำติดกันสูงสุด 5 Turn ชุดนี้กับ TASK-020-R4 ใช้ข้อความและความยาว Session ต่างกัน [วิธีและผลจริง](reports/thai-conversation-exploratory-r1.md)
+- เสนอ clause frames แบบจำกัดกับ lexical alternatives, Dialogue Acts หลายรายการ, context ที่มี Turn provenance และ Response Planner แบบทำซ้ำได้ เริ่มจากการวิเคราะห์แบบอ่านอย่างเดียวและตรึงคู่เทียบก่อนเสนอขยายสัญญา ผู้ทดลองมนุษย์ยังไม่ได้เริ่ม และ Manual Review TASK-012 ยัง Pending 32/32 [ข้อเสนอและ Test-first](docs/thai-conversation-architecture-proposal.md)
+- **ผลตรวจ macOS arm64, Python 3.14.8** `python3 -B -m unittest -q` กับ 20 โมดูลเดิมผ่าน 217/217 ใน 0.510 วินาที `python3 -B -m unittest -q tests.test_terminal_session_integration` ผ่าน 22/22 ใน 0.026 วินาที `./.venv/bin/python -B -m unittest -q tests.terminal_session_live` ผ่าน 4/4 ใน 0.685 วินาที ทุกชุด Exit 0, Failure 0, Error 0, Skip 0 Full Suite ที่ Owner รันคาด 251 methods และ Live แยกอีก 4 methods
+- **Closing Gate** `python3 -B -` Exit 0 ยืนยัน SHA-256 ไฟล์นอก Markdown 68/68 รวม dataset JSON 6/6 ร่าง Name Memory ที่ตรึงไว้และประวัติ H-001–H-082 ตรงทุกไบต์ Python syntax 49/49 ตัวอย่าง README 2/2 และ `bash -n` 7/7 ตรวจ Markdown 28 ไฟล์กับลิงก์ภายใน 595 จุด แก้ `README.md` และ `DESIGN.md` เพิ่มเอกสารวิจัยภาษาไทย กลไก PyBot ข้อเสนอ Architecture และรายงาน Baseline ตาม [แผนที่เอกสาร](#65-แผนที่เอกสาร)
+- **สถานะและงานถัดไป** Owner ยืนยัน Commit ของ TASK-020 แล้ว ส่วน SHA, Final Gate, CI และ Merge รอหลักฐาน Clean Clone และ Linux/Windows ยังไม่มีผลยืนยันครบถ้วน Owner ทบทวนขอบเขตและผลคาดหวังของ R2 ก่อนอนุมัติการเปลี่ยนพฤติกรรม
+
+### H-084 — `research/thai-conversational-understanding` / TASK-021-R2
+
+- 2026-12-01 · `THAI_LINGUISTIC_ANALYSIS_CONTRACT_READY_FOR_TEST_FIRST`
+- เสนอ analyzer แบบอ่านอย่างเดียวด้วย lexical classes, clause grammar, typed frames และหลาย Dialogue Acts แยกจาก Legacy Intent กำหนด raw/NFC spans, การตรวจ candidate ทุกตัว, สิทธิ์อ่าน context และสาเหตุของกรณี unresolved/ambiguous แยก planner กับการเลือก variant เพื่อวัดความเหมาะสมและการซ้ำแยกกัน [สัญญา R2](docs/thai-linguistic-analysis-contract.md)
+- อ่าน PyBot ผ่าน HTTPS ครั้งนี้ 6 ไฟล์ที่ revision `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e` SHA-256 ตรงหลักฐาน R1 ใช้ typed answer shape, reference guard และการกรองถ้อยคำก่อนลดความซ้ำ โดยคง immutable state และการตรวจสิทธิ์และ version ของโครงการ [จุดเปรียบเทียบ](docs/thai-linguistic-analysis-contract.md#9-ขอบเขต-pybot-และจุดตรวจรับ)
+- บันทึกผลคาดหวัง **78 กรณี Mandatory** และลำดับหลาย Turn แยก exploratory, regression และ human evaluation ใช้ synthetic context และมีกรณีตรวจการห้ามเขียน NameFact โดยไม่ได้รับอนุญาต Human evaluation ยังเป็นแผน [Test-first R2](docs/thai-linguistic-analysis-test-spec.md)
+- **ตรวจจริงบน Python 3.14.8 / macOS arm64** `python3 -B -m unittest -q` กับ 20 โมดูลเดิมผ่าน **217/217** ใน 0.511 วินาที `python3 -B -m unittest -q tests.test_terminal_session_integration` ผ่าน **22/22** ใน 0.027 วินาที และ `./.venv/bin/python -B -m unittest -q tests.terminal_session_live` ผ่าน **4/4** ใน 0.641 วินาที ทั้งหมด Exit 0, Failure 0, Error 0, Skip 0. Full Suite ที่ Owner รันคาด 251 methods และ Live แยก 4 methods
+- **Closing Gate** `python3 -B -` Exit 0 ตรวจ SHA-256 ตรงเดิม 68/68 ไฟล์นอก Markdown รวม datasets 6/6 ร่างที่ตรึงและประวัติถึง H-083 ตรงทุกไบต์ ตรวจ Markdown 30 ไฟล์กับลิงก์ภายใน 619 จุด, Python syntax 49/49, ตัวอย่าง README 2/2, `bash -n` 7/7 และทวนช่วงหลักฐานกับ Unicode validation จาก primitives เดิม ตรวจ SHA-256 ของ Expected Results R1 และรันซ้ำ 63 Turn ใน 38 Sessions ได้ Name Memory 63/63, fallback 49/63 และติดกันสูงสุด 5 Turn ตัวตรวจเอกสารรอบแรก Exit 1 เพราะอ่านแถวสามคอลัมน์เป็นคู่ จัดรูปในตัวตรวจแล้วรันผ่าน
+- **ไฟล์รอบนี้** `README.md`, `DESIGN.md`, `docs/thai-linguistic-analysis-contract.md`, `docs/thai-linguistic-analysis-test-spec.md`
+- **สถานะและงานถัดไป** Owner ตรวจรับอายุ context, ขอบเขตการฉาย raw spans, หน้าต่าง variant และ assertions ก่อน Test-first ยังไม่มีหลักฐาน Merge ของ TASK-020, TASK-021 และแผนต่อไปคง unchecked Manual Review TASK-012 Pending 32/32
+
+### H-085 — `research/thai-conversational-understanding` / TASK-021-R3
+
+- 2026-12-01 · `THAI_LINGUISTIC_ANALYSIS_TEST_FIRST_READY_FOR_IMPLEMENTATION`
+- Owner รับสถาปัตยกรรม R2 และกำหนดอายุบริบทหนึ่ง Turn กับหน้าต่างเลือก variant สามคำตอบสำหรับรุ่นนี้ บันทึกชื่อ interface, รูป fixtures, guard seam และความต่างระหว่าง quoted act กับหน้าที่ระดับ Turn ก่อนใช้กับ assertions อายุบริบทแยกจากอายุ NameFact [ข้อชี้แจง R3](docs/thai-linguistic-analysis-test-first.md)
+- แยก Analyzer จาก Planner ด้วย oracle อิสระ ครบ 78 กรณี Mandatory และเพิ่ม 9 กรณี cross-generation, lifecycle, isolation, replay/ชื่อ, supplementary offset, hypothetical achievement, relevant follow-up, unsupported form และ input Planner ผิดรูป ใช้ PyBot R1/R2 ตามหลักฐานเดิมเพื่อออกแบบเทสต์ guard และ context
+- **RED บน Python 3.14.8 / macOS arm64** `python3 -B -m unittest -q tests.test_linguistic_analyzer tests.test_linguistic_response_planner` Exit 1 ตรวจนับด้วย `python3 -B -` ได้ 23 methods จากทั้งชุด, ผ่าน 1 method ตรวจ oracle, แดง 22 methods, เริ่ม 121 subtests และถึงรหัส M01–M78 ครบ ได้ missing implementation 126 รายการ แบ่งจาก Analyzer 84 และ Planner 42 มี assertion failures อื่น 0, unexpected errors 0, skip 0, expectedFailure 0
+- **ตรวจว่า assertion จับข้อผิดพลาดได้** `python3 -B -` Exit 0 ป้อนผลจำลองผิด 7 แบบแยกจาก RED ปกติ ได้ expected assertion failures 10 รายการ ครอบคลุม predicate, negation scope, raw projection, ambiguous referent, candidate เดี่ยวข้าม guard, strategy และ variant ที่เนื้อหาไม่ตรง ตัวตรวจสร้าง immutable context fixtures 13 รูปและ planner fixtures 33 รูปในหน่วยความจำ
+- **Regression เดิม** `python3 -B -m unittest -q` กับ 20 โมดูลเดิมผ่าน 217/217 ใน 0.517 วินาที `python3 -B -m unittest -q tests.test_terminal_session_integration` ผ่าน 22/22 ใน 0.038 วินาที และ `./.venv/bin/python -B -m unittest -q tests.terminal_session_live` ผ่าน 4/4 ใน 0.670 วินาที ทุกชุด Exit 0 Full Suite เมื่อรวมเทสต์ใหม่คาด 274 methods และ Live แยก 4 methods
+- **Closing Gate** `python3 -B -` Exit 0 ตรวจ SHA-256 ของไฟล์นอก Markdown เดิม 68/68 รวม datasets 6/6 สัญญาและ Expected Results R2, frozen documents และประวัติถึง H-084 ตรงทุกไบต์ รัน Baseline R1 ซ้ำ 63 Turn ใน 38 Sessions ได้ Name Memory 63/63, fallback 49/63 และติดกันสูงสุด 5 Turn ตรวจ Markdown 31 ไฟล์กับลิงก์ภายใน 628 จุด, Python syntax 52/52, ตัวอย่าง Python ใน README 2/2 และ `bash -n` 7/7
+- **ไฟล์ R3 และงานถัดไป** เพิ่ม `tests/linguistic_oracle.py`, `tests/test_linguistic_analyzer.py`, `tests/test_linguistic_response_planner.py`, `docs/thai-linguistic-analysis-test-first.md` และอัปเดต `README.md`, `DESIGN.md` R4 เริ่ม implementation แยกจาก Legacy/Session/Terminal แล้วทวน GREEN และ regression เดิม TASK-020 ยังรอหลักฐาน Merge ส่วน Manual Review TASK-012 Pending 32/32
+
+### H-086 — `research/thai-conversational-understanding` / TASK-021-R4
+
+- 2026-12-02 · `THAI_LINGUISTIC_ANALYZER_AND_RESPONSE_PLANNER_READY_FOR_EVALUATION`
+- เพิ่มตัววิเคราะห์ standalone ที่ประกอบ lexical slots และ clause grammar เป็นหลาย Dialogue Acts กับ semantic frames ตรวจ scope และสิทธิ์อ่านทุก candidate ก่อน arbitration และคืน evidence spans แบบ RAW/NFC ใช้ immutable snapshots ของ caller สำหรับ topic, referent และ pending question Planner เลือก strategy จาก Analysis ก่อนเลือก variant ด้วยหน้าต่างสามคำตอบ หลักจาก PyBot R1/R2 ที่นำมาประยุกต์คือแยกการตัดสินหลาย candidate, evidence ของ Turn ก่อนหน้า และคัดถ้อยคำหลัง semantic filtering [สัญญา R2](docs/thai-linguistic-analysis-contract.md)
+- **RED → GREEN** `python3 -B -m unittest -q tests.test_linguistic_analyzer tests.test_linguistic_response_planner tests.test_linguistic_pipeline` จาก R3 ที่มี missing implementation 126 รายการเป็น **27/27 methods, 134/134 subtests** บน macOS arm64 / Python 3.14.8 Analyzer 17/80, Planner 6/41, การทำงานร่วมกัน 4/13 (methods/subtests) ครบ R2 78 กรณีและ R3 เพิ่ม 9 กรณี Runtime รอบต้นพบ 3 assertion failures ด้านคำขอซ้อนและคำเชื่อม และ 5 test errors จากการรับ tuple 4 ค่าเมื่อ helper คืน 5 ค่า แก้เฉพาะการรับค่าของเทสต์เดิมโดยคง assertions และ oracle Pipeline เพิ่มเทสต์พบ 3 failures ด้าน conditional affect, affect เชิงปฏิเสธที่ลงท้ายด้วย «แล้ว» และคำถามชื่อที่มี `?` แก้แล้วผ่านชุดเดิม ทวน negative controls 7 แบบได้ 10 assertion failures ที่คาดและ 0 errors
+- **ผลทดลองจริง** `python3 -B -` Exit 0 ส่ง Analysis จริงเข้า Planner 63 Turn / 38 Sessions สองรอบได้ผลเท่ากัน การตีความหลัก 32/63, Dialogue Act 32/63, เจ้าของชื่อ 8/9, กลยุทธ์ 26/63 และถ้อยคำเหมาะสม 17/63 การขอรายละเอียดที่ตรงโจทย์ 4/18 เมื่อไม่ส่ง context, fallback 29/63 และซ้ำยาวสุด 3 Turn รอบ context สมมติผ่าน 4/4 การสร้าง context จากบทสนทนาจริงยังต้องประเมินหลังมี adapter และผลนี้ไม่เปลี่ยนค่าที่วัดได้ของ Terminal [เกณฑ์ วิธีทำซ้ำ และข้อจำกัด](reports/thai-conversation-standalone-r4.md)
+- **Regression** Existing Regression 217/217, Terminal Integration 22/22 และ Live 4/4, Exit 0 ทุกชุด รัน Baseline R1 บน Production Session API ได้ Name Memory 63/63 และ fallback 49/63 ตามหลักฐานเดิม Linux/Windows และ Owner Full Suite ยัง `NOT_TESTED` Manual Review TASK-012 Pending 32/32
+- **Closing Gate** `python3 -B -` Exit 0 ตรวจ syntax 58 ไฟล์ ตัวอย่าง Python ใน README 3/3 ลิงก์ภายในเอกสารที่แก้ 215 จุด SHA-256 ของ datasets ที่อนุมัติ 6/6 ตรงค่าก่อนงาน ตรึง Behavioral Specification R2 และตรวจ oracle R3 ชุดเดิม SHA-256 จาก checkpoint หลังกลับมาทำงานต่อยืนยันว่า Legacy, Session, Terminal และไฟล์เทสต์เดิมนอกการแก้ helper คงเดิมถึง closing gate
+- **Owner Final Gate** นับ Full Suite 278 methods และ Live แยกอีก 4 methods เพิ่ม 4 methods ของ pipeline จาก R3 ต้องใช้ candidate worktree เพราะเพิ่ม `.py` ใต้ `thai_ai/` และรันซ้ำที่ Checkout หลัง commit ตามนโยบาย Owner [ขั้นตอน Source Integrity](AGENTS.md#source-integrity-ก่อน-commit-และ-push)
+- **ไฟล์ R4** เพิ่ม `thai_ai/_linguistic_types.py`, `thai_ai/_linguistic_context.py`, `thai_ai/_thai_grammar.py`, `thai_ai/linguistic_analyzer.py`, `thai_ai/response_planner.py`, `tests/test_linguistic_pipeline.py` และรายงาน R4 แก้การรับผลของ helper ใน `tests/test_linguistic_analyzer.py` และอัปเดต README กับ DESIGN
+
+### H-087 — `research/thai-conversational-understanding` / TASK-021-R5
+
+- 2026-12-02 · `THAI_LINGUISTIC_ANALYZER_REFINED_READY_FOR_OWNER_REVIEW`
+- แก้ A09 ด้วย grammar สำนวนแก้ชื่อแบบเดียวกับ name slots เดิม ปรับขอบเขตสมมติ เพิ่ม lexical variants ที่จำกัดตำแหน่ง คำถามชี้แจงและการตอบจากอารมณ์หรือเหตุการณ์ที่มีหลักฐาน Planner ยังคัดความหมายก่อนใช้ variant IDs ที่ caller ส่งมา Legacy, Production Session และ Terminal ใช้เส้นทางเดิม [ข้อกำหนดเพิ่ม](docs/thai-linguistic-analysis-r5-amendment.md)
+- **ผลจริง 63 Turn / 38 Sessions** การตีความสารหลัก 32→48, Dialogue Acts 32→48, เจ้าของชื่อ 8→9 จาก 9, กลยุทธ์ 26→43, คำตอบเหมาะสม 17→41 และ fallback 29→13 ข้อความซ้ำยาวสุด 3 Turn เท่าเดิม Context แบบไม่ส่ง snapshot 4→5 จาก 18 และ fixtures 4/4 ชุด Production Name Memory 63/63 ตัวอย่างที่ดีขึ้น 24, คงเดิม 39, ถดถอย 0 ตามเกณฑ์ที่รายงาน [วิธีตรวจและต้นเหตุราย Turn](reports/thai-conversation-refinement-r5.md)
+- **ผลตรวจ macOS arm64 / Python 3.14.8** `python3 -B -m unittest -q` กับชุด R2/R3/R4/R5 ได้ 37/37 methods และ 194/194 subtests ครบ 78 + 9 กรณีเดิม เพิ่ม R5 10 methods / 60 subtests รวมกรณีประกอบใหม่ในเทสต์ 9/9 ชุดสำรวจแยกหลังตรึง Runtime ได้ 11/12 Negative controls 7 แบบจับความผิดได้ 10 assertions ตามคาด Existing Regression 217/217, Terminal Integration 22/22, Live 4/4 ทุกชุด Exit 0, Failure 0, Error 0, Skip 0 ยืนยัน SHA-256 ของ datasets 6/6 รวมทั้ง oracle, Legacy, Session, Terminal และ frozen docs ผ่าน [ผลและคำสั่ง](reports/thai-conversation-refinement-r5.md#การตรวจและขอบเขต)
+- **ไฟล์ R5** `thai_ai/_thai_grammar.py`, `thai_ai/linguistic_analyzer.py`, `thai_ai/response_planner.py`, `tests/test_linguistic_refinement.py`, `docs/thai-linguistic-analysis-r5-amendment.md`, `reports/thai-conversation-refinement-r5.md`, `README.md` และ `DESIGN.md`
+- **Owner Gate และงานถัดไป** `python3 -B -m scripts.run_tests` ค้นพบ 288 methods และ Live แยก 4 ใช้ candidate worktree ก่อน Commit และรันซ้ำใน Checkout ก่อน Push ตามนโยบายเดิม ข้อเสนอ Context Adapter ให้สร้าง snapshot จากผล Turn จริงและคำตอบที่เผยแพร่ รอ Owner ตรวจรับ Human Evaluation, Linux, Windows และผล Owner Gate ยัง `NOT_TESTED` ส่วน TASK-020 รอหลักฐาน Merge และ Manual Review TASK-012 Pending 32/32 [Context Adapter](reports/thai-conversation-refinement-r5.md#ข้อเสนอ-context-adapter) · [Source Integrity](AGENTS.md#source-integrity-ก่อน-commit-และ-push)
+
+### H-088 — Living Architecture & Documentation Policy ก่อน TASK-022
+
+- Owner กำหนดให้ตรวจบริบทจาก AGENTS.md, DESIGN.md และ README.md ก่อนเริ่มงาน และเพิ่ม Architecture Diagram Review เป็น Mandatory Closing Gate คู่กับ Documentation Consistency ตั้งแต่ TASK-022 [นโยบาย](AGENTS.md#living-architecture--documentation-policy)
+- ใช้ README เป็นแหล่งแผนภาพภาพรวมของระบบ แยกเส้นทาง Terminal ที่เชื่อมใช้งานจริงจาก Standalone Python API ส่วนแผนภาพระยะยาวของ DESIGN ใช้ป้าย Future work การปรับเอกสารครั้งนี้เกิดก่อนเริ่ม TASK-022 และไม่มีหลักฐาน Merge เพิ่ม [แผนภาพระบบ](README.md#system-architecture)
+- ตรวจ Mermaid แบบ static เทียบซอร์สและไวยากรณ์ ตรวจ Markdown และตัวอย่าง Python ใน README ผ่าน บน macOS / Python 3.14.8 ชุด Terminal Integration และ Linguistic Pipeline ผ่าน 26/26, Live ผ่าน 4/4 และ `pip check` ผ่าน ทุกคำสั่ง Exit 0 การแสดงผล Mermaid บน GitHub ยังไม่ได้ทดสอบ
 
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 

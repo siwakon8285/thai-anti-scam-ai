@@ -19,7 +19,48 @@
 
 ### System Architecture
 
-Core ใน `thai_ai/` ใช้ Python Standard Library Terminal Chat ส่งข้อความเข้า `transition()` เพื่อจัดการ Name Memory หรือส่งต่อไปยัง Engine แบบข้อความเดี่ยว ส่วนเครื่องมือประเมินเดิมเรียก Engine โดยตรง [Behavioral Specification](docs/v0.1-behavior.md) · [Terminal Integration Contract](docs/v0.1-session-terminal-integration.md)
+Core ใน `thai_ai/` ใช้ Python Standard Library แผนภาพแสดงเส้นทางของข้อความสนทนาที่ผ่านการตรวจและเผยแพร่คำตอบสำเร็จ
+
+```mermaid
+flowchart TD
+    subgraph Integrated ["Implemented and integrated · เส้นทางที่ใช้งานจริง"]
+        Chat["Terminal Chat · รับข้อความใน run_chat.py"] --> Session["Session API · transition"]
+        State["SessionState · ความจำชื่อใน RAM"] --> Session
+        Session -->|เข้าเงื่อนไข Name Memory| Memory["Name Memory · อ่านหรือเสนอแก้ข้อมูลชื่อ"]
+        Session -->|ส่งต่อ| Engine["Legacy Engine · engine.process_text"]
+        Memory --> Proposal["TransitionResult · ผลตอบและ snapshot ที่เสนอ"]
+        Engine --> Proposal
+        Proposal --> Commit["Terminal Chat · ตรวจ version และ Turn ID แล้ว commit"]
+        Commit --> State
+        Commit --> Reply["Terminal Chat · แสดงคำตอบและหลักฐานเมื่อเปิด Debug"]
+    end
+
+    subgraph Standalone ["Standalone · เรียกแยกผ่าน Python API"]
+        Caller["Python Caller · ส่งข้อความและ context snapshot ถ้ามี"] --> Analyzer["Linguistic Analyzer · analyze"]
+        Analyzer --> Planner["Response Planner · plan_response"]
+        Planner --> Plan["ResponsePlan · กลยุทธ์และถ้อยคำที่เลือกได้"]
+    end
+```
+
+ผู้เรียก Python สามารถเรียก Session API หรือ Legacy Engine ได้โดยตรง ดูคำสั่งอย่าง `/reset` และ `/report` ในส่วนการใช้งาน [คำสั่ง CLI](#คำสั่ง-cli) · [Terminal Integration Contract](docs/v0.1-session-terminal-integration.md)
+
+### Standalone Linguistic Analyzer และ Response Planner
+
+`analyze()` แยก Dialogue Acts, semantic frames และหลักฐานตามขอบเขตคำพูดกับบริบทที่ caller ส่งมา `plan_response()` เลือกกลยุทธ์และถ้อยคำจากผลนั้น โดย caller ให้คำตอบที่อนุญาตและ variant IDs ล่าสุดได้ R5 เพิ่มการอ่านรูปแก้ชื่อ คำทักแบบแชต อารมณ์ที่มีขอบเขต และการถามชี้แจงตรงเรื่อง ทั้งสอง API ใช้ Standard Library และรันแยกจาก Terminal Chat การสร้าง context จาก Turn จริงเป็นข้อเสนอสำหรับงานถัดไป [สัญญา](docs/thai-linguistic-analysis-contract.md) · [ผลทดลอง R5](reports/thai-conversation-refinement-r5.md)
+
+```python
+from thai_ai.linguistic_analyzer import analyze
+from thai_ai.response_planner import Answer, plan_response
+
+analysis = analyze("คุณทำอะไรได้")
+plan = plan_response(
+    analysis,
+    available_answers=(Answer("CAPABILITY", None, "VALUE", "ผมวิเคราะห์ข้อความภาษาไทยได้ครับ"),),
+)
+assert analysis.status == "COVERED"
+assert plan.strategy == "DIRECT_ANSWER"
+print(plan.text)
+```
 
 ## Getting Started
 
@@ -156,6 +197,8 @@ Owner ยืนยันว่า TASK-019 ผ่าน Full Suite **229/229** �
 
 `-B` ป้องกันการเขียน bytecode cache ใหม่ขณะ import หากพบ `Cached bytecode prevents source verification` ให้ Owner เก็บผลเดิมและรันซ้ำใน Checkout ที่ source ตรงกับ revision และไม่มี cache ใต้ `thai_ai/` [Python command-line options](https://docs.python.org/3.14/using/cmdline.html#cmdoption-B)
 
+TASK-021-R5 ตรวจพบ **288 methods** ใน Test Runner และ Live แยก **4 methods** สำหรับ Owner Final Gate ใช้ candidate worktree เนื่องจาก Branch เพิ่ม Runtime source ตั้งแต่ R4 [Source Integrity Gate](AGENTS.md#source-integrity-ก่อน-commit-และ-push) · [ผลตรวจ R5](DESIGN.md#h-087--researchthai-conversational-understanding--task-021-r5)
+
 ### Evaluation Architecture
 
 Baseline ใช้ตัวจำแนก Always-UNKNOWN ส่วน Development Evaluator ตรวจ Engine สองรอบ ตรวจหลักฐานและบันทึกผลราย Sample ID [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md)
@@ -170,7 +213,7 @@ Development Set เป็นข้อความสมมติที่ใช�
 
 ## Capability Roadmap
 
-คำถามต่อเนื่องที่ละประธานหรืออ้างเรื่องเดิมมักได้คำตอบสำรองตามการทดลอง R4 การตอบรับตามบริบท การรับเรื่องที่ผู้ใช้เล่า และความหลากหลายของคำตอบอยู่ในแผนศึกษา [ผลทดลองผ่าน Terminal](docs/v0.1-session-terminal-integration.md#ผลที่พบผ่าน-terminal-จริง) · [Adaptive Roadmap](DESIGN.md#7-roadmap-ตาม-branch-adaptive-roadmap)
+ประเมิน standalone Analyzer และ Planner บนกรอบภาษาและ context snapshots ที่รองรับก่อนพิจารณาเชื่อมเข้าระบบสนทนา Terminal ปัจจุบันยังใช้ Legacy Engine กับ Name Memory [ผลทดลองผ่าน Terminal](docs/v0.1-session-terminal-integration.md#ผลที่พบผ่าน-terminal-จริง) · [ผลสำรวจ standalone และข้อเสนอ Context Adapter](reports/thai-conversation-refinement-r5.md)
 
 ## Documentation
 
