@@ -148,21 +148,13 @@ Codex เสนอ Memory ใน V0.1; เอกสารนี้เสนอ�
 
 ### 5.1 Prototype V0.1
 
-```mermaid
-flowchart LR
-    CLI[Terminal Chat] --> Session[transition]
-    App[Python Caller] --> API
-    App --> Session[transition]
-    Session --> Name[Name Memory]
-    Session -->|Delegated| API
-    API --> Normalize[Validation / Normalization]
-    Normalize --> Decide[Candidates / Guards / Decision]
-    Decide --> Result[Response Template / Result]
-```
+ภาพรวมแบ่งเส้นทางที่เชื่อมใช้งานจริงของ Terminal Chat, Session และ Engine ออกจาก Linguistic Analyzer และ Response Planner ที่เรียกแบบ Standalone [แผนภาพระบบใน README](README.md#system-architecture)
 
 Engine ให้ผลซ้ำเมื่อ Input กับชุดกฎตรงกัน `process_text()` คืน Intent เดียวจากแปดประเภท ส่วน `decide()` เปิดผลตัดสินและหลักฐานสำหรับการตรวจย้อนกลับ พฤติกรรม `UNKNOWN` และ `EMPTY_INPUT` ใช้เส้นทางตามสัญญา [Behavioral Specification](docs/v0.1-behavior.md) · [Engine Integration Contract](#54-engine-integration-contract-v01)
 
 ### 5.2 เป้าหมายสถาปัตยกรรมระยะยาว
+
+**Future work · เป้าหมายสถาปัตยกรรมระยะยาว**
 
 ```mermaid
 flowchart TD
@@ -1301,6 +1293,12 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 - **ผลตรวจ macOS arm64 / Python 3.14.8** `python3 -B -m unittest -q` กับชุด R2/R3/R4/R5 ได้ 37/37 methods และ 194/194 subtests ครบ 78 + 9 กรณีเดิม เพิ่ม R5 10 methods / 60 subtests รวมกรณีประกอบใหม่ในเทสต์ 9/9 ชุดสำรวจแยกหลังตรึง Runtime ได้ 11/12 Negative controls 7 แบบจับความผิดได้ 10 assertions ตามคาด Existing Regression 217/217, Terminal Integration 22/22, Live 4/4 ทุกชุด Exit 0, Failure 0, Error 0, Skip 0 ยืนยัน SHA-256 ของ datasets 6/6 รวมทั้ง oracle, Legacy, Session, Terminal และ frozen docs ผ่าน [ผลและคำสั่ง](reports/thai-conversation-refinement-r5.md#การตรวจและขอบเขต)
 - **ไฟล์ R5** `thai_ai/_thai_grammar.py`, `thai_ai/linguistic_analyzer.py`, `thai_ai/response_planner.py`, `tests/test_linguistic_refinement.py`, `docs/thai-linguistic-analysis-r5-amendment.md`, `reports/thai-conversation-refinement-r5.md`, `README.md` และ `DESIGN.md`
 - **Owner Gate และงานถัดไป** `python3 -B -m scripts.run_tests` ค้นพบ 288 methods และ Live แยก 4 ใช้ candidate worktree ก่อน Commit และรันซ้ำใน Checkout ก่อน Push ตามนโยบายเดิม ข้อเสนอ Context Adapter ให้สร้าง snapshot จากผล Turn จริงและคำตอบที่เผยแพร่ รอ Owner ตรวจรับ Human Evaluation, Linux, Windows และผล Owner Gate ยัง `NOT_TESTED` ส่วน TASK-020 รอหลักฐาน Merge และ Manual Review TASK-012 Pending 32/32 [Context Adapter](reports/thai-conversation-refinement-r5.md#ข้อเสนอ-context-adapter) · [Source Integrity](AGENTS.md#source-integrity-ก่อน-commit-และ-push)
+
+### H-088 — Living Architecture & Documentation Policy ก่อน TASK-022
+
+- Owner กำหนดให้ตรวจบริบทจาก AGENTS.md, DESIGN.md และ README.md ก่อนเริ่มงาน และเพิ่ม Architecture Diagram Review เป็น Mandatory Closing Gate คู่กับ Documentation Consistency ตั้งแต่ TASK-022 [นโยบาย](AGENTS.md#living-architecture--documentation-policy)
+- ใช้ README เป็นแหล่งแผนภาพภาพรวมของระบบ แยกเส้นทาง Terminal ที่เชื่อมใช้งานจริงจาก Standalone Python API ส่วนแผนภาพระยะยาวของ DESIGN ใช้ป้าย Future work การปรับเอกสารครั้งนี้เกิดก่อนเริ่ม TASK-022 และไม่มีหลักฐาน Merge เพิ่ม [แผนภาพระบบ](README.md#system-architecture)
+- ตรวจ Mermaid แบบ static เทียบซอร์สและไวยากรณ์ ตรวจ Markdown และตัวอย่าง Python ใน README ผ่าน บน macOS / Python 3.14.8 ชุด Terminal Integration และ Linguistic Pipeline ผ่าน 26/26, Live ผ่าน 4/4 และ `pip check` ผ่าน ทุกคำสั่ง Exit 0 การแสดงผล Mermaid บน GitHub ยังไม่ได้ทดสอบ
 
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 

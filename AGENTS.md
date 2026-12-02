@@ -18,7 +18,7 @@
 16. **การจัดการ CI และ GitHub** เจ้าของโครงการเป็นผู้จัดการ Git และ GitHub Repository Settings แก้ CI Workflow และ Dependency ตามขอบเขตที่ได้รับอนุมัติเท่านั้น การใช้ Official Checkout ใน GitHub-hosted Runner สำหรับโหลด Source Code เพื่อทดสอบเป็นข้อยกเว้นเฉพาะ CI
 17. **สถานะและหลักฐาน** บันทึกความพร้อมก่อน Commit/Push ผล Remote CI และ Merge แยกกัน ใช้ Commit SHA, PR และสถานะ Merge ที่เจ้าของโครงการยืนยัน ติ๊ก Branch ใน Development Progress เมื่อยืนยัน Merge แล้ว
 18. **รายงานและจบงานตาม Branch** สรุปงานปัจจุบัน งานถัดไปที่เสนอ และเหตุผล ห้ามเริ่ม Branch ถัดไปเอง
-19. **Documentation Consistency (Mandatory Closing Gate)** ก่อนปิดทุก TASK ตรวจ README.md, DESIGN.md และเอกสารที่ได้รับผลกระทบ เทียบคำสั่งติดตั้งและใช้งานกับระบบจริง ยืนยันความสามารถและผลตรวจด้วยหลักฐาน รักษาขอบเขตของผลย้อนหลัง และระบุสิ่งที่ยังไม่ได้ทดสอบ รวมถึงแพลตฟอร์มที่เป็น `NOT_TESTED`
+19. **Documentation Consistency (Mandatory Closing Gate)** ก่อนปิดทุก TASK ตรวจ README.md, DESIGN.md และเอกสารที่ได้รับผลกระทบ เทียบคำสั่งติดตั้งและใช้งานกับระบบจริง ยืนยันความสามารถและผลตรวจด้วยหลักฐาน รักษาขอบเขตของผลย้อนหลัง และระบุสิ่งที่ยังไม่ได้ทดสอบ รวมถึงแพลตฟอร์มที่เป็น `NOT_TESTED` ตั้งแต่ TASK-022 ให้ตรวจแผนภาพตามนโยบายด้านล่างด้วย
 
 ## Source Integrity ก่อน Commit และ Push
 
@@ -40,6 +40,16 @@ Owner ดำเนินการ Git ทุกขั้นตอน งาน�
 - **docs/** เก็บงานวิจัยและข้อกำหนดเฉพาะด้าน ส่วน **reports/** เก็บวิธีทดลอง ผลจริง และข้อจำกัดตามรอบ
 - **ความกระชับและหลักฐาน** ลิงก์ไปยังตาราง สรุป หรือ Roadmap ต้นทาง แสดงสถานะ Implemented และ Proposed ตามหลักฐาน เก็บแหล่งอ้างอิงและข้อมูลที่ต้องใช้ตรวจซ้ำ รักษา Behavioral Contracts, Regression Oracles, เอกสารที่ตรึงไว้ และประวัติการทดลอง
 - **Markdown** ใช้ backslash หรือแบ่งย่อหน้าเมื่อต้องขึ้นบรรทัด ตรวจลิงก์ anchors และ trailing whitespace ของส่วนที่แก้ก่อนส่งมอบ
+
+## Living Architecture & Documentation Policy
+
+ใช้ตั้งแต่ TASK-022 โดยยึด [Concise Documentation](#concise-documentation) และรักษาหลักฐานย้อนหลังทั้งหมด
+
+- **Documentation-first** ก่อนเริ่มแต่ละ TASK อ่าน [AGENTS.md](AGENTS.md), [DESIGN.md](DESIGN.md) และ [README.md](README.md) ตรวจสถานะและสถาปัตยกรรมปัจจุบันจากซอร์ส แล้วอัปเดต [Development Progress](DESIGN.md#development-progress) ตามหลักฐานจาก Owner ใช้ `[x]` เฉพาะ Branch ที่ Owner ยืนยัน Merge แล้ว และใช้ `[ ]` สำหรับ Branch ปัจจุบันและงานอนาคต
+- **Living Architecture Diagrams** README ต้องมี Mermaid Flowchart ภาพรวมของระบบ ใช้ Mermaid เป็นหลักสำหรับแผนภาพสถาปัตยกรรมที่ต้องดูแลต่อใน Markdown ส่วน DESIGN.md หรือเอกสารเฉพาะด้านเพิ่มแผนภาพได้เมื่อช่วยอธิบาย Linguistic Analysis, Semantic Interpretation, Candidate Arbitration, Context Resolution, Session Lifecycle, Memory and State Transition, Response Planning หรือ Evidence and Explainability ใช้ชื่อองค์ประกอบภาษาอังกฤษคู่กับคำอธิบายภาษาไทย
+- **สถานะและหลักฐาน** ใช้ป้าย **Implemented and integrated** สำหรับเส้นทางที่ใช้งานจริง, **Standalone** สำหรับองค์ประกอบที่พัฒนาแล้วและเรียกแยกได้, **Proposed** สำหรับแบบที่กำลังพิจารณา และ **Future work** สำหรับงานในอนาคต แสดงเฉพาะเส้นทางที่ยืนยันจาก Runtime ในแผนภาพการทำงานปัจจุบัน และวางข้อเสนอกับงานอนาคตในส่วนแยกที่มีป้ายกำกับ
+- **README Consistency** ตรวจความสามารถปัจจุบัน การติดตั้งและใช้งาน ภาพรวมสถาปัตยกรรม คำสั่ง Session สภาพแวดล้อมที่รองรับและที่ทดสอบจริง รวมถึงข้อจำกัดที่ทราบ ลิงก์ไปยังเอกสารเฉพาะด้านสำหรับหลักฐานและรายละเอียดการวิจัย
+- **Mandatory Closing Gate** ทำทั้ง Documentation Consistency และ Architecture Diagram Review ก่อนปิดทุก TASK หาก Runtime, API, State, หน้าที่ Module หรือเส้นทางข้อมูลเปลี่ยน ให้อัปเดตแผนภาพที่ได้รับผลกระทบ ตรวจ Mermaid syntax ชื่อองค์ประกอบ ทิศทางและความหมายของลูกศร ขอบเขตระหว่างองค์ประกอบ และป้ายสถานะเทียบกับซอร์ส แล้วบันทึกผลที่ตรวจจริง
 
 ## Continuous Reference Research Policy
 

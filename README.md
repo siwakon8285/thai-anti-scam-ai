@@ -19,7 +19,30 @@
 
 ### System Architecture
 
-Core ใน `thai_ai/` ใช้ Python Standard Library Terminal Chat ส่งข้อความเข้า `transition()` เพื่อจัดการ Name Memory หรือส่งต่อไปยัง Engine แบบข้อความเดี่ยว ส่วนเครื่องมือประเมินเดิมเรียก Engine โดยตรง [Behavioral Specification](docs/v0.1-behavior.md) · [Terminal Integration Contract](docs/v0.1-session-terminal-integration.md)
+Core ใน `thai_ai/` ใช้ Python Standard Library แผนภาพแสดงเส้นทางของข้อความสนทนาที่ผ่านการตรวจและเผยแพร่คำตอบสำเร็จ
+
+```mermaid
+flowchart TD
+    subgraph Integrated ["Implemented and integrated · เส้นทางที่ใช้งานจริง"]
+        Chat["Terminal Chat · รับข้อความใน run_chat.py"] --> Session["Session API · transition"]
+        State["SessionState · ความจำชื่อใน RAM"] --> Session
+        Session -->|เข้าเงื่อนไข Name Memory| Memory["Name Memory · อ่านหรือเสนอแก้ข้อมูลชื่อ"]
+        Session -->|ส่งต่อ| Engine["Legacy Engine · engine.process_text"]
+        Memory --> Proposal["TransitionResult · ผลตอบและ snapshot ที่เสนอ"]
+        Engine --> Proposal
+        Proposal --> Commit["Terminal Chat · ตรวจ version และ Turn ID แล้ว commit"]
+        Commit --> State
+        Commit --> Reply["Terminal Chat · แสดงคำตอบและหลักฐานเมื่อเปิด Debug"]
+    end
+
+    subgraph Standalone ["Standalone · เรียกแยกผ่าน Python API"]
+        Caller["Python Caller · ส่งข้อความและ context snapshot ถ้ามี"] --> Analyzer["Linguistic Analyzer · analyze"]
+        Analyzer --> Planner["Response Planner · plan_response"]
+        Planner --> Plan["ResponsePlan · กลยุทธ์และถ้อยคำที่เลือกได้"]
+    end
+```
+
+ผู้เรียก Python สามารถเรียก Session API หรือ Legacy Engine ได้โดยตรง ดูคำสั่งอย่าง `/reset` และ `/report` ในส่วนการใช้งาน [คำสั่ง CLI](#คำสั่ง-cli) · [Terminal Integration Contract](docs/v0.1-session-terminal-integration.md)
 
 ### Standalone Linguistic Analyzer และ Response Planner
 
