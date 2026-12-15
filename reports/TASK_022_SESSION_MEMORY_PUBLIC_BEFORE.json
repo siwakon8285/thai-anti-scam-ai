@@ -1,0 +1,2418 @@
+{
+  "counts": [
+    {
+      "input": "จำไว้ว่า ดิฉันมีสมุด 7 ตัว",
+      "delivered": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "reply": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "turn": "t1",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "WRITE",
+      "memory": "WRITE",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "SET",
+        "predicate": "QUANTITY",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": "item-animal",
+        "value": {
+          "amount": 7,
+          "unit": "item-animal"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            26
+          ],
+          "raw_span": [
+            0,
+            26
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ดิฉันมีสมุดกี่ตัว?",
+      "delivered": "ข้อมูลที่จำไว้คือ 7 ตัว",
+      "reply": "ข้อมูลที่จำไว้คือ 7 ตัว",
+      "turn": "t2",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "FOUND",
+      "memory": "FOUND",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": "item-animal",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            18
+          ],
+          "raw_span": [
+            0,
+            18
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า ดิฉันมีสมุด 7 เล่ม",
+      "delivered": "มีข้อมูลเดิมอยู่แล้วครับ ระบุให้แก้จำนวนโดยตรงได้",
+      "reply": "มีข้อมูลเดิมอยู่แล้วครับ ระบุให้แก้จำนวนโดยตรงได้",
+      "turn": "t3",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "CONFLICT",
+      "memory": "CONFLICT",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "SET",
+        "predicate": "QUANTITY",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": "volume",
+        "value": {
+          "amount": 7,
+          "unit": "volume"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            27
+          ],
+          "raw_span": [
+            0,
+            27
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ดิฉันมีสมุดกี่เล่ม?",
+      "delivered": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "reply": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "turn": "t4",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "UNKNOWN",
+      "memory": "UNKNOWN",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": "volume",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            19
+          ],
+          "raw_span": [
+            0,
+            19
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "เดิมมี 7 เล่ม แต่ตอนนี้เหลือ 9 เล่ม",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t5",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ดิฉันมีสมุดกี่เล่ม?",
+      "delivered": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "reply": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "turn": "t6",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "UNKNOWN",
+      "memory": "UNKNOWN",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": "volume",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            19
+          ],
+          "raw_span": [
+            0,
+            19
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "วันนี้ฉันเหนื่อยมาก",
+      "delivered": "ฟังดูเหนื่อยมากนะครับ พักสักหน่อยก็ได้นะ อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?",
+      "reply": "ฟังดูเหนื่อยมากนะครับ พักสักหน่อยก็ได้นะ อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?",
+      "turn": "t7",
+      "analysis": "SUPPORTED",
+      "strategy": "ACKNOWLEDGE_AFFECT",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN",
+        "PUBLISHED_FOLLOW_UP"
+      ],
+      "candidate": null,
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ดิฉันมีสมุดกี่เล่ม?",
+      "delivered": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "reply": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "turn": "t8",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "UNKNOWN",
+      "memory": "UNKNOWN",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": "volume",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            19
+          ],
+          "raw_span": [
+            0,
+            19
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "เดิมมี 7 เล่ม แต่ตอนนี้เหลือ 3 เล่ม",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t9",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ดิฉันมีสมุดกี่เล่ม?",
+      "delivered": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "reply": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "turn": "t10",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "UNKNOWN",
+      "memory": "UNKNOWN",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": "volume",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            19
+          ],
+          "raw_span": [
+            0,
+            19
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 7,
+            "unit": "item-animal"
+          },
+          "origin": {
+            "session_id": "memory-counts",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "session": "new, same public ID"
+    },
+    {
+      "input": "ดิฉันมีสมุดกี่เล่ม?",
+      "delivered": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "reply": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "turn": "t1",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "UNKNOWN",
+      "memory": "UNKNOWN",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": "volume",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            19
+          ],
+          "raw_span": [
+            0,
+            19
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    }
+  ],
+  "references": [
+    {
+      "input": "จำไว้ว่า สมุดของฉันสีเขียว",
+      "delivered": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "reply": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "turn": "t1",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "WRITE",
+      "memory": "WRITE",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "SET",
+        "predicate": "ATTRIBUTE",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": null,
+        "value": "เขียว",
+        "evidence": {
+          "nfc_span": [
+            0,
+            26
+          ],
+          "raw_span": [
+            0,
+            26
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "อันนั้นสีอะไร?",
+      "delivered": "ข้อมูลที่จำไว้คือ สีเขียว",
+      "reply": "ข้อมูลที่จำไว้คือ สีเขียว",
+      "turn": "t2",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "FOUND",
+      "memory": "FOUND",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "ATTRIBUTE",
+        "entity": null,
+        "unit": null,
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            14
+          ],
+          "raw_span": [
+            0,
+            14
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "สมุด",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t3",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "อันนั้นสีอะไร?",
+      "delivered": "ข้อมูลที่จำไว้คือ สีเขียว",
+      "reply": "ข้อมูลที่จำไว้คือ สีเขียว",
+      "turn": "t4",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "FOUND",
+      "memory": "FOUND",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "ATTRIBUTE",
+        "entity": null,
+        "unit": null,
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            14
+          ],
+          "raw_span": [
+            0,
+            14
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า หนังสือของฉันสีม่วง",
+      "delivered": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "reply": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "turn": "t5",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "WRITE",
+      "memory": "WRITE",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "SET",
+        "predicate": "ATTRIBUTE",
+        "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+        "unit": null,
+        "value": "ม่วง",
+        "evidence": {
+          "nfc_span": [
+            0,
+            28
+          ],
+          "raw_span": [
+            0,
+            28
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "ม่วง",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 5
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "สีอะไร?",
+      "delivered": "ผมจำไว้มากกว่าหนึ่งอย่าง หมายถึงสิ่งไหนครับ?",
+      "reply": "ผมจำไว้มากกว่าหนึ่งอย่าง หมายถึงสิ่งไหนครับ?",
+      "turn": "t6",
+      "analysis": "UNSUPPORTED",
+      "strategy": "CLARIFY_MEMORY_REFERENT",
+      "publication": "PUBLISHED",
+      "admission": "AMBIGUOUS",
+      "memory": "AMBIGUOUS",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "ATTRIBUTE",
+        "entity": null,
+        "unit": null,
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            7
+          ],
+          "raw_span": [
+            0,
+            7
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "ม่วง",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 5
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "หนังสือ",
+      "delivered": "ข้อมูลที่จำไว้คือ สีม่วง",
+      "reply": "ข้อมูลที่จำไว้คือ สีม่วง",
+      "turn": "t7",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "FOUND",
+      "memory": "FOUND",
+      "context_origin": "t6",
+      "response_provenance": [
+        "MEMORY_VALIDATION",
+        "CONTEXT_RESOLUTION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "ATTRIBUTE",
+        "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+        "unit": null,
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            7
+          ],
+          "raw_span": [
+            0,
+            7
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "ม่วง",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 5
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "วันนี้ฉันเหนื่อยมาก",
+      "delivered": "ฟังดูเหนื่อยมากนะครับ พักสักหน่อยก็ได้นะ อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?",
+      "reply": "ฟังดูเหนื่อยมากนะครับ พักสักหน่อยก็ได้นะ อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?",
+      "turn": "t8",
+      "analysis": "SUPPORTED",
+      "strategy": "ACKNOWLEDGE_AFFECT",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN",
+        "PUBLISHED_FOLLOW_UP"
+      ],
+      "candidate": null,
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "ม่วง",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 5
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ชิ้นนั้นสีอะไร?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t9",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "ม่วง",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 5
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "สมุดของฉันสีอะไร?",
+      "delivered": "ข้อมูลที่จำไว้คือ สีเขียว",
+      "reply": "ข้อมูลที่จำไว้คือ สีเขียว",
+      "turn": "t10",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "FOUND",
+      "memory": "FOUND",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "ATTRIBUTE",
+        "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+        "unit": null,
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            17
+          ],
+          "raw_span": [
+            0,
+            17
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "ม่วง",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 5
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จักรยานของฉันสีอะไร?",
+      "delivered": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "reply": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "turn": "t11",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "UNKNOWN",
+      "memory": "UNKNOWN",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "ATTRIBUTE",
+        "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+        "unit": null,
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            20
+          ],
+          "raw_span": [
+            0,
+            20
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "เขียว",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "809fd2ad7d17dd73b16d7cad6d89525794dd6af42fed0f632072e22d2332afc5",
+            "predicate": "ATTRIBUTE"
+          },
+          "value": "ม่วง",
+          "origin": {
+            "session_id": "memory-references",
+            "generation": 0,
+            "attempt": 5
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    }
+  ],
+  "classifier_transfer": [
+    {
+      "input": "จำไว้ว่า ฉันมีจักรยาน 2 เล่ม",
+      "delivered": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "reply": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "turn": "t1",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "WRITE",
+      "memory": "WRITE",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "SET",
+        "predicate": "QUANTITY",
+        "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+        "unit": "volume",
+        "value": {
+          "amount": 2,
+          "unit": "volume"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            28
+          ],
+          "raw_span": [
+            0,
+            28
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า ฉันมีจักรยาน ๒ คัน",
+      "delivered": "มีข้อมูลเดิมอยู่แล้วครับ ระบุให้แก้จำนวนโดยตรงได้",
+      "reply": "มีข้อมูลเดิมอยู่แล้วครับ ระบุให้แก้จำนวนโดยตรงได้",
+      "turn": "t2",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "CONFLICT",
+      "memory": "CONFLICT",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "SET",
+        "predicate": "QUANTITY",
+        "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+        "unit": "vehicle",
+        "value": {
+          "amount": 2,
+          "unit": "vehicle"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            27
+          ],
+          "raw_span": [
+            0,
+            27
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ฉันมีจักรยานกี่คัน?",
+      "delivered": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "reply": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "turn": "t3",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "UNKNOWN",
+      "memory": "UNKNOWN",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+        "unit": "vehicle",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            19
+          ],
+          "raw_span": [
+            0,
+            19
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "แก้จำนวนจักรยานของฉันเป็น 6 ตัว",
+      "delivered": "ยังไม่มีจำนวนเดิมที่ตรงกับสิ่งของและหน่วยนี้ครับ",
+      "reply": "ยังไม่มีจำนวนเดิมที่ตรงกับสิ่งของและหน่วยนี้ครับ",
+      "turn": "t4",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "CORRECT",
+        "predicate": "QUANTITY",
+        "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+        "unit": "item-animal",
+        "value": {
+          "amount": 6,
+          "unit": "item-animal"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            31
+          ],
+          "raw_span": [
+            0,
+            31
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ฉันมีจักรยานกี่คัน?",
+      "delivered": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "reply": "ยังไม่มีข้อมูลที่จำไว้สำหรับสิ่งนี้ครับ",
+      "turn": "t5",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "UNKNOWN",
+      "memory": "UNKNOWN",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+        "unit": "vehicle",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            19
+          ],
+          "raw_span": [
+            0,
+            19
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า ฉันมีขนม 8 ชิ้น",
+      "delivered": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "reply": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "turn": "t6",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "WRITE",
+      "memory": "WRITE",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "SET",
+        "predicate": "QUANTITY",
+        "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+        "unit": "piece",
+        "value": {
+          "amount": 8,
+          "unit": "piece"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            24
+          ],
+          "raw_span": [
+            0,
+            24
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 8,
+            "unit": "piece"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 6
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "แก้จำนวนขนมของฉันเป็น 6 ชิ้น",
+      "delivered": "",
+      "reply": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "turn": "t7",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLICATION_UNCONFIRMED",
+      "admission": "WRITE",
+      "memory": "PUBLICATION_UNCONFIRMED",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "CORRECT",
+        "predicate": "QUANTITY",
+        "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+        "unit": "piece",
+        "value": {
+          "amount": 6,
+          "unit": "piece"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            28
+          ],
+          "raw_span": [
+            0,
+            28
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 8,
+            "unit": "piece"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 6
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ฉันมีขนมกี่ชิ้น?",
+      "delivered": "ข้อมูลที่จำไว้คือ 8 ชิ้น",
+      "reply": "ข้อมูลที่จำไว้คือ 8 ชิ้น",
+      "turn": "t8",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "FOUND",
+      "memory": "FOUND",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+        "unit": "piece",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            16
+          ],
+          "raw_span": [
+            0,
+            16
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 8,
+            "unit": "piece"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 6
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "แก้จำนวนขนมของฉันเป็น 6 ชิ้น",
+      "delivered": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "reply": "รับทราบครับ ผมจะจำข้อมูลนี้ไว้ในแชตนี้",
+      "turn": "t9",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "publication": "PUBLISHED",
+      "admission": "WRITE",
+      "memory": "WRITE",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "CORRECT",
+        "predicate": "QUANTITY",
+        "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+        "unit": "piece",
+        "value": {
+          "amount": 6,
+          "unit": "piece"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            28
+          ],
+          "raw_span": [
+            0,
+            28
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 6,
+            "unit": "piece"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 9
+          },
+          "revision": 3,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 6
+          }
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ถ้าหักขนมของฉัน 2 ชิ้นจะเหลือเท่าไร",
+      "delivered": "ถ้าหักจากจำนวนที่จำไว้ จะเหลือ 4 ชิ้น",
+      "reply": "ถ้าหักจากจำนวนที่จำไว้ จะเหลือ 4 ชิ้น",
+      "turn": "t10",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_SIMULATE",
+      "publication": "PUBLISHED",
+      "admission": "SIMULATED",
+      "memory": "SIMULATED",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "SIMULATE",
+        "predicate": "QUANTITY",
+        "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+        "unit": "piece",
+        "value": {
+          "amount": 2,
+          "unit": "piece"
+        },
+        "evidence": {
+          "nfc_span": [
+            0,
+            35
+          ],
+          "raw_span": [
+            0,
+            35
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 6,
+            "unit": "piece"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 9
+          },
+          "revision": 3,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 6
+          }
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ฉันมีขนมกี่ชิ้น?",
+      "delivered": "ข้อมูลที่จำไว้คือ 6 ชิ้น",
+      "reply": "ข้อมูลที่จำไว้คือ 6 ชิ้น",
+      "turn": "t11",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "publication": "PUBLISHED",
+      "admission": "FOUND",
+      "memory": "FOUND",
+      "context_origin": null,
+      "response_provenance": [
+        "MEMORY_VALIDATION"
+      ],
+      "candidate": {
+        "op": "READ",
+        "predicate": "QUANTITY",
+        "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+        "unit": "piece",
+        "value": null,
+        "evidence": {
+          "nfc_span": [
+            0,
+            16
+          ],
+          "raw_span": [
+            0,
+            16
+          ],
+          "mapping": "EXACT"
+        }
+      },
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "f5b21b2994aced7e2effc6751a96355d781d42aed0f0286a6625340f05ca4984",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 2,
+            "unit": "volume"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "84cb47f10311a50f7ea6726e81ee847b092feeac23477f5aa4d8d478208edbe9",
+            "predicate": "QUANTITY"
+          },
+          "value": {
+            "amount": 6,
+            "unit": "piece"
+          },
+          "origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 9
+          },
+          "revision": 3,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": {
+            "session_id": "memory-classifier-transfer",
+            "generation": 0,
+            "attempt": 6
+          }
+        }
+      ],
+      "superseded": [],
+      "retrieved": []
+    }
+  ],
+  "semantic": [
+    {
+      "input": "ฉันชื่อมะลิ",
+      "delivered": "ยินดีที่ได้รู้จักครับ คุณมะลิ",
+      "reply": "ยินดีที่ได้รู้จักครับ คุณมะลิ",
+      "turn": "t1",
+      "analysis": null,
+      "strategy": "NAME",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "SESSION_ROUTE"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า ฉันเป็นครู",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t2",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า ฉันชอบน้ำชา",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t3",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า ฉันไม่ชอบข้าว",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t4",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า วันหน้าฉันจะเขียน",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t5",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า เมื่อเช้าฉันดื่มน้ำแล้ว",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t6",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า เป้าหมายโครงการสวนดาดฟ้าคือปลูกผัก",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t7",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า ข้อสรุปโครงการสวนดาดฟ้าคือเริ่มเดือนหน้า",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t8",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า คำถามโครงการสวนดาดฟ้าคือใครดูแล",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t9",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า ถ้าฉันจะเขียนพรุ่งนี้คงดี",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t10",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า เขาชอบกาแฟ",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t11",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "จำไว้ว่า “ฉันชอบกาแฟ”",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t12",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ฉันชื่ออะไร",
+      "delivered": "คุณบอกให้ผมเรียกคุณว่า มะลิ ครับ",
+      "reply": "คุณบอกให้ผมเรียกคุณว่า มะลิ ครับ",
+      "turn": "t13",
+      "analysis": null,
+      "strategy": "NAME",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "SESSION_ROUTE"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ฉันฝากจำว่าฉันเป็นอะไร",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t14",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ฉันฝากจำว่าชอบอะไร",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t15",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ฉันฝากจำว่าไม่ชอบอะไร",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t16",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "แผนเขียนที่ฉันฝากจำไว้คืออะไร",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t17",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "เรื่องที่ฝากจำไว้ เมื่อเช้าฉันดื่มอะไร",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t18",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "เป้าหมายโครงการสวนดาดฟ้าที่ฝากจำไว้คืออะไร",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t19",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "ข้อสรุปโครงการสวนดาดฟ้าที่ฝากจำไว้คืออะไร",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t20",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    },
+    {
+      "input": "คำถามโครงการสวนดาดฟ้าที่ฝากจำไว้คืออะไร",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t21",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "publication": "PUBLISHED",
+      "admission": "NO_CHANGE",
+      "memory": "NO_CHANGE",
+      "context_origin": null,
+      "response_provenance": [
+        "PILOT_PLAN"
+      ],
+      "candidate": null,
+      "active": [],
+      "superseded": [],
+      "retrieved": []
+    }
+  ]
+}

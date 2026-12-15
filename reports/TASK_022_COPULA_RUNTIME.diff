@@ -1,0 +1,289 @@
+--- a/experiments/thai_pilot/__init__.py
++++ b/experiments/thai_pilot/__init__.py
+@@ -9,7 +9,7 @@
+ from .grammar import ClauseCache, parse
+ from .knowledge import KnowledgeBase, pilot_knowledge, semantic_knowledge
+ from .knowledge_r15 import LEXICAL_SOURCE, grounded_knowledge
+-from .knowledge_r17 import compositional_knowledge, conversation_knowledge, foundation_knowledge
++from .knowledge_r17 import compositional_knowledge, conversation_knowledge, copula_knowledge
+ from .lexicon import CapacityLimit, Lexeme, _issue_edges, build_lattice, edge_is_issued, paths
+ from .model import Analysis, Budget, Candidate, ContextCue, Plan, SearchStage, candidate_structure_issue
+ from .noun_graph import NounLimit, NounSearch, bundled_noun_graph
+@@ -374,7 +374,7 @@
+     refined_plan = external_semantics and (profile == "E" if response_refinements is None else response_refinements)
+     if knowledge is None:
+         if joint:
+-            knowledge = foundation_knowledge()
++            knowledge = copula_knowledge()
+         elif composed:
+             knowledge = compositional_knowledge()
+         elif foundation:
+@@ -640,10 +640,14 @@
+                     raise CapacityLimit
+             if not complete:
+                 classes = {edge.entry.kind for edge in path}
+-                if clausal and ("ASPECT" in classes and ("AFFECT" in classes or nominal_layer and ("MOVE" in classes
+-                                    or any(edge.entry.kind == "PUNCTUATION" and edge.surface == "." for edge in path)))
+-                                or any(edge.entry.kind == "LINK" and edge.entry.concept == "PURPOSE" for edge in path)):
+-                    clause_paths.append(path)
++                if clausal:
++                    period = any(edge.entry.kind == "PUNCTUATION" and edge.surface == "." for edge in path)
++                    aspect_boundary = "ASPECT" in classes and (
++                        "AFFECT" in classes or nominal_layer and ("MOVE" in classes or period))
++                    classification_boundary = nominal_layer and period and "CLASSIFICATION_COPULA" in classes
++                    purpose_link = any(edge.entry.kind == "LINK" and edge.entry.concept == "PURPOSE" for edge in path)
++                    if aspect_boundary or classification_boundary or purpose_link:
++                        clause_paths.append(path)
+                 if "UNKNOWN" in classes:
+                     incomplete_paths.append(path)
+                 elif (joint and not classes & {"OPAQUE", "QUOTE"}
+--- a/experiments/thai_pilot/grammar.py
++++ b/experiments/thai_pilot/grammar.py
+@@ -519,6 +519,37 @@
+     return (Candidate((frame,), (Act("STATE", _span(tokens)),), rules=("S1_QUALITY_ASSESSMENT",)),)
+ 
+ 
++def _classification(tokens, scope):
++    """Read a nominal classification, referent identification or bare polarity response."""
++    if scope != "DIRECT":
++        return ()
++    core, questioned, _ = _tail(tokens)
++    cursor = Cursor(core)
++    subject = cursor.take("PERSON", "DEMONSTRATIVE")
++    negative = cursor.take("NEG")
++    head = cursor.take("CLASSIFICATION_COPULA")
++    # This construction takes the simple sentential negator, without aspect.
++    if head is None or (negative and negative.entry.canonical != "ไม่"):
++        return ()
++    polarity = "NEGATIVE" if negative else "POSITIVE"
++    if subject is None and not questioned and not cursor.rest:
++        return _frame_reading(tokens, "RESPOND_POLAR", "COPULAR_RESPONSE",
++                              predicate="POLAR_RESPONSE", concept="AGREEMENT", polarity=polarity,
++                              negates="PROPOSITION" if negative else None)
++    complement = cursor.take("ROLE_NOUN", "NOUN", "PERSON")
++    if subject is None or complement is None or cursor.rest or complement.inference is not None:
++        return ()
++    identifying = _kind(complement) == "PERSON"
++    return _frame_reading(tokens, "CONFIRM" if questioned else "STATE", "COPULAR_CLASSIFICATION",
++                          predicate="IDENTIFY" if identifying else "CLASSIFY",
++                          concept="REFERENT" if identifying else _value(head),
++                          actor=_value(subject), object=_value(complement), polarity=polarity,
++                          negates="PREDICATE" if negative else None,
++                          modality="QUESTIONED" if questioned else "ASSERTED",
++                          requested_role="VALUE" if questioned else None,
++                          requested_roles=("VALUE",) if questioned else ())
++
++
+ def _nominal(tokens, scope, knowledge, acquisition_desire, modal_scopes):
+     core, questioned, polar = _tail(tokens)
+     if core and _kind(core[0]) == "CHOICE":
+@@ -707,6 +738,7 @@
+     return (*_event(tokens, scope, context, knowledge, modal_scopes=modal_scopes, compositional=compositional,
+                     reattach=reattach),
+             *_social(tokens, scope, context),
++            *_classification(tokens, scope),
+             *_nominal(tokens, scope, knowledge, acquisition_desire, modal_scopes),
+             *_ability_or_permission(tokens, scope, knowledge),
+             *_quantity_question(tokens, scope))
+@@ -1183,12 +1215,29 @@
+ 
+ def _compose_independent_boundary(left, right, cue, left_part):
+     """Bind the typed fragment's unknown to content edges, independently of its Act."""
+-    if (_licensed_argument_fragment(left) and any(frame.assessment is not None for frame in right.frames)
++    if (_licensed_argument_fragment(left)
++            and any(frame.assessment is not None or frame.predicate in ("CLASSIFY", "IDENTIFY")
++                    for frame in right.frames)
+             and _kind(cue) == "PUNCTUATION" and len(left_part) > 1 and left_part[-1] is cue
+             and left.unknown == (left.acts[0].span,) == (_span(left_part),)):
+         # The Act retains the licensed tail. Only the content slice contributes unknown.
+         left = replace(left, unknown=(_span(left_part[:-1]),))
+     return _combine(left, right, "DISCOURSE_BOUNDARY", cue, qualifier="INDEPENDENT")
++
++
++def _classification_contrast(left, right, cue):
++    if not (_direct_statement(left) and _direct_statement(right)):
++        return None
++    first, = left.frames
++    second, = right.frames
++    if (first.predicate != "CLASSIFY" or first.polarity != "NEGATIVE"
++            or first.actor not in ("SPEAKER", "ADDRESSEE", "THIRD_PARTY")
++            or (second.predicate, second.concept, second.actor, second.polarity)
++            != ("ATTRIBUTE", "ROLE", None, "POSITIVE") or second.time is not None):
++        return None
++    # The relation identifies the source of the right clause's omitted actor.
++    return _combine(left, replace(right, frames=(replace(second, actor=first.actor),)),
++                    "CONTRAST", cue, qualifier="SHARED_ACTOR")
+ 
+ 
+ def _sequence(tokens, spend, simple, *, clausal=False, assessment=False):
+@@ -1265,6 +1314,10 @@
+                 right_frame = right.frames[0] if right.frames else None
+                 if not clause_link_allowed(kind, left_frame, right_frame):
+                     continue
++                if (len(links) == 1 and kind == "CONTRAST" and cue.entry.status == "GROUNDED"
++                        and (contrast := _classification_contrast(left, right, cue))):
++                    combined.append(contrast)
++                    continue
+                 combined.append(_combine(left, right, kind, cue))
+         readings = tuple(combined)
+     return readings
+--- a/experiments/thai_pilot/planner.py
++++ b/experiments/thai_pilot/planner.py
+@@ -8,8 +8,9 @@
+ from .orthography import is_nonempty_span
+ from .sufficiency import independent_clause, independent_readings, partial_acquisition_focus
+ from .answer_knowledge import reviewed_examples
+-from .realization import (affect_clause, assessment_clause, assessment_preview, composed_event_clause, degree_label, event_clause,
+-                          event_message, linked_clauses, nominal_clause, nominal_label)
++from .realization import (affect_clause, assessment_clause, assessment_preview, classification_clause,
++                          composed_event_clause, degree_label, event_clause, event_message, linked_clauses,
++                          nominal_clause, nominal_label)
+ from .source_binding import _assessment_proposal, owner_invocation, search_is_incomplete, view_has_analysis_binding
+ 
+ 
+@@ -53,6 +54,15 @@
+ def _entity_reply(frame, function, *, refined=False):
+     topic = nominal_label(frame) if frame.object and frame.argument_phrase else frame.object
+     predicate = frame.predicate
++    if predicate == "POLAR_RESPONSE":
++        response = "ปฏิเสธ" if frame.polarity == "NEGATIVE" else "รับ"
++        return Plan("ACKNOWLEDGE_POLAR_RESPONSE", f"รับทราบครับ คุณตอบ{response}", ("polarity",))
++    if predicate in ("CLASSIFY", "IDENTIFY"):
++        if frame.modality == "QUESTIONED":
++            return Plan("CLASSIFICATION_LIMIT", "ผมยังยืนยันเรื่องที่ถามจากข้อความนี้ไม่ได้ครับ",
++                        ("predicate", "actor", "object", "modality"))
++        return Plan("ACKNOWLEDGE_CLASSIFICATION", f"เข้าใจครับ ที่บอกคือ{classification_clause(frame)}",
++                    ("predicate", "actor", "object", "polarity"))
+     if predicate == "IDENTITY":
+         if frame.actor == "ADDRESSEE":
+             return Plan("ANSWER_IDENTITY", "ผมชื่อ thai-anti-scam-ai ครับ", ("actor", "predicate", "requested_role"))
+@@ -217,6 +227,8 @@
+ def _reported_clause(view, frame):
+     if frame.event is not None:
+         return composed_event_clause(view, frame)
++    if frame.predicate in ("CLASSIFY", "IDENTIFY"):
++        return classification_clause(frame)
+     if frame.predicate == "CALENDAR" and frame.object:
+         return ("ไม่ใช่" if frame.polarity == "NEGATIVE" else "เป็น") + frame.object
+     activity = _APPETITE.get(frame.concept) or _AFFECT.get(frame.concept)
+@@ -892,7 +904,10 @@
+             return None
+         if kind == "ELABORATION" and (frame.predicate != "FEEL" or frame.actor):
+             kind = "COORDINATION"
+-        fragment = _reported_clause(view, frame)
++        if kind == "CONTRAST" and relation.qualifier == "SHARED_ACTOR" and frame.concept == "ROLE":
++            fragment = "เป็น" + frame.object
++        else:
++            fragment = _reported_clause(view, frame)
+         if not fragment:
+             return None
+         following.append((kind, fragment))
+--- a/experiments/thai_pilot/realization.py
++++ b/experiments/thai_pilot/realization.py
+@@ -13,6 +13,14 @@
+ _MODALITIES = {"DESIRED": "อยาก", "POSSIBLE": "อาจ", "OBLIGATED": "ต้อง", "INTENDED": "จะ"}
+ _ASSESSMENT_TARGETS = {"SPEAKER": "ตัวเอง", "ADDRESSEE": "ผม", "THIRD_PARTY": "คนที่พูดถึง"}
+ _ROLE_HOLDERS = {"SPEAKER": "คุณ", "ADDRESSEE": "ผม", "THIRD_PARTY": "คนที่พูดถึง"}
++_COPULAR_SUBJECTS = {**_ROLE_HOLDERS, "PROXIMAL": "สิ่งนี้", "DISTAL": "สิ่งนั้น"}
++
++
++def classification_clause(frame):
++    subject = _COPULAR_SUBJECTS[frame.actor]
++    label = _ROLE_HOLDERS[frame.object] if frame.predicate == "IDENTIFY" else frame.object
++    copula = "ไม่ใช่" if frame.polarity == "NEGATIVE" else ("คือ" if frame.predicate == "IDENTIFY" else "เป็น")
++    return subject + copula + label
+ 
+ 
+ def assessment_clause(frame):
+--- a/experiments/thai_pilot/knowledge_r17.py
++++ b/experiments/thai_pilot/knowledge_r17.py
+@@ -17,6 +17,7 @@
+ COMPOSITION_R28 = LEXICAL.with_name("semantic_r28.jsonl")
+ COMPOSITION_R29 = LEXICAL.with_name("semantic_r29.jsonl")
+ COMPOSITION_R30 = LEXICAL.with_name("semantic_r30.jsonl")
++COPULA = LEXICAL.with_name("copula.jsonl")
+ 
+ _snapshot = None
+ _compositional = None
+@@ -27,6 +28,7 @@
+ _hierarchical = None
+ _flexible = None
+ _foundation = None
++_copula = None
+ _lock = Lock()
+ 
+ 
+@@ -137,3 +139,16 @@
+                         additions.append(read_resource(stream))
+                 _foundation = attach_project_graph(_build_snapshot((*base.resources, *additions)))
+     return _foundation
++
++
++def copula_knowledge():
++    """Extend the current Pilot without changing the pinned foundation snapshot."""
++    global _copula
++    if _copula is None:
++        base = foundation_knowledge()
++        with _lock:
++            if _copula is None:
++                with COPULA.open(encoding="utf-8") as stream:
++                    addition = read_resource(stream)
++                _copula = attach_project_graph(_build_snapshot((*base.resources, addition)))
++    return _copula
+--- a/experiments/thai_pilot/interactive.py
++++ b/experiments/thai_pilot/interactive.py
+@@ -12,7 +12,7 @@
+ 
+ from . import VERSION, analyze
+ from .knowledge import load_knowledge
+-from .knowledge_r17 import foundation_knowledge
++from .knowledge_r17 import copula_knowledge
+ from .answer_knowledge import reviewed_examples
+ from .noun_inference import reviewed_anchors
+ from .semantics import expanded_mappings
+@@ -316,7 +316,7 @@
+     parser.add_argument("--multi-turn", action="store_true", help="Opt into experimental RAM-only context and memory")
+     args = parser.parse_args(argv)
+     try:
+-        knowledge = foundation_knowledge()
++        knowledge = copula_knowledge()
+         if args.lexicon is not None:
+             knowledge = load_knowledge(args.lexicon, base=knowledge)
+     except (OSError, ValueError):
+--- a/experiments/thai_pilot/experimental_context.py
++++ b/experiments/thai_pilot/experimental_context.py
+@@ -8,7 +8,7 @@
+ 
+ from . import _analyze_request, context_from_turn
+ from . import memory_language as language, structured_memory as memory
+-from .knowledge_r17 import foundation_knowledge
++from .knowledge_r17 import copula_knowledge
+ from .model import Analysis, Frame, SearchStage
+ from .planner import _activity_question
+ 
+@@ -154,7 +154,7 @@
+     strategy = proposal.reply.strategy or proposal.reply.route
+     provenance = ("SESSION_ROUTE",)
+     if proposal.reply.route != "NAME" and proposal._kind == "content":
+-        knowledge = foundation_knowledge() if knowledge is None else knowledge
++        knowledge = copula_knowledge() if knowledge is None else knowledge
+         initial = _analyze_request(text, turn=key, knowledge=knowledge, graph_profile="E", conversation_foundation=True)
+         response = initial.plan
+         provenance = ("PILOT_PLAN",)
+--- /dev/null
++++ b/experiments/thai_pilot/copula.jsonl
+@@ -0,0 +1,14 @@
++{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.copula.1"}
++{"type":"source","id":"COPULA_PROJECT_RESOURCE","version":"1","license":"Project-authored; project terms","origin":"Thai classification, identification and polarity response","review":"PROJECT_REVIEWED"}
++{"type":"lexeme","id":"copula.chai","canonical":"ใช่","kind":"CLASSIFICATION_COPULA","source":"COPULA_PROJECT_RESOURCE"}
++{"type":"sense","id":"copula.chai.sense","lexeme":"copula.chai","status":"GROUNDED","concept":"IDENTITY_CLASS","arguments":["ACTOR","VALUE"]}
++{"type":"form","surface":"ใช่","sense":"copula.chai.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"copula.proximal","canonical":"นี่","kind":"DEMONSTRATIVE","source":"COPULA_PROJECT_RESOURCE"}
++{"type":"sense","id":"copula.proximal.sense","lexeme":"copula.proximal","status":"GROUNDED","concept":"PROXIMAL"}
++{"type":"form","surface":"นี่","sense":"copula.proximal.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"copula.distal","canonical":"นั่น","kind":"DEMONSTRATIVE","source":"COPULA_PROJECT_RESOURCE"}
++{"type":"sense","id":"copula.distal.sense","lexeme":"copula.distal","status":"GROUNDED","concept":"DISTAL"}
++{"type":"form","surface":"นั่น","sense":"copula.distal.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"copula.doctor","canonical":"หมอ","kind":"ROLE_NOUN","source":"COPULA_PROJECT_RESOURCE"}
++{"type":"sense","id":"copula.doctor.sense","lexeme":"copula.doctor","status":"GROUNDED","concept":"หมอ"}
++{"type":"form","surface":"หมอ","sense":"copula.doctor.sense","register":"UNMARKED"}

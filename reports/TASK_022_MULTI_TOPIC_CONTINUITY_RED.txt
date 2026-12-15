@@ -1,0 +1,45 @@
+FF
+======================================================================
+FAIL: test_bound_unknown_read_and_repeat_preserve_project_focus (tests.test_task_022_multi_topic.MultiTopicTests.test_bound_unknown_read_and_repeat_preserve_project_focus)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 180, in test_bound_unknown_read_and_repeat_preserve_project_focus
+    self.assertEqual([r[1].memory_status for r in rows],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["WRITE", "UNKNOWN", "WRITE", "NO_CHANGE", "WRITE", "NO_CHANGE", "TOPIC", "FOUND"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['WRITE', 'UNKNOWN', 'UNRESOLVED', 'UNRESOLVED', 'UNRESOLVED', [34 chars]VED'] != ['WRITE', 'UNKNOWN', 'WRITE', 'NO_CHANGE', 'WRITE', 'NO_CHANGE'[14 chars]UND']
+
+First differing element 2:
+'UNRESOLVED'
+'WRITE'
+
+  ['WRITE',
+   'UNKNOWN',
++  'WRITE',
+-  'UNRESOLVED',
+-  'UNRESOLVED',
+-  'UNRESOLVED',
+   'NO_CHANGE',
++  'WRITE',
+   'NO_CHANGE',
+-  'UNRESOLVED']
++  'TOPIC',
++  'FOUND']
+
+======================================================================
+FAIL: test_evicted_predecessor_and_future_report_do_not_create_facts (tests.test_task_022_multi_topic.MultiTopicTests.test_evicted_predecessor_and_future_report_do_not_create_facts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 196, in test_evicted_predecessor_and_future_report_do_not_create_facts
+    self.assertEqual(result.memory_status, "NO_CHANGE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CAPACITY_LIMIT' != 'NO_CHANGE'
+- CAPACITY_LIMIT
++ NO_CHANGE
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.671s
+
+FAILED (failures=2)

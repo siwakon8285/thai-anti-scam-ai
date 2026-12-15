@@ -1,6 +1,6 @@
 # DESIGN — Thai Rule-based Anti-Scam AI
 
-> สถาปัตยกรรม แผนพัฒนา และหลักฐานการทดลองของโครงการ `thai-anti-scam-ai` อัปเดตสถานะ 2 ธันวาคม 2569 (2026-12-02)
+> สถาปัตยกรรม แผนพัฒนา และหลักฐานการทดลองของโครงการ `thai-anti-scam-ai` อัปเดตสถานะ 8 ธันวาคม 2569 (2026-12-08)
 
 ## Development Progress
 
@@ -25,11 +25,25 @@
 - [x] TASK-018 — `feat/v0.1-session-memory` — Name Memory ผ่าน Session API [Owner Gate, CI และ Merge](#task-018--หลักฐานจาก-owner)
 - [x] TASK-019 — `docs/markdown-cleanup` — จัดระเบียบ Markdown และคู่มือติดตั้ง Python [Owner Gate, CI และ Merge](#task-019--หลักฐานจาก-owner)
 - [ ] TASK-020 — `feat/v0.1-session-terminal-integration` — เชื่อม Session กับ Terminal Chat · Owner ยืนยัน Commit แล้ว · รอผล Final Gate และหลักฐาน Merge [ผล R4](#h-082--featv01-session-terminal-integration--task-020-r4)
-- [ ] TASK-021 — `research/thai-conversational-understanding` — วิจัยภาษาไทยและการเข้าใจบทสนทนา [ผล R1](#h-083--researchthai-conversational-understanding--task-021-r1) · [สัญญา R2](#h-084--researchthai-conversational-understanding--task-021-r2) · [Test-first R3](#h-085--researchthai-conversational-understanding--task-021-r3) · [ผล R4](#h-086--researchthai-conversational-understanding--task-021-r4) · [ผล R5](#h-087--researchthai-conversational-understanding--task-021-r5)
+- [x] TASK-021 — `research/thai-conversational-understanding` — วิจัยภาษาไทยและการเข้าใจบทสนทนา · Owner ยืนยัน Merge เขียว [หลักฐาน](#h-089--featv01-contextual-conversation--task-022-r1) · [ผล R1](#h-083--researchthai-conversational-understanding--task-021-r1) · [สัญญา R2](#h-084--researchthai-conversational-understanding--task-021-r2) · [Test-first R3](#h-085--researchthai-conversational-understanding--task-021-r3) · [ผล R4](#h-086--researchthai-conversational-understanding--task-021-r4) · [ผล R5](#h-087--researchthai-conversational-understanding--task-021-r5)
+- [ ] TASK-022 — `feat/v0.1-contextual-conversation` — Context Adapter และ Conversational Integration [Development History](#h-089--featv01-contextual-conversation--task-022-r1) · [Planner Audit R36-S2](#h-126--featv01-contextual-conversation--task-022-r36-s2) · [R36-S2 Milestone 3](#h-136--featv01-contextual-conversation--task-022-r36-s2-milestone-3) · [P0 Compatibility Audit](#h-141--featv01-contextual-conversation--task-022-p0-frozen-compatibility-audit) · [P0 Admission Adjudication](#h-142--featv01-contextual-conversation--task-022-p0-semantic-admission-adjudication) · [Independent Proof Separation](#h-143--featv01-contextual-conversation--task-022-independent-proof-separation) · [Contract Reconciliation](#h-144--featv01-contextual-conversation--task-022-proof-separation--contract-reconciliation) · [Final Adjudication](#h-145--featv01-contextual-conversation--task-022-final-proof-separation--frozen-compatibility-adjudication) · [Semantic Admission](#h-146--featv01-contextual-conversation--task-022-semantic-admission--publication-gate-reconciliation) · [Foundation Repair Preflight](#h-147--featv01-contextual-conversation--task-022-final-foundation-integrity-repair--verification) · [Snapshot Authority Contract](#h-149--featv01-contextual-conversation--task-022-snapshot-authority--candidate-provenance-contract) · [Snapshot Authority Reconciliation](#h-150--featv01-contextual-conversation--task-022-snapshot-authority-contract-reconciliation) · [Frozen S2 Adjudication TASK-022A](#h-151--featv01-contextual-conversation--task-022a-frozen-s2-compatibility-adjudication) · [Historical Isolation TASK-022B](#h-152--featv01-contextual-conversation--task-022b-historical-baseline-isolation-and-exact-wire-closure) · [Normative Test-first TASK-022C](#h-153--featv01-contextual-conversation--task-022c-normative-exact-wire-test-first-red) · [Root Cause Consolidation TASK-022D](#h-154--featv01-contextual-conversation--task-022d-normative-red-root-cause-consolidation) · [Foundation Runtime Repair TASK-022E](#h-155--featv01-contextual-conversation--task-022e-central-foundation-runtime-repair) · [Neutral Source Coverage TASK-022G](#h-157--featv01-contextual-conversation--task-022g-neutral-source-coverage-repair) · [Authoritative Search Budget Replay TASK-022H-R1](#h-158--featv01-contextual-conversation--task-022h-r1-authoritative-search-budget-replay) · [Search Budget Evidence Preservation TASK-022H](#h-159--featv01-contextual-conversation--task-022h-search-budget-evidence-preservation) · [Event Evidence and Candidate Isolation Test-first](#h-169--featv01-contextual-conversation--task-022-event-evidence-lineage-and-candidate-isolation-test-first) · [Event Publication Foundation Repair](#h-170--featv01-contextual-conversation--task-022-event-publication-foundation-repair) · [Independent Findings Test-first](#h-171--featv01-contextual-conversation--task-022-independent-findings-test-first-consolidation) · [Foundation Repair Consolidation](#h-172--featv01-contextual-conversation--task-022-foundation-repair-consolidation) · [Everyday Conversation](#h-202--featv01-contextual-conversation--task-022-milestone-3-everyday-conversation) · [Project Memory Authorization](#h-203--featv01-contextual-conversation--task-022-r2-b-stage-1-project-memory-authorization)
 
-**สถานะระบบ** Name Memory ใช้ผ่าน Terminal Chat และ Python Session API ส่วนข้อความทั่วไปใช้ผลจาก Engine แบบข้อความเดี่ยวผ่าน Session delegation Manual Review ของ TASK-012 ยัง Pending 32/32 รายการ [สถาปัตยกรรมปัจจุบัน](#5-สถาปัตยกรรม-ai-ของเรา) · [รายงาน TASK-012](reports/v0.1-development-evaluation.md)
+- [ ] TASK-023-PYBOT — PyBot English NLP Feasibility Audit · รอ Source snapshot ที่ Owner อนุญาต [H-160](#h-160--task-023-pybot-pybot-english-nlp-feasibility-audit)
+- [ ] TASK-023C — Comparative Language Architecture Experiment · ต้นแบบแยกสำหรับตรวจอิสระ · Translation Bridge รอ engine ที่อนุญาต [H-161](#h-161--task-023c-comparative-language-architecture-experiment)
 
-**งานถัดไป** Owner ทบทวนผล R5 และข้อเสนอ Context Adapter ที่สร้างบริบทจาก Turn จริง ใช้ candidate worktree สำหรับ Owner Final Gate ของ TASK-021 ส่วน TASK-020 ยังรอหลักฐาน [ผลสำรวจ R5](reports/thai-conversation-refinement-r5.md) · [Source Integrity Gate](AGENTS.md#source-integrity-ก่อน-commit-และ-push)
+**สถานะระบบ** Terminal Chat ใช้ Conversational Session พร้อม Name Memory, Legacy Engine และ contextual analysis ตามเส้นทางที่รองรับ Manual Review ของ TASK-012 ยัง Pending 32/32 รายการ [สถาปัตยกรรมปัจจุบัน](#5-สถาปัตยกรรม-ai-ของเรา) · [รายงาน TASK-012](reports/v0.1-development-evaluation.md)
+
+**TASK-022 OPEN** Phase 3 Partial Understanding & Natural Clarification ผ่านการตรวจ Local ในขอบ Phase 3 และรอ Owner Verification กับ Independent Review. [H-194](#h-194--featv01-contextual-conversation--task-022-phase-3)
+
+**Semantic Session Memory · Implemented and integrated** Experimental Pilot ใช้หลักฐานร่วมกับ Grammar, Session และ Dialogue Planner เพื่อจำ เรียกคืน และแก้ข้อมูลใน RAM. TASK-022 คง OPEN รอ Owner Verification และ Independent Review. [H-197](#h-197--featv01-contextual-conversation--task-022-end-to-end-session-memory)
+
+**Multi-topic Discourse · Implemented and integrated** Pilot Track B ใช้ Focus ที่ผูก revision และลำดับหัวข้อจาก Turn ที่เผยแพร่แล้ว. Resolver ตรวจเอกลักษณ์โครงการก่อนประกอบหลาย Turn และแยกข้อคิดเห็น ความต้องการ แผน และเหตุการณ์. [H-198](#h-198--featv01-contextual-conversation--task-022-multi-topic-contextual-conversation)
+
+**Lexical Evidence Preservation · Implemented and integrated** Pilot Track B ส่งขอบคำ exact จาก Word List และ WordNet ในรอบกู้ทางอ่านที่ไม่มี Candidate เดิม. เฉพาะ Graph witness ที่มีสิทธิ์ในกรอบความชอบจึงสร้างผลอ่านเชิงความหมายในเส้นทางใหม่. [H-200](#h-200--featv01-contextual-conversation--task-022-milestone-1-lexical-evidence)
+
+**Semantic Sufficiency and Dialogue Continuity · Implemented and integrated** Pilot Track B ใช้ reviewed overlay กับผลอ่านเดิมที่ยังไม่ครบ และรักษาความหมายที่ยืนยันแล้วผ่าน Candidate Admission. Adapter ใช้หลักฐานจากคำถามหรือเหตุการณ์รับสิ่งของที่เผยแพร่แล้วกับคำตอบ Turn ถัดไป. [สัญญา](docs/task-022-m2-semantic-continuity.md)
+
+**อ่านสถาปัตยกรรมปัจจุบัน** เริ่มจาก [ขอบเขตและสถาปัตยกรรม](#5-สถาปัตยกรรม-ai-ของเรา) และ [แผนที่เอกสาร](#65-แผนที่เอกสาร). หลักฐานการตรวจและสถานะของแต่ละรอบอยู่ใน [Development History](#11-development-history-บันทึกเพิ่มตามงานจริง).
 
 ## 1. วัตถุประสงค์และขอบเขต
 
@@ -148,9 +162,13 @@ Codex เสนอ Memory ใน V0.1; เอกสารนี้เสนอ�
 
 ### 5.1 Prototype V0.1
 
-ภาพรวมแบ่งเส้นทางที่เชื่อมใช้งานจริงของ Terminal Chat, Session และ Engine ออกจาก Linguistic Analyzer และ Response Planner ที่เรียกแบบ Standalone [แผนภาพระบบใน README](README.md#system-architecture)
+| เส้นทาง | องค์ประกอบและขอบเขต |
+| --- | --- |
+| **Implemented and integrated · Production** | `run_chat.py` รับอินพุตและส่งผลผ่าน `thai_ai.conversation`. API ใช้ Name Memory, Legacy Engine หรือ Context Adapter กับ Linguistic Analyzer/Response Planner ตามหลักฐานและลำดับสิทธิ์. |
+| **Standalone · Core Python APIs** | `process_text()` ให้ Intent เดียวและผลตอบ. `decide()` ให้เหตุผลการเลือก. Analyzer/Planner และ Name Memory Session มีจุดเรียกแยกสำหรับผู้เรียกที่ถือ state เอง. |
+| **Experimental · Thai Pilot** | `experiments/thai_pilot` คืน analysis และ plan ผ่าน `analyze()`. CLI ค่าเริ่มต้นเรียกแบบ Standalone. `--multi-turn` ใช้ publication lifecycle ของ Conversation API และถือ structured store แยก. |
 
-Engine ให้ผลซ้ำเมื่อ Input กับชุดกฎตรงกัน `process_text()` คืน Intent เดียวจากแปดประเภท ส่วน `decide()` เปิดผลตัดสินและหลักฐานสำหรับการตรวจย้อนกลับ พฤติกรรม `UNKNOWN` และ `EMPTY_INPUT` ใช้เส้นทางตามสัญญา [Behavioral Specification](docs/v0.1-behavior.md) · [Engine Integration Contract](#54-engine-integration-contract-v01)
+[แผนภาพภาพรวมและคำสั่งใช้งาน](README.md#system-architecture) · [Engine contract](#54-engine-integration-contract-v01) · [Pilot evidence flow](#57-thai-pilot-report-integration--การส่งหลักฐานถึงคำตอบ)
 
 ### 5.2 เป้าหมายสถาปัตยกรรมระยะยาว
 
@@ -158,16 +176,16 @@ Engine ให้ผลซ้ำเมื่อ Input กับชุดกฎต
 
 ```mermaid
 flowchart TD
-    A[ข้อความภาษาไทย] --> B[Normalization]
-    B --> C[Intent และ Context]
-    D[Session State] <--> C
-    C --> E[Rule Engine]
-    F[Knowledge Base พร้อมแหล่งอ้างอิง] --> E
-    E --> G[Risk Assessment]
-    G --> H[Explanation และ Advice]
-    H --> I[CLI หรือ Application]
-    J[ชุดทดสอบอิสระ] --> E
-    J --> K[Benchmark Report]
+    A["Thai Input · ข้อความภาษาไทย"] --> B["Normalization · เตรียมข้อความ"]
+    B --> C["Intent and Context · เจตนาและบริบท"]
+    D["Session State · สถานะการสนทนา"] <--> C
+    C --> E["Rule Engine · ประมวลผลตามกฎ"]
+    F["Knowledge Base · ฐานความรู้พร้อมแหล่งอ้างอิง"] --> E
+    E --> G["Risk Assessment · ประเมินความเสี่ยง"]
+    G --> H["Explanation and Advice · อธิบายและให้คำแนะนำ"]
+    H --> I["CLI or Application · ช่องทางใช้งาน"]
+    J["Independent Tests · ชุดทดสอบอิสระ"] --> E
+    J --> K["Benchmark Report · รายงานผลประเมิน"]
 ```
 
 Risk Result ควรมีระดับความเสี่ยง ประเภทที่เกี่ยวข้อง Rule ID หลักฐาน และคำแนะนำ ไม่แสดงคะแนนเป็นความน่าจะเป็นว่าบุคคลเป็นมิจฉาชีพเมื่อยังไม่ผ่าน Calibration; การไม่พบสัญญาณไม่ได้แปลว่าปลอดภัย ไม่พบข้อมูลเพียงพอให้ Abstain หรือถามเพิ่ม
@@ -207,13 +225,171 @@ Engine แชร์เส้นทางตั้งแต่ Normalization ถ�
 
 ### 5.5 Terminal Chat และ Feedback
 
-CLI ถือ Session State ใน RAM เรียก `transition()` ต่อข้อความ ตรวจ version และ Turn ID ก่อน commit แล้วจึงแสดงผล Feedback History ใช้เรียกข้อความเดิมและเลือกชุดส่งออกหลัง Consent `/reset` ล้างความจำกับ history ในโปรแกรมและคง Debug/Trace [คู่มือใช้งาน](README.md#getting-started) · [สัญญา Caller](docs/v0.1-session-terminal-integration.md#สัญญา-caller-และการเผยแพร่ผล)
+`prepare_turn()` สร้างข้อเสนอจาก immutable snapshot. `accept_turn()` ตรวจ TurnKey, generation และ version ก่อนยืนยัน Name transition และออก ticket. `deliver_reply()` ตรวจ write count และ flush ก่อนสร้าง published context. การส่งที่ไม่ยืนยันไม่ทำให้คำถามจาก ticket นั้นเป็น antecedent. Terminal เก็บคู่ที่ผ่านเงื่อนไขในประวัติ RAM สำหรับการเรียกดูหรือส่งออก.
 
-รายงาน Legacy-only ใช้ v1 ส่วนรายงานที่มีผล Session ใช้ v2 ทั้งสองคำนวณ `engine.source_sha256` ตอนสร้าง Preview โดยเรียงไฟล์ `.py` ใน Core ตามพาธเทียบกับ `thai_ai/` แล้วป้อนพาธ POSIX แบบ UTF-8, NUL และ SHA-256 แบบไบต์ของแต่ละไฟล์เข้า digest ค่า `engine.commit` เป็น `null` ค่า hash อ้างถึง source บนดิสก์ในเวลานั้น การยืนยัน loaded runtime และ revision มีขั้นตรวจแยกใน Development Runner [Feedback Schema v1](docs/feedback-schema-v1.json) · [Feedback Schema v2](docs/feedback-schema-v2.json) · [Source fingerprint](terminal_feedback.py) · [Development Runner](scripts/development_runner.py)
+Opt-in Pilot ให้ Name route มาก่อน. Memory constructions ตรวจหลักฐานจาก Turn ปัจจุบันกับ Snapshot และ license จาก Grammar. Discourse context ผูก entity และ revision กับ Turn ที่เผยแพร่สำเร็จ. Planner ใช้ผล Admission หรือ Retrieval เพื่อเลือกการตอบและถามชี้แจง. Reducer ผูก write proposal กับ exact Store และยืนยันหลัง receipt. `SIMULATE` ใช้ค่าเดิมคำนวณชั่วคราว พร้อมเป็นตัวอ้างของสิ่งของใน Turn ถัดไป. [สัญญา publication](docs/v0.1-context-adapter-r2-contract.md#2-publication-lifecycle-และ-recovery) · [สัญญา Pilot Memory](docs/task-022-integrated-contextual-conversation-contract.md#9-implemented-session-behavior) · [แผนภาพปัจจุบัน](README.md#system-architecture)
+
+Multi-topic ใช้ Focus และ ticket เดิม พร้อมดัชนีเฉพาะการเปิดหัวข้อโครงการที่เผยแพร่แล้ว. ดัชนีถือ entity, label และ Source. Slot values ทั้งหมดอยู่ใน Semantic Store เดียว. Explicit reentry ผูก topic ที่พักไว้ได้ ส่วนการใช้คำอ้างใน Turn ถัดไปต้องตรวจ compatibility กับ active revision. ข้อความต่อเนื่องที่ผ่าน admission ใช้ `DISCOURSE` และบันทึก antecedent ใน Source. คำถามเชิงประวัติใช้ immediate predecessor ที่ยังเก็บอยู่. [Discourse และ Reference Contract](docs/task-022-multi-topic-contract.md)
+
+รายงาน Legacy-only ใช้ v1 รายงานที่มี Name Memory ใช้ v2 และเมื่อมี contextual reply ใช้ v3 ทุกแบบคำนวณ `engine.source_sha256` ตอนสร้าง Preview โดยเรียงไฟล์ `.py` ใน Core ตามพาธเทียบกับ `thai_ai/` แล้วป้อนพาธ POSIX แบบ UTF-8, NUL และ SHA-256 แบบไบต์ของแต่ละไฟล์เข้า digest ค่า `engine.commit` เป็น `null` Hash อ้าง source บนดิสก์ ณ เวลานั้น การยืนยัน loaded runtime และ revision มีขั้นตรวจแยกใน Development Runner [v1](docs/feedback-schema-v1.json) · [v2](docs/feedback-schema-v2.json) · [v3](docs/feedback-schema-v3.json) · [Source fingerprint](terminal_feedback.py)
 
 ### 5.6 Name Memory ผ่าน Python Session API
 
-`thai_ai.session` เก็บชื่อเรียกหนึ่งค่าต่อ Session ผ่าน immutable snapshot ใน RAM `new_session()`, `transition()` และ `reset_session()` แยกจาก Engine แบบข้อความเดี่ยว Caller ถือ State และตรวจ Session ID, generation และ revision ก่อน commit หรือเผยแพร่ผล API รองรับการบอกชื่อ เรียกคืน ยืนยัน และแก้ไขตามกรอบที่ระบุ รวมการถามกลับเมื่อหลักฐานไม่พอ การถอนเฉพาะชื่อและ State สำหรับบริบททั่วไปอยู่ในงานอนาคต [Name Memory Contract](docs/v0.1-name-memory-contract.md) · [Amendment R5.1](docs/v0.1-name-memory-contract.md#amendment-r51) · [ตัวอย่าง API](README.md#name-memory-ผ่าน-session-api)
+`thai_ai.session` เก็บชื่อเรียกหนึ่งค่าต่อ Session ผ่าน immutable snapshot ใน RAM `new_session()`, `transition()` และ `reset_session()` แยกจาก Engine แบบข้อความเดี่ยว Caller ถือ State และตรวจ Session ID, generation และ revision ก่อน commit หรือเผยแพร่ผล API รองรับการบอกชื่อ เรียกคืน ยืนยัน และแก้ไขตามกรอบที่ระบุ รวมการถามกลับเมื่อหลักฐานไม่พอ การถอนเฉพาะชื่ออยู่ในงานอนาคต ส่วนบริบททั่วไปอยู่ใน API `thai_ai.conversation` [Name Memory Contract](docs/v0.1-name-memory-contract.md) · [Amendment R5.1](docs/v0.1-name-memory-contract.md#amendment-r51) · [ตัวอย่าง API](README.md#name-memory-ผ่าน-session-api)
+
+### 5.7 Thai Pilot report integration · การส่งหลักฐานถึงคำตอบ
+
+**Experimental · Standalone และ opt-in multi-turn** เส้นทาง Production อยู่ใน [README](README.md#system-architecture) ส่วนทิศทางพัฒนาระยะยาวอยู่ใน [5.2](#52-เป้าหมายสถาปัตยกรรมระยะยาว).
+
+```mermaid
+flowchart LR
+    Text["Text view · RAW/NFC และพิกัด"] --> Origin["Analysis origin · ผูก TextView, Turn และ exact Snapshot"]
+    Resources["Resource snapshot · JSONL, valency และ Project Concept Graph"] --> Origin
+    Origin --> Lattice["Lexical lattice · ทางแบ่งและ sense"]
+    Resources -->|lexical licenses และ class paths ที่ตรวจแล้ว| Grammar["Shared Clause Evaluator · ประกอบ typed roles"]
+    Lattice --> Parent["Construction dispatch · ตรวจขอบและสิทธิ์ของ clause"]
+    Parent --> Grammar
+    Grammar -->|lexical edge identity, scope, cue และสิทธิ์ประเมิน| ClauseCache["Clause cache · ถือ lexical edges ภายใน Analysis"]
+    ClauseCache -->|reuse reading พร้อมหลักฐานเดิม| Grammar
+    Lattice --> Proof["Noun proof · ใช้ exact lemma และ role anchor"]
+    Index["Thai OMW and Princeton index · lemma และ taxonomy"] --> Proof
+    Lattice -->|Track B ไม่มี candidate และมีช่วง OOV| Boundary["Resource boundaries · Word List และ WordNet พร้อมพิกัด"]
+    Boundary -->|ทวนทางแบ่ง| Grammar
+    Boundary -->|อนุญาตเมื่อผ่านทั้ง sense และ THEME license| Proof
+    Index --> Inspect["Diagnostics · รูปคำ association และหลักฐาน"]
+    Proof -->|ตรวจ Grammar ซ้ำเมื่อยังไม่มีผลครบ| Graph["Graph reparse · inferred edge และนโยบาย clause ของ Analysis เดิม"]
+    Graph -->|ผลครบตามสัญญาเดิม| Intake["Candidate registration · ผูกเจ้าของกับ Analysis และ Turn ก่อนเลือก"]
+    Graph -->|counted ACQUIRE/THEME และ clause อิสระ| Binding["Proof validation · ตรวจเจ้าของและขอบของหลักฐาน"]
+    Grammar --> Composition["Clause and Relation Composition · ตรวจ endpoint และแยก cue จากเนื้อหา"]
+    Grammar --> Help["Help composition · ผูกผู้ช่วย ผู้รับ ขอบปฏิเสธ และ Speech Act"]
+    Help --> Frame
+    Grammar --> Situated["Event roles · ผูกหัวคำและตัวเชื่อมกับจุดหมาย สถานที่ หรือผู้ร่วมกิจกรรม"]
+    Situated --> Frame
+    Frame -->|situated event หรือ decline ใน Track B| Claims
+    Frame -->|Grammar reading ที่มี HELP_BENEFACTIVE| Claims["Construction Evidence · ผูก exact reading กับ lexical path และ Analysis เดิม"]
+    Grammar --> Temporal["Temporal attachment · ผูกคำบอกเวลาอ้างอิงและแง่ลักษณะกับ Frame"]
+    Temporal --> Frame
+    Frame -->|reading ที่มี temporal attachment หรือ TEMPORAL link| Claims
+    Grammar --> LinkedTail["Asserted LINK endpoints · คงคำลงท้ายและวรรคตอนตามหลักฐานราย Act"]
+    LinkedTail -->|assessment pair แบบ opt-in| Composition
+    Composition --> Frame["Frame, Act and Relation · เก็บความหมาย unknown และหลักฐาน"]
+    Frame --> Intake
+    Binding --> Intake
+    Origin --> Intake
+    Intake --> Evidence["Candidate validation · ตรวจเจ้าของ, Event, classifier evidence และ Coverage"]
+    Claims -->|ตรวจ claim และ identity ก่อนให้สิทธิ์| Evidence
+    Text -.-> Evidence
+    Evidence -->|ผ่านและบันทึก Admission ราย owner| Arbiter["Arbitration · จัดกลุ่มตามความหมายและเก็บหลักฐานรายเจ้าของ"]
+    Lattice -->|หมดงบที่จำเป็น| Cutoff["Incomplete Search · คง Lexemes และหลักฐานจาก owner เดิม"]
+    Grammar -->|หมดงบที่จำเป็น| Cutoff
+    Evidence -.-> Cutoff
+    Arbiter --> Selection["Selection validation · ตรวจดัชนีและสิทธิ์ราย Candidate ใน Analysis ปัจจุบัน"]
+    Lattice -->|ค้นครบโดยไม่มีทางอ่าน| Coverage["Lexical coverage · ตรวจ adjacency และเก็บช่วง OOV"]
+    Coverage -->|UNSUPPORTED| Plan
+    Coverage -->|ค้นครบและมีจุดคั่นตามเงื่อนไข| ClauseDiagnostics["Clause diagnostics · ใช้ Clause Evaluator บน exact path เดิม"]
+    ClauseDiagnostics --> Inspect
+    Selection --> Focus["Independent focus · ยืนยัน clause และ boundary รายเจ้าของ"]
+    Selection -->|direct assessment ทุก Frame ในขอบที่เลือก| Validation["Assessment admission · ทวน owner, Frame, Acts, Relation และ Coverage"]
+    Focus -->|projection owner และ proof ของทางอ่านร่วม| Validation
+    Text -.-> Validation
+    Validation -->|typed proof หรือเหตุปฏิเสธ| Plan["Planner and Realizer · เรียบเรียงหรือเลือกงดสรุป"]
+    Cutoff -->|ABSTAIN และ selection ว่าง| Plan
+    Cutoff --> Inspect
+    Selection -->|Event ที่เลือก| EventGrant["Frame publication grant · ตรวจ Admission และ exact Frame, Act, Relation"]
+    Focus -->|Event ในกรอบอิสระ| EventGrant
+    EventGrant -->|exact Frame และ Act จาก owner เดิม| Plan
+    EventGrant -->|exact Frame และ Act ของเหตุการณ์ใน Track B| EverydayPlan["Everyday strategy · เลือกการตอบตาม modality, polarity และ Act"]
+    EverydayPlan --> EverydayText["Thai realization · เรียบเรียงบทบาทที่เลือก"]
+    EverydayText --> Adapter
+    Selection -->|คู่ clause หรือ common Frame จากทุกทางอ่าน| Ack["Clause acknowledgment · ตรวจขอบจุดหรือ exact LINK ในโหมด opt-in"]
+    Validation -->|selected AssessmentProof| Ack
+    Ack -->|Grant ราย Frame และ relation เมื่อยืนยันทั้งคู่| Plan
+    Arbiter --> Inspect
+    Plan --> Inspect
+    Plan -->|Track B อ่านได้บางส่วนหรือยังอ่านไม่ได้| Completion["Resource completion · ตรวจ reviewed form และรักษาความหมายเดิม"]
+    Completion -->|เริ่ม Analysis ใหม่ด้วย overlay และ Turn เดิม| Origin
+    Completion -->|complete owner ผ่านตรวจ| Adapter["Pilot Session Adapter · ผูก Dialogue plan กับหลักฐานสอง Turn"]
+    Plan --> Adapter
+    Adapter -->|current desire และ Focus จาก Turn ก่อน| ProjectAuth["Project Intent Authorization · ตรวจบทบาทของโครงการและพิกัดหลักฐาน"]
+    ProjectAuth -->|ผลอ่านที่ผ่านหรือใช้แผน Pilot| Adapter
+    Adapter --> Delivery["Shared publication · ตรวจ receipt ว่าส่งสำเร็จ"]
+    Delivery -->|มี question หรือ acquisition ที่ผ่านสิทธิ์| Prior["Adjacent published evidence · เก็บ Analysis เดิมใน RAM หนึ่ง Turn"]
+    Prior -->|ตรวจเจ้าของ question หรือ referent| Adapter
+```
+
+| หน้าที่ | Module และหลักฐานที่ส่งต่อ |
+| --- | --- |
+| **Text and recovery · รูปข้อความและการซ่อม** | `orthography` สร้าง TextView และ RAW/NFC spans. `lexicon` เก็บ alternate edges ส่วน `spelling` เสนอ edit ภายใต้งบและต้องผ่านหลักฐาน Grammar ก่อนยืนยัน. |
+| **Knowledge · แหล่งความรู้** | `knowledge` ตรวจ schema, source, sense และ relation ก่อนสร้าง read-only snapshot. `vocabulary` ตรวจรูปคำ ส่วน `semantics` ส่ง association ให้ตรวจ. `noun_inference` ส่ง proof ให้ grammar reparse ตาม role และ anchor. |
+| **Meaning · การประกอบความหมาย** | `grammar` และ `phrases` ผูกกรอบกับ argument, scope, เวลา, quantity และ boundary. Shared evaluator ใช้ grounded slots ของ S1 สำหรับ standalone quality, qualified role และอนุประโยคย่อยที่ parent ให้สิทธิ์. Frame เก็บ clause polarity ส่วน assessment เก็บ attachment, modifier polarity และ evidence refs. Candidate เก็บ Frame, Act, Relation, lexical path, references และ provenance ที่ใช้ตรวจ. |
+| **Clause cache · การใช้ผลอนุประโยคซ้ำ** | `parse().simple()` ใช้ผลที่ถือ Evidence ซ้ำเมื่อลำดับ identity ของ lexical edges, scope, cue, reattach mode และสิทธิ์สร้าง assessment ตรงกัน. Entry ถือ edges ไว้ตลอดอายุ key. `analyze()` สร้าง cache ใหม่ในแต่ละ Analysis และจับกับ Knowledge snapshot ของรอบนั้น. |
+| **Selection and response · การเลือกทางอ่านและคำตอบ** | `analyze()` ตรวจเจ้าของ proof และเก็บทางอ่านของ graph-backed partial ในขอบ counted `ACQUIRE/THEME/DIRECT` ที่มีจุดและ clause อิสระ. `sufficiency.independent_focus` ให้ `planner` ใช้ proposition ที่ยืนยันร่วมกัน ส่วนหลักฐานเฉพาะทางอยู่ใน candidate เดิม. เมื่อมี conflict หลังค้นครบ ผลเป็น `AMBIGUOUS` และ Planner ถามชี้แจง. |
+
+การยืนยันความหมายอาศัย **grounded sense และ role evidence** ร่วมกัน. Lexical-only มีไว้ตรวจและไม่บัง proof ที่มีหลักฐาน. Search limit ของขั้นที่จำเป็นให้ `ABSTAIN/INCOMPLETE`. การใช้ผลกราฟแบบ partial ยังจำกัดที่โครงสร้างข้างต้น. การผูกอนุประโยคแบบอื่นและ general reference resolution ยังมีข้อจำกัด. [หลักฐาน R35](reports/thai-pilot-r35.md) · [ทะเบียนข้อจำกัด](reports/thai-pilot-r29.md#foundation-gap-register)
+
+**Implemented and integrated · R36-S2 Phase 1 ใน Experimental Pilot** ผูก Candidate กับ Analysis และ `TurnKey` หรือ standalone invocation ใน RAM. ตรวจโครงสร้าง RAW/NFC, endpoints และข้อมูลซ้อนก่อนเลือก focus หรือรวมความหมาย. กลุ่มความหมายเดียวเก็บทะเบียนรายเจ้าของ และเลือกจากดัชนีที่ตรวจชนิด ขอบ และความซ้ำแล้ว. B1 ตรวจ assessment ก่อน Arbitration และตรวจซ้ำใน Planner. Grammar และ Admission ใช้กติกา clause roles ร่วมกันสำหรับ CAUSE/CORRECTION. สำหรับ `PARTIAL` นั้น B1 ย้อนทะเบียนเพื่อระบุ boundary ที่ใช้เลือก focus และตรวจ Relation, endpoint Acts, lexical cue และส่วนที่ยังไม่รู้ตามขอบของเจ้าของ. Direct assessment เทียบทุก Frame กับขอบในทะเบียน โดยการเลือกกรอบเดียวอย่างเจาะจงต้องผูกกับ Frame ของเจ้าของที่ขั้น Source Selection. แผน assertion ใช้ symbolic paths ใน `Plan.basis` ส่วนแผนที่งดสรุปหลายกรอบเก็บ paths ใน proof ราย Frame พร้อม Analysis Verdict เดิม. [ผลตรวจและข้อจำกัด](reports/thai-pilot-r36-s2-phase1-partial-multiframe.md)
+
+ใน shared `PARTIAL` Arbitration ส่งเจ้าของที่ผูกกับ Projection ตั้งแต่สร้างผล. Source Selection ตรวจสิทธิ์ของเจ้าของนั้นกับ selected set. B1 ใช้ projected records ของเจ้าของเดิมและตรวจหลักฐานของทางอ่านร่วมแยกกัน. การสลับลำดับหลังตรึง Projection จึงคงเจ้าของของ `Plan.basis`. [Projection Ownership Repair](reports/thai-pilot-r36-s2-shared-partial-ownership.md)
+
+**Implemented and integrated · R36-S2 Milestone 2 ใน Experimental Pilot** `_sequence()` ให้สิทธิ์สร้าง assessment เมื่อพบคู่ clause ที่คั่นด้วยจุดหรือ grounded `LINK/COORDINATION`. คู่สมบูรณ์ต้องมี `DIRECT/ASSERTED` หนึ่ง Frame และ `STATE` หนึ่ง Act ต่อ clause. ทั้งคู่สมบูรณ์และคู่ที่มี independent fragment ใช้ Candidate registration และ B1 ก่อน Arbitration. Planner ใช้ proof ของ focus เดียวที่ผ่านการตรวจ และงดสรุป complete multi-frame assessment พร้อมเก็บ proofs. [Behavioral Contract](docs/thai-pilot-r36-s2-grammar-composition-contract.md) · [ผลตรวจ Milestone 2](reports/thai-pilot-r36-s2-milestone-2-grammar-composition.md)
+
+**Implemented and integrated · R36-S2 Milestone 3 ใน Experimental Pilot** Clausal path ประกอบ typed assessment กับ `PARTIAL_ARGUMENT` ได้ทั้งสองฝั่งของจุด. Parent ประกอบ unknown จาก lexical content ซึ่งแยกจาก boundary cue ตั้งแต่ก่อนลงทะเบียน Candidate. Act span ยังคงรวม punctuation tail ตามตำแหน่งเดิม. B1 ตรวจ cue, endpoints, unknown และ unresolved reference ตามเจ้าของเดียวกันก่อน Arbitration และตรวจซ้ำใน Planner. `TextView.span()` คืน RAW mapping ของ unknown ใน Analysis ที่ยังเป็น `PARTIAL`. [หลักฐานและข้อจำกัด Milestone 3](reports/thai-pilot-r36-s2-milestone-3-partial-boundary-integrity.md)
+
+**Proposed · P0 Fragment Authority และ Source Coverage** กำหนดให้ตรวจสิทธิ์ของ fragment role จาก predicate, construction และ lexical evidence ของ Candidate และตรวจเนื้อหาต้นฉบับก่อนให้สิทธิ์แข่งขัน. เสนอใช้หลักฐานจาก owner เดียวกันทวนที่ B1 และ Planner โดยรักษา independent focus และ Analysis Verdict. [Contract](docs/thai-pilot-r36-s2-p0-fragment-contract.md) · [Test-first Matrix](docs/thai-pilot-r36-s2-p0-fragment-test-matrix.md)
+
+**Proposed · P0 Contract Repair** แยก predicate authority จาก argument evidence และผูก valency กับ snapshot ของ Candidate. ตรวจ Source Coverage ทั้ง TextView และเชื่อม RAW/NFC ราย component ก่อนจัดอันดับ. Semantic Oracle ตรวจข้อยืนยันที่ส่งถึง Realizer และแยกการประเมิน surface โดยคน. [สัญญาและ Transfer Evidence](docs/thai-pilot-r36-s2-p0-fragment-contract.md#predicate-authority-และ-argument-evidence) · [หลักฐานและ Frozen Fixture Proposal](reports/thai-pilot-r36-s2-p0-contract-repair.md)
+
+**Proposed · P0 Contract Closure** แยก Frozen Coordinate Oracle จาก licensed Ownership Oracle และกำหนด diagnostic paths ของ snapshot, predicate license, valency และ argument ภายใต้ selected owner. Companion tests ตรึง Expected RED สำหรับ trace และ authority ที่ขาด. การย้าย Frozen Fixtures รอตรวจรับ. [Trace Contract](docs/thai-pilot-r36-s2-p0-fragment-contract.md#knowledge-snapshot-binding) · [Closure evidence](reports/thai-pilot-r36-s2-p0-contract-closure.md)
+
+**Proposed · P0 Non-Frozen Authority Fixtures** คง Frozen S2 ทั้งชุด. เทสต์ใหม่ใช้ Candidate ที่ parse จาก bundled resources สำหรับ Predicate Authority, Argument Evidence และ Snapshot Binding แล้วแยก controlled registration/handoff กับ coordinate fixture. ใช้ READ complement A/B ใน RAM ทวนข้อกำหนดเดียวกันโดยคง Runtime เดิม. [Test contract](docs/thai-pilot-r36-s2-p0-fragment-contract.md#non-frozen-authority-fixtures) · [ผลตรวจ](reports/thai-pilot-r36-s2-p0-nonfrozen-fixtures.md)
+
+**Proposed · P0 Gate Compatibility** การแยก Coordinate และ legacy route ช่วยรักษาพิกัดกับ diagnostic envelope. Frozen typed partial positives ที่ขาด predicate ยังมี oracle ให้ B1 รับ จึงต้องให้ Owner ตัดสิน compatibility contract ก่อนเปิด Gate ที่ intake และ Planner. [Compatibility Audit](reports/thai-pilot-r36-s2-p0-frozen-compatibility-audit.md) · [Call-site Matrix](reports/thai-pilot-r36-s2-p0-frozen-compatibility-matrix.md)
+
+**Proposed · TASK-022 Independent Proof Separation** แยก assessment semantics (S), fragment Role (R), independent boundary (B) และ whole-source coverage (C). Planner ใช้ S+B+C ของ selected owner เดียวกัน และเพิ่ม R เมื่อ claim พึ่ง licensed slot. เก็บ local S ที่หลักฐานครบแม้ assertion ตก. Native role-free, exact Frozen/P0-F02 admission และ trusted snapshot ingress ยังรอ Owner ตัดสิน. [Contract และ dependency diagram](docs/thai-pilot-independent-proof-contract.md#semantic-admission-and-publication-gate) · [Controlled evidence](reports/thai-pilot-semantic-admission-gate-reconciliation.md)
+
+**Proposed · TASK-022 Snapshot Authority** แยก Resource Digest, canonical Graph Fingerprint และ Snapshot Identity หลังรวม overlays. Trusted AnalysisOrigin ผูก Candidate ownership และ component provenance ก่อน Arbitration. Planner ใช้ S+B+C สำหรับ independent assertion และเพิ่ม R ตาม dependency. Clause Cache คง reuse ใน Analysis/snapshot/policy เดิม. P0-F02 เป็น Normative Safety Contract และ Frozen S2 ใช้เป็น Historical Baseline ตาม Owner decision. ชุด TASK-022C บันทึกช่องว่างของ wire ปัจจุบัน. [ผล Test-first RED](reports/NORMATIVE_EXACT_WIRE_TEST_FIRST_RED.md) [Contract และ Mermaid](docs/thai-pilot-snapshot-authority-contract.md) · [Final Matrix](docs/thai-pilot-snapshot-authority-test-matrix.md)
+
+**Proposed · TASK-022D Foundation Repair** ให้ finalized Snapshot/Analysis ออก authority ก่อน lattice แล้วตรวจ Evidence lineage, RAW/NFC ราย component และ C ทั้ง TextView ก่อน Arbitration. B1 แยก S/R/B และ claim dependencies. Planner ใช้ selected proof เพื่อออก publication grant. Clause Cache ต้องคุม scope ตั้งแต่ lookup. ข้อเสนออิง RED ที่รันซ้ำและ probes แบบเปลี่ยนทีละเงื่อนไข. [Dependency graph และ repair order](reports/NORMATIVE_RED_ROOT_CAUSE_CONSOLIDATION.md#6-proposed-central-repair-architecture)
+
+**Implemented and integrated · TASK-022E Experimental Pilot** Compiler ออก Snapshot Authority เมื่อรวม policy, valency, complements และ graph. Analysis ผูก exact lexical lineage และ Turn. Candidate registration ตรวจ Role, whole-source coverage และ RAW/NFC ราย component ก่อน Arbitration. Planner รับ typed S/R/B/C แล้วออก grant สำหรับ exact Frame หรือ ABSTAIN โดยคง local proof. Clause Cache แยก Snapshot/Analysis scope. Normative 39 RED เป็น PASS แต่ Frozen S2 มี incompatibilities นอกกลุ่มที่ Owner รับรอง. สถานะ Foundation Repair ยัง NEEDS_REVISION. [กลไกและผลตรวจ](reports/CENTRAL_FOUNDATION_RUNTIME_REPAIR.md)
+
+**Implemented and integrated · TASK-022G Experimental Pilot** Coverage ledger ตรวจ TextView และ RAW origins ก่อนลงบัญชี lexical evidence, unknown, cue, whitespace และ punctuation. ช่องว่างแนวนอนที่คั่นหลักฐานและอยู่นอก source component ที่อ้างถึงเติมเป็น layout ได้แม้ไม่มี SPACE edge. Cue, unknown content และ lexical tail ต้องมีหลักฐานตามตำแหน่งจริง. B1 ทวน ledger จากเจ้าของเดิมก่อนให้สิทธิ์ Planner โดยคง verdict และ local S เมื่อ assertion ตก. [Source Coverage Contract](docs/thai-pilot-independent-proof-contract.md#source-coverage-contract) · [ผลตรวจ TASK-022G](reports/NEUTRAL_SOURCE_COVERAGE_REPAIR.md)
+
+**Implemented and integrated · TASK-022H Experimental Pilot** เมื่อ required budget หมด `_analyze()` ส่ง Lexemes ที่ issuer รับรอง, registered Candidates, preflight proofs และ validated readings ของ invocation เดิมให้ Analysis diagnostics. `AnalysisSources` จดจำว่า search ยังไม่ครบและกัน diagnostic owners จาก Selection และ B1. Planner ใช้ `ABSTAIN/INCOMPLETE` โดยปราศจาก selected Frame และ publication grant. [S1-A02 Contract](docs/thai-pilot-r36-s1-grammar-contract.md#arbitration-planner-publication-และ-memory) · [ผลตรวจและเส้นทางข้อมูล](reports/SEARCH_BUDGET_EVIDENCE_PRESERVATION.md)
+
+**Implemented and integrated · Graph inference cutoff** `infer_edges()` ส่ง graph hypotheses ที่ตรวจ `NounProof` เสร็จทีละรายการ. `_graph_readings()` จำกัดจำนวน unique edges และส่งต่อ exact Lexemes ภายในงบให้ issuer เดิม แม้ Graph traversal ยังไม่ครบ. Graph Grammar เริ่มตรวจ Candidate เมื่อการสะสมผ่านขอบนี้. ผลที่หมดงบคงเป็นหลักฐานใน diagnostics ตาม TASK-022H. [RED/GREEN และ data flow](reports/SEARCH_BUDGET_GRAPH_EVIDENCE_RETENTION.md)
+
+**Implemented and integrated · Graph Proof Ownership** Graph producer ออก witness ที่ผูก `NounProof`, nested Evidence, predicate และ Lexeme กับ noun graph และ Snapshot ของ Analysis. Registration ตรวจ exact graph claims และ Frame ที่ใช้หลักฐานก่อน Arbitration. Counted Alternatives เก็บ original owners ในทะเบียนและเผยรายการ proofs ของกลุ่มผ่าน `Analysis.graph_inferences`. Required cutoff คงเฉพาะ issued Lexemes และ validated owners ตามเดิม. [Contract](docs/thai-pilot-graph-proof-ownership-contract.md) · [Runtime verification](reports/GRAPH_PROOF_OWNERSHIP_RUNTIME_REPAIR.md)
+
+**Implemented and integrated · Graph Authority & Detached Selection** Graph producer ผูก exact witness กับ Analysis, TextView และ Snapshot. Collector ตรวจสิทธิ์ก่อนใช้ key และ Issuer คง canonical witness. Registration และ detached capture ใช้ Candidate Admission ร่วมกัน. Independent verification พบว่า Planner ยังข้าม Event publication guard ได้เมื่อ payload ถูกจัดเป็น Assessment diagnostic โดยไม่มี Admission. [Authority และ Publication Contract](docs/thai-pilot-graph-authority-detached-selection-contract.md) · [Runtime verification รอบก่อน](reports/GRAPH_AUTHORITY_DETACHED_SELECTION_RUNTIME_REPAIR.md) · [Diagnostic Publication RED](reports/DIAGNOSTIC_ADMISSION_PUBLICATION_TEST_FIRST.md)
+
+**Implemented and integrated · Diagnostic, Admission and Publication** Planner ใช้ admitted owners ในการประกอบคำตอบและใช้ diagnostic owners เพื่อตรวจเหตุปฏิเสธ. Event publication ตรวจ exact Frame, Act และ Relation กับ owner เดียวกันก่อนออก grant. Assessment คง proof และ S/R/B/C gate เดิม. Source view ที่ผูก Analysis แล้วต้องมี SourceSelection สำหรับการวางแผนจาก Frame. Session capability reply ใช้ formatter ตรงหลังตรวจบริบทคำถามที่เผยแพร่แล้ว. [Runtime, RED/GREEN และข้อจำกัด](reports/DIAGNOSTIC_ADMISSION_PUBLICATION_RUNTIME_REPAIR.md)
+
+**Implemented and integrated · Event Publication Foundation Repair** Event Admission ตรวจ identity ของ Frame Evidence, Operator และ Modifier กับ lexical path ที่ออกให้ Analysis ต้นทาง. Publication ตรวจ SourceSelection และ exact projection ก่อนสร้าง Grant. Typed Assessment และ bare role preview คงสัญญา Frozen. `_result()` กรอง structural rejection ราย Candidate โดยเก็บ zero-based indices ของ Candidate ที่เหลืออ้างถึง tuple เดิม. [ผลตรวจและข้อจำกัด](reports/TASK_022_EVENT_PUBLICATION_FOUNDATION_REPAIR.md)
+
+**Implemented and integrated · Semantic Source Continuity & Temporal Understanding** Event Grammar ส่ง `REFERENCE_TIME` และ `EVENT_ASPECT` ใน Frame พร้อม Evidence เดิมจาก lexical edge. การเชื่อมตามลำดับเกิดจาก `Relation("TEMPORAL", …)` พร้อม Act endpoints. Candidate Admission ตรวจ exact path และ reading ที่ Grammar บันทึกไว้สำหรับ Analysis เดียวกัน. Planner ใช้ Frame จาก Publication Grant และระบุพาธของหลักฐานเวลาสำหรับรายงานที่ใช้ข้อมูลนั้นใน `Plan.basis`. Assessment ใช้ B1 แยกตาม Frame. กติกาของ Independent Frame Acknowledgment และ Role-free Paragraph รอ Owner. [Contract, traces และผล Regression](reports/TASK_022_PHASE2_TEMPORAL_SOURCE_CONTINUITY.md)
+
+**Implemented and integrated · Partial Understanding & Natural Clarification** เมื่อค้นครบแล้วได้ `UNSUPPORTED` ในรูปจุดคั่นที่กำหนด Analyzer ตรวจ endpoint ทั้งสองด้านด้วย Clause Evaluator บน lexical path เดิมและคืน `Analysis.clause_diagnostics`. ข้อมูลนี้เก็บ Frame, Act และพิกัดเดิมเพื่อให้ตรวจสอบได้ การยืนยันเนื้อหายังผ่าน Candidate Admission, SourceSelection และ Grant ตามเดิม. Planner เปรียบเทียบ Frame, Act และ unknown ที่มีพิกัดร่วมกันของ admitted owner ทุกทางก่อนถามว่าหมายถึงผู้ใด. Role-free Publication คงรอ Owner ตัดสิน. [สัญญาและหลักฐานจาก Session](reports/TASK_022_PHASE3_PARTIAL_UNDERSTANDING.md)
+
+**Implemented and integrated · Help Request Composition** Shared Clause Evaluator ประกอบ direct HELP clause จาก grounded verb ที่มี beneficiary license และบทบาทที่ระบุในข้อความ. Frame เก็บ Actor, Recipient, polarity และ modality ส่วน Act เก็บแรงสื่อสารที่เลือกจากบทบาทและ cue. Planner เรียบเรียงจาก exact Frame และ Act ของเจ้าของที่ผ่าน Admission. [Behavioral Contract](docs/task-022-help-request-composition-contract.md) · [ผลตรวจ](reports/TASK_022_HELP_REQUEST_COMPOSITION.md)
+
+**Implemented and integrated · HELP_BENEFACTIVE Claim-to-Evidence Admission** Grammar เก็บผล reading ที่มี HELP_BENEFACTIVE กับ exact non-space lexical path ภายใน Analysis ที่ผูก Snapshot เดิม. Admission ตรวจ semantic claims และ identity จาก reading ที่ Grammar ออกให้ก่อนให้สิทธิ์ Candidate. Path ที่มีค่าเท่ากันต้องผ่านการตรวจเดียวกัน ส่วนสิทธิ์ใช้ได้จาก exact edges และ records ที่ออกจริง. [สัญญา Claim-to-Evidence](docs/task-022-help-request-composition-contract.md#claim-to-evidence-admission) · [ผลตรวจ](reports/TASK_022_HELP_CLAIM_ADMISSION.md)
+
+**Implemented and integrated · Foundation Repair Consolidation** Event Admission ทวน lexical license ของ verb, theme, operators และ modifiers จาก exact clause evidence. CONFIRM/PURPOSE ใช้ Frame จาก Grant และปรับเฉพาะค่าจัดรูปข้อความ. `_result()` คง indices ของ owner ที่ผ่านเมื่อ projection ปน Frame ที่ถูกปฏิเสธ และใช้กรอบเดี่ยวต่อได้เมื่อ Acts และขอบไม่เปลี่ยน. Graph reparse รับนโยบาย clause และ cache ของ Analysis เดิม. คู่ typed Assessment กับ counted Graph-backed `ACQUIRE` ผ่าน Admission ได้ในขอบ coordination ที่ตรวจ แต่ Planner คงงดเผยแพร่ composition หลาย Frame. [Root cause, Regression และข้อจำกัด](reports/TASK_022_FOUNDATION_REPAIR_CONSOLIDATION.md)
+
+**Implemented and integrated via opt-in · Noun Role Knowledge** Compiler แยก lexical category, grounded concept และ class relation. Classification ใช้ grounded nominal complement. Counted `ACQUIRE/POSSESS` กำหนด THEME จาก construction และตรวจ classifier ด้วย `IS_A` หรือ WordNet witness ตาม precedence ของ R30. `noun_roles.jsonl` ใช้ class relations เดิมและโหลดผ่าน Public Knowledge API. [สัญญาและขอบเขต](docs/task-022-noun-role-contract.md) · [หลักฐาน Runtime](reports/TASK_022_NOUN_ROLE_DECOUPLING.md)
+
+**Implemented and integrated · Project Graph Classifier Resolution** Quantity composition ใช้ Project Concept Graph ของ Snapshot เมื่อ unit มี class license และเส้นทาง resource เดิมยังไม่ให้ผล. ใช้เฉพาะ `IS_A` และเก็บ exact edge. Candidate validation ทวน class path และจำนวนจาก lexical operands ก่อน Admission. [Integration contract](docs/task-022-concept-classifier-contract.md)
+
+**Implemented and integrated · Quantity Evidence Integrity** Admission กำหนดให้ Frame ที่มีจำนวนต้องมี QUANTITY part ที่ nominal head พร้อม exact numeral/classifier operands ใน Frame เดียวกัน. ตรวจ cardinal run เต็มช่วงและ canonical class path จาก Snapshot. `Candidate.concept_evidence` ส่งข้อมูลสำหรับ diagnostics. Publication ออก Grant ให้ exact Frame ของ admitted owner. [Quantity integrity contract](docs/task-022-quantity-frame-integrity-contract.md)
+
+**Implemented and integrated · Independent Frame Acknowledgment** Pilot profile ปัจจุบันรับรู้คู่ direct asserted clauses เมื่อ period และ Frame ทั้งคู่ตรวจจาก admitted owner ได้. Assessment ใช้ selected B1 proof และ Frame ทั่วไปใช้ admitted owner. ในผล AMBIGUOUS ให้ Grant เฉพาะ common Frame ที่ exact evidence ตรงกันทุกทางอ่าน แล้วถามชี้แจงอีกส่วน. รักษา Relation และ Analysis Verdict เดิม. [Behavioral contract](docs/task-022-independent-frame-acknowledgment.md)
+
+**Implemented and integrated · Generalized Clause Composition แบบ opt-in** `analyze(..., compose_connectives=True)` ส่ง policy เดียวกันให้ Clause Evaluator, spelling reparse, Graph reparse และ Planner. คู่ direct asserted clauses ที่มี exact grounded LINK ชนิด COORDINATION หรือ CONTRAST ใช้ registration, Candidate Admission และ B1 เดิมก่อนตรวจ cue กับ endpoints และสร้าง Grant ราย Frame. `linked_clauses` เรียบเรียงตาม relation และ source order เมื่อทั้งคู่มีสิทธิ์เผยแพร่. เมื่อกำกวม Planner ใช้ common Frame และถามชี้แจงโดยละคำเชื่อม. Profile เดิมใช้ค่าเริ่มต้น `False`. TEMPORAL สำหรับคู่เหตุการณ์ใช้เส้นทางเดิม. [Contract](docs/task-022-clause-connectives-contract.md) · [ผลตรวจ](reports/TASK_022_GENERALIZED_CLAUSE_COMPOSITION.md)
+
+**Implemented and integrated · Natural Thai R1** การประกอบคู่ assessment ผ่าน grounded LINK ตรวจขอบบอกเล่าของทั้งสอง clause ก่อนสร้าง Relation. เมื่อ Event ถือ exact evidence ของคำลงท้ายหรือวรรคตอนที่ Grammar รับแล้ว ขอบ Act ครอบคลุมหลักฐานนั้นด้วย. Candidate Registration, B1 และ Planner ตรวจขอบเดิมและใช้ Frame เดิม. คำลงท้ายที่สื่อคำถาม เช่น `คะ` หยุดเส้นทางการยืนยันสองข้อความ. [สัญญา](docs/task-022-natural-thai-r1-contract.md) · [ผลตรวจ](reports/TASK_022_NATURAL_THAI_R1.md)
+
+**Proposed · R36-S2 ทั้งสัญญา** Output Integrity Gate และการตรวจ payload เมื่อส่ง Reply/Ticket หรือแสดง Standalone อยู่ในขอบตรวจรับแยก. Phase 1 คง typed preview ตาม Frozen S1 และใช้ receipt gate กับสิทธิ์ Structured Memory เดิม. [Behavioral Contract](docs/thai-pilot-r36-s2-contract.md) · [Final Test Matrix](docs/thai-pilot-r36-s2-test-matrix.md)
 
 ## 6. หน้าที่และ Workflow
 
@@ -299,9 +475,11 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 | Session และ Name Memory | [Multi-turn Design](docs/v0.1-multi-turn-behavior-design.md) · [Name Memory Research](docs/v0.1-name-memory-research.md) · [Contract R2.1 และ Amendment R5.1](docs/v0.1-name-memory-contract.md) · [ร่าง R2 ที่เก็บเดิม](docs/v0.1-name-memory-contract-r2-draft.md) · [Name Memory Evaluation](docs/v0.1-name-memory-evaluation.md) · [Terminal Integration Contract ที่เสนอ](docs/v0.1-session-terminal-integration.md) |
 | PyBot และการพอร์ต | [PyBot Reference Mapping](docs/pybot-reference-and-design-rationale.md) · [Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) · [Repository Architecture](docs/pybot-repository-architecture.md) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) |
 | หลักฐานประเมิน | [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) · [Engine Integration Report](reports/engine-integration-v0.1.md) · [TASK-012 Development Evaluation](reports/v0.1-development-evaluation.md) |
+| Audit และข้อจำกัดของ Experimental Pilot | [Evidence lineage และ Root Cause Register](reports/thai-foundation-deep-audit-r33.md) · [Foundation Gap Register](reports/thai-pilot-r29.md#foundation-gap-register) |
 | วิจัยความเข้าใจบทสนทนา TASK-021 | [หลักฐานภาษาไทย](docs/thai-conversation-linguistics.md) · [กลไก PyBot](docs/pybot-conversational-mechanisms.md) · [ผลสำรวจ Runtime](reports/thai-conversation-exploratory-r1.md) · [ข้อเสนอและแผน Test-first](docs/thai-conversation-architecture-proposal.md) |
 | สัญญาตัววิเคราะห์ภาษาไทย TASK-021 | [ข้อกำหนด](docs/thai-linguistic-analysis-contract.md) · [ผลคาดหวังก่อน Implement](docs/thai-linguistic-analysis-test-spec.md) · [ข้อชี้แจงสำหรับ executable tests](docs/thai-linguistic-analysis-test-first.md) |
 | ผลทดลองตัววิเคราะห์แบบ standalone | [Analyzer–Planner R4](reports/thai-conversation-standalone-r4.md) |
+| Context Adapter และ Conversational Integration TASK-022 | [งานวิจัย R1](docs/v0.1-context-adapter-research.md) · [สัญญา R2](docs/v0.1-context-adapter-r2-contract.md) · [Expected Results และ Evaluation](docs/v0.1-context-adapter-test-spec.md) |
 
 ## 7. Roadmap ตาม Branch (Adaptive Roadmap)
 
@@ -338,6 +516,28 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 แหล่งตั้งต้นสำหรับฐานความรู้ที่ต้องตรวจใหม่ก่อนใช้ [ธปท.](https://www.bot.or.th/) · [ETDA](https://www.etda.or.th/) · [ศูนย์ต่อต้านข่าวปลอม](https://www.antifakenewscenter.com/) · [NIST Phish Scale](https://csrc.nist.gov/pubs/tn/2276/final)
 
 ## 8. Dataset, Benchmark และการทดลอง
+
+### Owner Human Evaluation R2 Harness
+
+**Standalone · Owner tooling** ใช้ Public API ของแต่ละ Track และเก็บเฉพาะตารางผลใน RAM. Track B เรียก adapter ตัวเดียวกับ Pilot CLI หลาย Turn. Track C ใช้ sink และ receipt จริงเพื่อวัดสถานะ publication. Track D ใช้ Name Memory โดยตรง. Track B/C รองรับการทดสอบ sink ส่งไม่ครบ. Harness แสดงข้อมูลที่ API คืนมาและแยกสิทธิ์ของแผนตอบจากการส่งคำตอบจริง. [วิธีใช้และหลักฐาน](reports/OWNER_HUMAN_EVALUATION_R2_HARNESS.md)
+
+```mermaid
+flowchart LR
+    Input["Terminal · ข้อความจาก Owner"] --> Harness["R2 Harness · เลือก Track และ session"]
+    Harness --> A["A: Pilot Analyzer · บริบทว่าง"]
+    Harness --> B["B: Pilot step · Session และ Structured Memory"]
+    Harness --> C["C: Conversation · prepare, accept, deliver"]
+    Harness --> D["D: Name Memory · session.transition"]
+    B --> Sink["RAM sink · ผลการส่ง"]
+    C --> Sink
+    A --> Table["Result table · ตารางจากผล Runtime ใน RAM"]
+    D --> Table
+    Sink --> Table
+    B --> Table
+    C --> Table
+```
+
+### เกณฑ์ร่วมของชุดประเมิน
 
 - Development Set ใช้พัฒนากฎ; Regression Set ตรวจความสามารถเดิม; Held-out Evaluation Set ห้าม Codex อ่านขณะพัฒนาและห้ามใช้ปรับกฎ เก็บแยกจาก Repository/Workspace ที่ Agent เข้าถึงได้
 - ลดข้อมูลรั่วระหว่างชุดด้วยการจัดกลุ่มประโยคที่มาจากต้นฉบับเดียวกัน ตรวจข้อความซ้ำ และบันทึก Dataset Version, Label Schema และจำนวนตัวอย่าง
@@ -1300,6 +1500,129 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 - ใช้ README เป็นแหล่งแผนภาพภาพรวมของระบบ แยกเส้นทาง Terminal ที่เชื่อมใช้งานจริงจาก Standalone Python API ส่วนแผนภาพระยะยาวของ DESIGN ใช้ป้าย Future work การปรับเอกสารครั้งนี้เกิดก่อนเริ่ม TASK-022 และไม่มีหลักฐาน Merge เพิ่ม [แผนภาพระบบ](README.md#system-architecture)
 - ตรวจ Mermaid แบบ static เทียบซอร์สและไวยากรณ์ ตรวจ Markdown และตัวอย่าง Python ใน README ผ่าน บน macOS / Python 3.14.8 ชุด Terminal Integration และ Linguistic Pipeline ผ่าน 26/26, Live ผ่าน 4/4 และ `pip check` ผ่าน ทุกคำสั่ง Exit 0 การแสดงผล Mermaid บน GitHub ยังไม่ได้ทดสอบ
 
+### H-089 — `feat/v0.1-contextual-conversation` / TASK-022-R1
+
+- 2026-12-02 · `CONTEXT_ADAPTER_AND_CONVERSATIONAL_INTEGRATION_CONTRACT_READY_FOR_OWNER_REVIEW` · Research และ Contract Design รอ Owner พิจารณาก่อนเริ่ม Test-first Implementation สถานะก่อน Commit/Push, Remote CI และ Merge ของ TASK-022 ยังรอ Owner
+- **หลักฐาน Owner ของ TASK-021** Owner ยืนยัน Merge เขียวและระบุ TASK-021 commit `8a7bfd44404a4b000c4b3912343488e6e88607af` พร้อม Actual Checkout Full Suite 288/288 ใน 1.193 วินาที และ Live 4/4 ใน 0.627 วินาที รวม 292 methods ใช้ commit ตามที่ระบุ ไม่มีข้อมูล Merge SHA, PR หรือรายละเอียด Workflow run สำหรับบันทึกเพิ่ม TASK-021 ติ๊กแล้ว TASK-020 ยังรอหลักฐานของ Branch นั้น TASK-022 และงานอนาคตยัง unchecked
+- **งานวิจัย** ตรวจ Core, CLI, v1/v2 และ tests พบ revision ของชื่อไม่พอแยก read/KEEP proposals และ Planner เดิมไม่มี receipt หรือ question descriptor อ่าน PyBot จาก pinned revision แบบ static และใช้หลักฐานภาษาไทยเรื่อง referent, การละคำ และ dependency ระหว่าง acts เสนอ typed context ที่สืบที่มาได้ อายุ Analyzer หนึ่ง Turn, pure Session orchestration, Name write authorization และ publication หลัง write/flush [งานวิจัยและแผนภาพ Proposed](docs/v0.1-context-adapter-research.md)
+- **Contract และไฟล์** เสนอ Expected Results D01–D19 และ L01–L12 รวมกลไกสร้างบริบทจากคำตอบจริงและ fault injection แยก tracks, compatibility/amendments และแผน Feedback v3 รออนุมัติ อัปเดต `README.md` และ `DESIGN.md` เพิ่ม `docs/v0.1-context-adapter-research.md` และ `docs/v0.1-context-adapter-test-spec.md` [Behavioral Specification](docs/v0.1-context-adapter-test-spec.md)
+- **Local verification** macOS arm64 / CPython 3.14.8 ใช้ `python3 -B -` กับ `unittest` โหลด 25 โมดูลจาก `tests/test_*.py` ยกเว้น `test_development_runner.py` ได้ **276/276** ใน 0.612 วินาที `PYTHONDONTWRITEBYTECODE=1 ./.venv/bin/python -B -m unittest -q tests.terminal_session_live` ได้ **4/4** ใน 0.664 วินาที Failure, Error และ Skip เท่ากับ 0 ทั้งสองชุด Exit 0 `./.venv/bin/python -B -m pip check` ได้ `No broken requirements found.` (Exit 0) และ metadata ตรง pins 2/2 ใช้ Owner Full Suite ของ TASK-021 เป็น baseline เพราะ `python3 -B -m scripts.run_tests` รวม Development Runner ที่เรียก Git
+- **Closing Gate** `python3 -B -` Exit 0 ตรวจ Python syntax 59 ไฟล์, Markdown 4 ไฟล์, ลิงก์ภายในและ anchors รวม 263 จุด, ตัวอย่าง Python ใน README 3/3, `bash -n` 5/5, และ SHA-256 ตรง baseline 105 ไฟล์ รวม Runtime, tests, datasets 6/6, Regression Oracles, schemas, frozen docs และประวัติ H-001–H-088 ตรวจ Markdown ซ้ำผ่านหลังแก้ตัวตรวจที่อ่านตำแหน่ง Manual Review ผิด (รอบแรก Exit 1, `KeyError`)
+- **Architecture Diagram Review** ตรวจชื่อองค์ประกอบ ขอบเขต และทิศทางลูกศรเทียบซอร์สสำหรับ Current Architecture และเทียบข้อเสนอสำหรับ Proposed ใช้ `node --input-type=module` ผ่าน stdin กับ Mermaid 10.9.3 grammar ได้ 4/4 (Exit 0) โดยใช้ DOM adapter ขั้นต่ำและ bypass label sanitization สำหรับข้อความป้ายธรรมดา รอบแรก parse ใน Node ขาด DOM และ headless Chrome timeout (Exit 1) หลักฐานหลังแก้ครอบคลุม syntax และการอ่านแผนภาพจาก Markdown การ render บน GitHub ยัง `NOT_TESTED` การอ่าน PyBot รอบแรกใช้ช่วงบรรทัดเกินไฟล์จนได้ Exit 1 ตรวจซ้ำแบบ HTTPS และเทียบ manifest ผ่าน 13/13 พร้อม `pending.py` แยกอีกหนึ่งไฟล์ (Exit 0)
+- **ข้อจำกัดและงานถัดไป** ไม่มีผล Integration ของสัญญาใหม่หรือ Human Evaluation Manual Review TASK-012 Pending 32/32 การทดสอบ Clean Clone, Linux และ Windows Terminal ในรอบนี้เป็น `NOT_TESTED` ให้ Owner ตัดสิน route และ schema choice, อายุและขนาด context รวมทั้ง question catalog/receipt semantics ก่อนตรึง executable oracle
+
+### H-090 — `feat/v0.1-contextual-conversation` / TASK-022-R2
+
+- 2026-12-02 · `CONTEXTUAL_CONVERSATION_TEST_FIRST_READY_FOR_IMPLEMENTATION` · Owner เห็นชอบ structured context ใน RAM, API ควบคู่ และการใช้เป็นเส้นทางหลักเมื่อ Implementation, Feedback v3 และ Quality Gate ผ่าน TASK-021 checked, TASK-020 คงตามหลักฐานเดิม, TASK-022 unchecked ความพร้อม Commit/Push, CI และ Merge ของ TASK-022 ยังรอ Owner
+- **สัญญา R2** ตรึง `TurnKey`, conversational sequence, receipt ที่ผูกกับ ticket และผล accepted, การยกเลิก pending หลัง output failure, อายุหนึ่ง Turn, question catalog, arbitration และ Feedback v3 พร้อม JSON ตัวอย่างและ compatibility v1/v2 ตรวจ PyBot แบบอ่านผ่าน HTTPS จาก pinned revision สองไฟล์และ SHA-256 ตรง manifest R1 [สัญญาและแผนภาพ Proposed](docs/v0.1-context-adapter-r2-contract.md) · [Feedback v3](docs/feedback-schema-v3.json)
+- **RED** `python3 -B -m unittest -q tests.test_contextual_conversation` Exit 1 รอบแรก 16 methods และ missing implementation 93 subtests จาก 155 รอบสุดท้ายหลังเพิ่ม processing fault/call-count ได้ **18 methods** ผ่าน 3 แดง 15 `python3 -B -` นับ **161 subtests** เป็น missing implementation **99** และผ่าน **62** ไม่มี unexpected failure, error, skip หรือ expectedFailure ทดสอบ oracle ที่ตรึง **50 บทสนทนา / 108 Turn** ครอบคลุมรหัส D01–D19 โดย E2E หยุดก่อนเรียก Turn เนื่องจาก API ยังไม่เกิด ส่วน negative controls 6/6 จับผลผิดและ synthetic standalone 6/6 ผ่าน [สเปกและคำสั่ง](docs/v0.1-context-adapter-test-spec.md#task-022-r2--executable-contract)
+- **Regression** CPython 3.14.8 / macOS arm64 รัน `python3 -B -` ใช้ unittest โหลด 25 โมดูลเดิมจาก `tests/test_*.py` ยกเว้น Development Runner ที่เรียก Git และแยก suite RED ออก ผ่าน **276/276** ใน 0.608 วินาที Live `PYTHONDONTWRITEBYTECODE=1 ./.venv/bin/python -B -m unittest -q tests.terminal_session_live` ผ่าน **4/4** ใน 0.659 วินาที ทั้งสอง Exit 0, Failure/Error/Skip 0, `./.venv/bin/python -B -m pip check` Exit 0 ยังใช้ Full Suite 288/288 ของ Owner เป็น baseline TASK-021
+- **ไฟล์รอบนี้** อัปเดต `README.md`, `DESIGN.md`, `docs/v0.1-context-adapter-test-spec.md` เพิ่ม `docs/v0.1-context-adapter-r2-contract.md`, `docs/feedback-schema-v3.json`, `tests/conversation_contract_oracle.py` และ `tests/test_contextual_conversation.py` ไฟล์สะสม R1–R2 รวม 8 ไฟล์ โดยเพิ่ม `docs/v0.1-context-adapter-research.md` จาก R1
+- **Closing Gate** `python3 -B -` Exit 0 ตรวจ Markdown 5 ไฟล์และลิงก์ภายใน 276 จุด, Python syntax 61 ไฟล์, README Python 3/3 และ `bash -n` 5/5, SHA-256 ตรง 106 ไฟล์ซึ่งรวม datasets 6/6, Runtime, tests เดิม, schemas v1/v2 และ frozen docs ประวัติ H-001–H-089 และข้อความ R1 ใน Behavioral Specification ตรงทุกไบต์ ตรวจ Feedback JSON examples ในขอบเขต keys, reference และ spans แบบ static ผลนี้ยังไม่ใช่ Draft 2020-12 validator suite หรือผลของ exporter v3
+- **Architecture Diagram Review** เทียบ Current Architecture และเส้นทาง Proposed กับซอร์สและสัญญาตามลำดับ `node --input-type=module` ใช้ Mermaid 10.9.3 grammar ตรวจ 5/5 แผนภาพ (Exit 0) ใช้ DOM adapter ขั้นต่ำและข้าม label sanitization เฉพาะป้ายข้อความธรรมดา
+- **ข้อจำกัดและงานถัดไป** Implement ตามสัญญาแล้วเก็บ GREEN, ตรวจ output จริงและ Live ของเส้นทางใหม่ รวม consented export v3 ก่อนเปิดเป็นค่าเริ่มต้น ผล Integration และ Human Evaluation ยังไม่มี Clean Clone, Linux, Windows Terminal และ GitHub Mermaid rendering ยัง `NOT_TESTED` Manual Review TASK-012 Pending 32/32
+
+### H-091 — `feat/v0.1-contextual-conversation` / TASK-022-R3
+
+- 2026-12-02 · `CONTEXTUAL_CONVERSATION_INTEGRATION_READY_FOR_EVALUATION` · Terminal ใช้ Conversational Session เป็นเส้นทางหลักหลัง Mandatory Integration และ Feedback tests ผ่านในเครื่อง TASK-022 ยัง unchecked ผล Candidate Worktree, committed tree, Remote CI และ Merge รอ Owner
+- **Runtime** เพิ่ม Turn sequence, immutable Dialogue Context และ publication ticket ที่ตรวจ Session/generation/sequence/Turn/digest ก่อน finalize Name Memory ยังอนุญาตการเขียนชื่อ ช่องทางเผยแพร่เปิด pending และเพิ่ม variant history หลัง write/flush เท่านั้น ทดสอบคืนสภาพเมื่อ partial write, flush failure และ finalization failure แล้ว เพิ่ม evidence สำหรับ Debug และ Feedback v3 ที่เก็บเฉพาะข้อมูลของ Turn ที่เลือก [สัญญาและ Amendment R3](docs/v0.1-context-adapter-r2-contract.md)
+- **RED → GREEN** `python3 -B -m unittest -q tests.test_contextual_conversation` เริ่มที่ 18 methods, missing implementation 99, Exit 1 ระหว่างเชื่อมพบการอ่านชื่อ field ของ Legacy Decision และชนิด Segment ผิด รวมถึง pattern ของ v3 ปฏิเสธ Rule ID `act.short_answer` ที่อยู่ในตัวอย่าง R2 แก้ seam และบันทึก amendment ให้เฉพาะ contextual IDs รองรับ underscore โดยรักษา schemas v1/v2, Expected Results และ assertions เดิม รอบสุดท้าย `python3 -B -` นับ R2 ผ่าน **18/18 methods, 161/161 subtests**, E2E **50/50 Sessions และ 108/108 Turns**, negative controls **6/6** เทสต์เสริม publication และ Feedback **6/6 methods** ผ่าน Exit 0
+- **Regression และ Terminal** `python3 -B -` โหลด unittest 27 โมดูลจาก `tests/test_*.py` ยกเว้น Development Runner ที่เรียก Git ผ่าน **300/300** ใน 0.724 วินาที Live `PYTHONDONTWRITEBYTECODE=1 ./.venv/bin/python -B -m unittest -q tests.terminal_session_live` ผ่าน **4/4** ใน 0.758 วินาที ทั้งสอง Exit 0, Failure/Error/Skip 0 `./.venv/bin/python -B -m pip check` ผ่าน ติดตั้ง pins เดิมใน venv ใหม่บน relocated source และทดสอบ PTY จริงทั้ง script และ module ได้ Exit 0 ทั้งคู่ รวมคำตอบ «ยังเลย» ก่อนและหลัง Reset
+- **ผลสำรวจ** TASK-020 34 Turns, TASK-021 63 Turns / 38 Sessions และ R5 fresh 12 cases ใช้ผลจาก Runtime จริงทั้งสองรอบ ได้ Name Memory 13/13 และ 63/63 ตามลำดับ ศึกษาการอ้างถึงโปสการ์ด การตอบสั้น และขอบเขตหัวข้อพร้อมเหตุของกรณีที่คะแนนลด ไม่ใช้ Human Evaluation [ผลประเมิน R3](reports/contextual-conversation-r3.md)
+- **Compatibility** `process_text()`, Session API เดิม, Oracle R2 และ tests ของ Standalone ใช้สัญญาเดิม Harness ที่ตรวจการเรียก Legacy Session ใน `tests/test_run_chat.py` และ `tests/test_terminal_session_integration.py` เลือก `contextual=False` ที่จุดเข้าเท่านั้น เกณฑ์และ assertions คงเดิม เทสต์ใหม่ตรวจ default route แยก Feedback v3 ตรวจ Preview ตรงไฟล์ contextual-only และ mixed, การยกเลิก, พิกัดและฟิลด์ที่ปฏิเสธใน temp dir โดยยังไม่พบ Draft 2020-12 validator ที่ได้รับอนุญาต เสนอให้ Owner ตรวจ schema กับ local registry ของ v2/v3 ใน Quality Gate
+- **Full Suite inventory** คาด **312 methods** จาก 300 methods ที่รันและ Development Runner 12 methods ที่นับจากซอร์ส Live แยก 4 methods เนื่องจากเพิ่ม runtime source 3 ไฟล์ ใช้ Owner Candidate Worktree แล้วตรวจ committed tree ซ้ำตาม Source Integrity Gate Git และ Owner gate ยังรอหลักฐาน
+- **Closing Gate** `python3 -B -` Exit 0 ตรวจ Python syntax 65 ไฟล์, Markdown 4 ไฟล์และลิงก์ภายใน 245 จุด, ตัวอย่าง README Python 3/3 และ `bash -n` 5/5 ตรวจ trailing whitespace/EOF และ SHA-256 ของ dataset manifest 6/6, Official Evaluator pins 6/6 และ expectation blocks 2/2 ตรงค่าที่ตรึงไว้ ตัวตรวจรอบแรกอ้าง snapshot ของ tool session ก่อนข้อความ «proceed» ไม่ได้ จึงตรวจเทียบค่าที่ตรึงใน Repository โดยตรง `node --input-type=module` ตรวจ Mermaid 10.9.3 syntax 5/5 (Exit 0) ด้วย DOM adapter สำหรับป้ายข้อความธรรมดา และตรวจทิศทางลูกศร Current Architecture เทียบกับ code path จริง
+- **ข้อจำกัดและงานถัดไป** Manual Review TASK-012 Pending 32/32, Clean Clone โดย Owner, Linux, Windows และ GitHub Mermaid rendering ยัง `NOT_TESTED` ขั้นถัดไปให้ Owner ประเมินความเข้าใจภาษาไทยและความเป็นธรรมชาติ ตรวจ Full Suite ทั้งสอง tree และรวบรวมข้อสังเกตจากผู้ทดลองสมัครใจ
+
+### H-092 — `feat/v0.1-contextual-conversation` / TASK-022-R4
+
+- 2026-12-02 · `CONTEXTUAL_CONVERSATION_REFINED_READY_FOR_OWNER_REVIEW` · TASK-022 unchecked, TASK-021 checked ตาม Owner, TASK-020 คงสถานะเดิม Manual Review TASK-012 Pending 32/32 พัก `thai-ai-autotes` ตาม Owner
+- **Runtime** เพิ่มกรอบขั้นตอนแนบ/ส่งและ typed question theme ใช้ receipt จริงก่อนแก้คำตอบสั้น คง digest ของคำถามเดิม รับคำประเมินมุกโดยคง ownership ที่ข้อความรองรับ และใช้ recurrence เมื่อพบหลักฐาน ปรับ recovery เมื่อ sink ปิดหรือเข้ารหัสคำตอบไม่ได้ คง NameFact และ sequence ตาม lifecycle เดิม [Expected Results และข้อผิดพลาดรายกรณี](reports/contextual-conversation-r4.md)
+- **ผลสำรวจจริง** TASK-020 บริบท 5/9 คงเดิม TASK-021 สารหลัก 51→53/63, Context 14→15/18, appropriateness 48→51/63, fallback 10→8/63 R5 เดิม 9/9 context-free เทียบได้ ส่วน fresh R4 ได้ 9/12 กลุ่ม (25 Turns) ทั้งหมดเป็น Agent review คง exact Legacy C08 และเก็บงานค้างเรื่องคำถามหลาย act การต่อคำขอหลังเลือก referent และภาษาที่หลุด grammar ให้ Owner พิจารณา [Before/After](reports/contextual-conversation-r4.md#before-และ-after-ภายใต้เงื่อนไข-r3)
+- **Local verification** CPython 3.14.8 / macOS arm64, regression ที่ไม่เรียก Git 310/310 ใน 0.721s, Mandatory 18 methods / 161 subtests และ 50 conversations / 108 Turns, negative controls 6/6, ชุด R4 10 methods / 33 subtests, Live PTY 4/4 ใน 0.746s, `pip check` Exit 0 Ajv 8.20.0 ตรวจ Draft 2020-12 3 schema, valid 4/4, invalid v3 ถูกปฏิเสธ 16/16 ตรวจ hash datasets 6/6 และเอกสาร/Independent Oracles 6/6 [Verification](reports/contextual-conversation-r4.md#verification-และ-human-evaluation)
+- **ไฟล์ R4** `thai_ai/{conversation,_conversation_context,_conversation_language}.py`, `terminal_feedback.py`, `tests/test_conversation_quality.py`, `README.md`, `DESIGN.md`, `reports/contextual-conversation-r4.md` เอกสาร R1–R3 คงเดิม
+- **Documentation Consistency และ Architecture Diagram Review** ตรวจเส้นทาง accept → sink → receipt หรือ unconfirmed ตรงกับซอร์สทั้งการเปลี่ยน State และวงจร Feedback ตรวจ Markdown 3 ไฟล์ ลิงก์ภายใน 263 จุด ตัวอย่าง Python README 3/3 และ whitespace/EOF ของไฟล์ R4 ใช้ `node` กับ Mermaid grammar 10.9.3 ตรวจ syntax 5/5 ด้วย DOM adapter สำหรับป้ายข้อความธรรมดา ผลตรวจ local Exit 0
+- **Owner Final Gate** Full Suite inventory 322 methods (12 methods รอ Owner) ตรวจ Candidate Worktree และ Checkout จริงตาม Source Integrity ยังไม่มีหลักฐาน Remote CI หรือ Merge ของ TASK-022 Linux, Windows, Clean Clone และ GitHub Mermaid rendering เป็น `NOT_TESTED`
+
+### H-093 — `feat/v0.1-contextual-conversation` / TASK-022-R5
+
+- 2026-12-02 · `OWNER_CONVERSATION_FAILURES_ANALYZED_AND_REFINEMENT_READY_FOR_REVIEW` · Owner ยังไม่อนุมัติปิด TASK-022 และคง unchecked, TASK-021 checked ตามหลักฐานเดิม Manual Review TASK-012 Pending 32/32
+- **Owner evidence** 39 Turns, generic fallback 25, longest fallback 11 ใน Session เดียว เป็น exploratory observation งาน R5 ใช้เฉพาะ 33 กรณีที่อนุญาต แยกจากผลเดิม
+- **Runtime** ใช้ activity slots สำหรับ motion/time/aspect/polarity/modality, อ่านจำนวนกับลักษณนามใน Turn ปัจจุบัน และแยกขอความช่วยเหลือจากคำแนะนำเฉพาะเรื่อง ใช้ OPEN/CAUSE เดิมกับคำบอกกิจกรรมและเพิ่ม NAME_OWNER ใน catalog OPEN/DETAIL เพื่อกลับไปตอบชื่อโดยอ่าน Name Memory เดิมตามหลักฐาน คง authorization, receipt, อายุกลไกบริบท และ Legacy API [งานวิจัยและ R5 contract scope](reports/contextual-conversation-r5.md)
+- **ผล Agent review** Owner-derived fallback 26→3/33, กรอบสารหลัก 5→30/30 ตาม oracle ที่แยก 3 รูปรออนุมัติ R4 replay 134 Turns คงคะแนนเดิม Fresh 9/12 กลุ่มหรือ 22 Turns ทั้งชุด ช่องว่างหลักคือ segment/grammar ของกิจกรรมที่หลากหลาย คำขอพร้อมส่วนเติมเต็ม รูปจำนวน และการตั้งชื่อที่อยากให้เรียก
+- **Verification** CPython 3.14.8 / macOS arm64 regression ที่ไม่เรียก Git 316/316 ใน 0.721s, Live 4/4 ใน 0.743s, Mandatory 18 methods / 161 subtests และ 50 conversations / 108 Turns, negative controls 6/6, R5 เพิ่ม 6 methods / 53 subtests, Draft 2020-12 schema 3/3, valid payload 4/4, invalid v3 ปฏิเสธ 16/16, protected 6/6 และ frozen 6/6 [ผลตรวจและไฟล์](reports/contextual-conversation-r5.md#verification)
+- **Documentation Consistency และ Architecture Diagram Review** เทียบ Clause Grammar, pending/name recall แบบอ่านอย่างเดียว, publication และ Feedback กับซอร์ส ตรวจ Markdown 3 ไฟล์ ลิงก์ภายใน 255 จุด ตัวอย่าง Python README 3/3, syntax 5 ไฟล์ Python และ whitespace/EOF ของส่วนแก้ Mermaid 10.9.3 parse ผ่าน 5/5 ใช้ DOM adapter ขั้นต่ำสำหรับป้ายข้อความธรรมดา Exit 0
+- **Owner Final Gate** Full Suite inventory 328 methods มี 12 methods รอ Owner รัน Candidate Worktree และ Checkout จริง Human Evaluation ที่มี rubric, Linux, Windows, Clean Clone, Remote CI และ GitHub Mermaid rendering ยังไม่มีหลักฐานเพิ่ม
+
+### H-094 — `feat/v0.1-contextual-conversation` / TASK-022-R6
+
+- 2026-12-02 · `THAI_LINGUISTIC_FOUNDATION_AND_GENERALIZATION_ARCHITECTURE_READY_FOR_REVIEW` · Owner ยังไม่พอใจความครอบคลุมและความเป็นธรรมชาติ ให้ศึกษาจากระดับรูปเขียนถึงบริบทและประเมินความหมายเมื่อเปลี่ยนรูปภาษา TASK-022 unchecked, TASK-021 checked ตามเดิม Manual Review TASK-012 Pending 32/32
+- **นโยบายและทิศทาง** เพิ่ม [Linguistic Generalization & Evaluation Integrity](AGENTS.md#linguistic-generalization--evaluation-integrity) เสนอ Pilot แบบ shadow ที่คง Raw/NFC, เปิด lexical alternatives ตาม construction และวัด invariance, contrasts, OOV และ multi-turn ก่อนเสนอเปลี่ยนเส้นทาง production แยก Owner-only held-out และ Human Evaluation ออกจากชุดที่ Agent ปรับปรุง [สถาปัตยกรรมและแผนทดสอบ](docs/thai-generalization-architecture-r6.md)
+- **หลักฐานปัจจุบัน** พบ compositional slots ที่ใช้งานจริงใน event, possession และ contextual answers ขณะที่ WH time slot, degree/negation scope, การอ่านบางส่วนเมื่อมี OOV และ question mark ใน short act ยังไม่ครอบคลุม Probe 32 กลุ่ม / 36 Turns ตรง 19, บางส่วน 1, ไม่รองรับ 12 คู่ตรวจเพิ่มพบ «โอเค?» ตีความเป็น ACK ไม่ใช้คะแนนเหล่านี้แทนคุณภาพการสนทนาทั่วไป [ผลและ Expected Results](reports/thai-generalization-r6.md)
+- **ทวน R5 assertion** ข้อคาดหวังหลักว่า hypothetical ยังไม่เป็น fact และต้องรู้จักสอง frame คงเดิม เกณฑ์สถานะทางเทคนิคเปลี่ยนจริงจาก COVERED ไปตรวจ `MISSING_TARGET` เนื่องจากประธานที่ละไว้ คง assertions ของ frame mode ทั้งสองและ state ว่าง [oracle ที่ทวน](tests/test_owner_conversation.py#L130)
+- **Local verification** CPython 3.14.8 / Unicode 16.0.0 / macOS arm64 Regression ที่ไม่เรียก Git 316/316 (0.751s), Live 4/4 (0.751s), Mandatory 18 methods / 161 subtests และ 50 conversations / 108 Turns Full inventory 328 มี 12 methods ของ Development Runner รอ Owner ชุดข้อมูล 6/6 และ manifest ของ Runtime, Tests, Reports และ Contracts เดิมตรงค่าเปิดงาน
+- **Documentation Consistency และ Architecture Diagram Review** ตรวจ Markdown 5 ไฟล์ ลิงก์ภายใน 291 จุด Python examples 4/4 และ expectation locks 2/2 รวม trailing whitespace/EOF ตรวจ Mermaid 10.9.3 syntax 6/6 ด้วย DOM adapter สำหรับป้ายข้อความธรรมดา เทียบ Current Architecture กับ Runtime จริง และ Proposed กับขอบ shadow pilot รอบแรกตัวอย่าง replay อ่านตารางผลซ้ำจนได้ 39 แถว แก้ให้ parser อ่านเฉพาะ expectation lock และรันได้ 36 Turns ตรงเกณฑ์
+- **Owner review** รออนุมัติขอบ Pilot, เกณฑ์ safety/latency, แผน sealed evaluation และสัญญา preferred address, colloquial correction, contextual BOT_CAPABILITIES ไม่มีผล Human Evaluation, held-out, Candidate Worktree, CI หรือ Merge เพิ่ม Linux, Windows, Clean Clone และ GitHub Mermaid rendering เป็น `NOT_TESTED`
+
+### H-095 — `feat/v0.1-contextual-conversation` / TASK-022-R7
+
+- 2026-12-02 · `COMPOSITIONAL_THAI_LANGUAGE_PILOT_READY_FOR_EVALUATION` · Experimental standalone เท่านั้น TASK-022 unchecked, TASK-021 checked ตามเดิม Manual Review TASK-012 Pending 32/32
+- **Test-first และสถาปัตยกรรม** ตรึง API และ oracle ก่อน RED 8 methods / 8 missing-module errors จากนั้นใช้ TCC heuristic, local canonical alignment, trie/lattice, slot grammar, scope guards และ planner ตามผล R6 GREEN 12 methods / 98 subtests วงจร Name Memory/receipt ของ Production คงเดิมและผ่านการตรวจด้วย import guard [Pilot Contract](docs/thai-pilot-r7-contract.md)
+- **Shadow** ชุด R6 เดิม 32 กลุ่ม / 36 Turns และผล 19/1/12 คงตามรายงานเดิม Pilot ตรง 28 กลุ่มและงดสรุปอย่างเหมาะสม 4 กลุ่ม Fresh 6/12 และ unsupported 6 ทำซ้ำ X01 จาก ACK เป็น CONFIRM และคืนพิกัด RAW ก่อนช่วง NFC reorder ได้ ค่า p50/p95 ของ Pilot 0.0474/0.0771 ms และ allocation peak 10,723 bytes ในภาระงาน 47 ข้อ ตัวเลขไม่ใช้รับรองความครอบคลุมหรือความเป็นธรรมชาติทั่วไป [ผลและข้อจำกัด](reports/thai-pilot-r7.md)
+- **Baseline และสัญญาค้าง** R5 assertion ของ hypothetical เปลี่ยน COVERED → MISSING_TARGET ตาม H-094 คงการตรวจสอง scoped frames และการไม่สร้าง fact ยังรอ Owner เรื่อง preferred form of address, colloquial correction และ contextual BOT_CAPABILITIES ไม่มี threshold สำหรับ Production ที่กำหนดจากคะแนน R7
+- **Verification** CPython 3.14.8 / macOS arm64 Regression ไม่เรียก Git 328/328 (0.768s), Live 4/4 (0.745s), Mandatory 50 conversations / 108 Turns / 161 subtests, negative controls 6/6, dataset 6/6 และ hashes เดิมของ Production, Tests, Reports และ Contracts ตรงครบ Full Suite inventory 340 methods มี 12 methods รอ Owner [ผลตรวจ](reports/thai-pilot-r7.md#verification)
+- **Documentation Consistency และ Architecture Diagram Review** ตรวจ Markdown 4 ไฟล์ ลิงก์ภายใน 270 จุด ตัวอย่าง 5 ตัวอย่าง syntax 9 ไฟล์ Python และ expectation locks 2/2 ตรวจ whitespace/EOF และ Mermaid syntax 7/7 ด้วย Mermaid 10.9.3 และ DOM adapter ขั้นต่ำ เทียบ flow Production และ Pilot กับซอร์สจริง ตรวจ Feedback Draft 2020-12 3 schemas, valid 4/4, rejected v3 9/9
+- **Owner gate** Owner ใช้ aggregate-only CLI บนชุด sealed ที่เก็บภายนอก workspace ของ Agent ได้ในอนาคต ใช้ Candidate Worktree และ Checkout จริงสำหรับ Full Suite ตาม Source Integrity Gate ไม่มีผล Human Evaluation, sealed held-out, Linux, Windows, Clean Clone, GitHub Mermaid rendering หรือ Remote CI ใหม่
+
+### H-096 — `feat/v0.1-contextual-conversation` / TASK-022-R8
+
+- 2026-12-02 · `COMPOSITIONAL_THAI_PILOT_EXPANDED_READY_FOR_INDEPENDENT_EVALUATION` · Pilot เป็น Experimental/Standalone, TASK-022 unchecked, TASK-021 checked, Manual Review TASK-012 Pending 32/32
+- **Test-first และการเปลี่ยนแปลง** ตรึง oracle ก่อน RED 7 methods / 17 failures / 17 errors เพิ่ม multi-WH, scope/negation, lexical variants, partial spans และ relations ที่อ้าง acts/evidence มี interactive CLI แยกจาก Production GREEN รวม R8 8 methods / 28 subtests คง R7 12 methods / 98 subtests [Contract และ Owner gate](docs/thai-pilot-r8-contract.md)
+- **ผล Shadow และ performance** R6 28 ตรง / 4 appropriate abstention หรือ partial คงเดิม R7 fresh เดิม R8 อ่านตรง 11/12 และคงความกำกวมอย่างเหมาะสม 1/12 เพิ่มจาก 6/12 เดิม Fresh R8 6 ตรง, 1 partial, 1 abstention, 4 unsupported. Pilot p50/p95 0.0552/0.0905 ms บน 47 ข้อ และวัด Python allocation กับ process RSS แยกกัน [ผลจริง](reports/thai-pilot-r8.md)
+- **Verification** Regression ที่ไม่เรียก Git 336/336 ใน 0.768s และ Live 4/4 ใน 0.748s Mandatory 50 conversations / 108 Turns / 161 subtests และ negative controls 6/6 Full Suite inventory 348 มี 12 methods รอ Owner ปฏิเสธ import Pilot ใน Production smoke แล้วได้ผลเดิม เปิด Experimental CLI ผ่าน PTY จริงและตรวจ EOF/aggregate-only บนข้อมูลสมมติ
+- **Documentation และ architecture gate** ตรวจ Markdown 4 ไฟล์ ลิงก์ 266 จุด ตัวอย่าง Python 4 ตัวอย่าง syntax 11 ไฟล์ และ Mermaid 10.9.3 parse 7/7 ด้วย DOM adapter ขั้นต่ำ เทียบเส้นทาง Production/Pilot ตามซอร์ส ตรวจ hashes Production และเอกสาร/เทสต์เดิม รวม Protected Datasets 6/6 และ Draft 2020-12 ผ่าน Feedback 3 schemas, valid reports 4/4 และ rejected mutations 9/9
+- **Owner gate** เสนอ candidate provider ผ่าน Analyzer/Context Adapter เดิมหลัง independent evaluation รอ Owner ยืนยันเกณฑ์ ขอบเขต rollout และ pending amendments ไม่มี sealed held-out, Human Evaluation, Remote CI, Linux, Windows, Clean Clone หรือ GitHub Mermaid rendering ใหม่
+
+### H-097 — `feat/v0.1-contextual-conversation` / TASK-022-R9
+
+- 2026-12-02 · `THAI_ORTHOGRAPHIC_ROBUSTNESS_PILOT_READY_FOR_OWNER_EVALUATION` · Experimental/Standalone, TASK-022 unchecked และ Manual Review TASK-012 Pending 32/32.
+- **Research และ Runtime** ศึกษา PyBot แบบ static จาก revision เดิมและงานวิจัยไทย เพิ่ม spelling candidates จาก project lexicon สำหรับหนึ่ง edit ต่อคำ เก็บ RAW/NFC และ evidence รายตำแหน่ง ใช้ grammar ตรวจ scope, valency และคำอ่านแข่งขัน รักษาสิทธิ์ของคำอ่านเดิม ขยาย expressive repetition และเพิ่ม aggregate-only evaluator protocol 3 แบบเลือกใช้ [สัญญาและ Owner protocol](docs/thai-pilot-r9-contract.md) · [งานวิจัยและวิธีเลือกกลไก](reports/thai-pilot-r9.md#research-และการเลือกกลไก)
+- **Test-first และผลจริง** R9 RED 9 methods / 13 failures / 31 errors พบป้ายวรรณยุกต์ผิดชนิดใน oracle ใหม่ แก้ตาม NFC และเพิ่ม substitution contrast. GREEN Pilot R7–R9 31/31. Shadow เทียบ R8 คง R6 28/3/1, R7 fresh 11/1 และ R8 fresh 6/1/1/4. Fresh สองรอบอ่านคำผิดตรง 7/9 และ 2/2, overcorrection 0/9 และ 0/2, พบ wrong speech act 1/18 ในรอบแรก [ผลและข้อจำกัด](reports/thai-pilot-r9.md#fresh-results-และ-evaluation-integrity)
+- **Engineering** บน 47 ข้อเดิม p50/p95 0.0545/0.0912 ms เทียบ R8 แบบ paired 0.0535/0.0870 ms. จำกัดงบ spelling และตัดการขยายเส้นทางที่ไม่มีทางครบ กรณี 13 edits ที่เคย ABSTAIN ผ่านครบหลังแก้. Pilot CLI แสดงผลและเหตุผลต่อบรรทัดโดยเริ่ม context ว่าง [Performance](reports/thai-pilot-r9.md#performance)
+- **Local verification** CPython 3.14.8 / macOS arm64, regression ไม่เรียก Git 347/347 (0.809 s), Live 4/4 (0.770 s), PTY/EOF, Production import guard และ evaluator synthetic CLI ผ่าน. Feedback 3 schemas, valid 4/4 และ invalid v3 ปฏิเสธ 9/9. Protected Datasets 6/6 และ frozen evidence ตรง manifest. Full Suite inventory 359 methods มี 12 ที่ Owner ต้องรันเอง [Verification และไฟล์สะสม](reports/thai-pilot-r9.md#verification)
+- **Documentation Consistency และ Architecture Diagram Review** ตรวจ Markdown 4 ไฟล์, 272 local links/anchors, Python examples 4/4, Bash syntax 7/7, Python syntax 12 ไฟล์ และ Mermaid 10.9.3 syntax 7/7. เทียบเส้นทาง Production, Shadow context และ Pilot spelling/reparse กับซอร์ส.
+- **Owner gate** ให้ Owner ทดลองข้อความของตนและวัด semantic correctness กับ overcorrection ด้วย sealed protocol ก่อนพิจารณา integration โดยเฉพาะคลาส OOV ที่คล้ายคำจริงและคำถามภาษาพูดที่อ่านเป็น statement. Pending preferred address, colloquial name correction และ contextual BOT_CAPABILITIES คงตามสัญญา. Git และ Owner Full Suite รอหลักฐาน Commit/Push; Remote CI และ Merge รอหลักฐานแยกกัน. Linux, Windows, Clean Clone และ GitHub Mermaid rendering เป็น `NOT_TESTED`.
+
+### H-098 — `feat/v0.1-contextual-conversation` / TASK-022-R10
+
+- 2026-12-02 · `THAI_PILOT_CROSS_BOUNDARY_ROBUSTNESS_READY_FOR_OWNER_TESTING` · Experimental/Standalone, TASK-022 unchecked และ Manual Review TASK-012 Pending 32/32.
+- **Owner observation และ Runtime** ทำซ้ำ R9 ผ่าน API, pipe และ PTY พบ `อ` U+0E2D ที่ [4,5) กั้น WH กับ ABILITY และอยู่นอก window แบบคำเดียว สาเหตุที่ RAW ของ Owner มีอักขระนี้ยังไม่ยืนยัน. เพิ่ม boundary edits ที่อิงกลุ่มคำและ grammar, รักษา actor ที่ละไว้ และอ่าน «หรือป่าว» เป็น CONFIRM [สัญญา](docs/thai-pilot-r10-contract.md) · [Controlled reproduction](reports/thai-pilot-r10.md#controlled-reproduction-และต้นเหตุ)
+- **UI** ค่าเริ่มต้นใช้คำตอบ Planner และพรอมต์ `คุณ:` พร้อม /help /debug /trace /json /exit. ใช้ banner header ร่วมกับ Production และทดสอบการพิมพ์ไทย Backspace cursor movement Ctrl+C Ctrl+D และ EOF ทาง PTY [Interactive Pilot](reports/thai-pilot-r10.md#interactive-pilot)
+- **Test-first และ Exploratory** R10 RED 19 failures / 5 errors จาก 6 methods, GREEN Pilot 39/39 รวม R10 8 methods / 36 subtests. R6–R8 replay ตรง R9 snapshot และ R9 fresh เปลี่ยนเฉพาะ F13 จาก STATE เป็น CONFIRM. รอบแรกพบ overcorrection ของ expressive form 1/7 และแก้ด้วย exact expressive path. Replay 14 ข้อและ fresh อีก 5 ข้อหลัง freeze อ่านความหมายตรง 9/9 ข้อที่มี edit และคงรูป 10/10 ที่มี negative gold [ผลและข้อจำกัด](reports/thai-pilot-r10.md#test-first-และผล-fresh)
+- **Performance และ verification** 47 ข้อเดิม p50/p95 R9 0.0545/0.0900 ms → R10 0.0563/0.0953 ms. Regression ไม่เรียก Git 355/355, Live 4/4, protected datasets 6/6 และ frozen reports/oracles ตรง manifest. Feedback schemas 3/3, valid 4/4, invalid v3 ปฏิเสธ 9/9. Full Suite inventory 367 methods มี 12 ที่ใช้ Git. Relocated startup รอบแรกไม่พบ module banner ที่แยกใหม่ แก้โดยเก็บ helper ใน `run_chat.py` แล้ว Live ผ่าน [Performance](reports/thai-pilot-r10.md#performance-และงบ) · [Verification และไฟล์สะสม](reports/thai-pilot-r10.md#verification)
+- **Documentation Consistency และ Architecture Diagram Review** 4 Markdown files, 274 local links/anchors, README Python 4/4, Bash syntax 6/6, Python syntax 12 files และ Mermaid 10.9.3 syntax 7/7 ผ่าน. ตรวจ edge ของ UI command, exact/repair, Planner และ Shadow context เทียบซอร์ส.
+- **Owner gate** Owner ทดลอง Pilot และตรวจขอบคำกับคำถามที่พบจริงได้โดยใช้โหมด trace หรือ JSON. Production ยังใช้ Name Memory และ publication authority ตามสัญญาเดิม. รอ Owner Full Suite, Commit/Push, Remote CI และ Merge ตาม gate แยกกัน. Linux, Windows, Clean Clone และ GitHub Mermaid rendering เป็น `NOT_TESTED`.
+
+### H-099 — `feat/v0.1-contextual-conversation` / TASK-022-R11
+
+- 2026-12-02 · `THAI_LEXICAL_AND_SEMANTIC_FOUNDATION_REFINED_READY_FOR_OWNER_TESTING` · Pilot Experimental/Standalone, TASK-022 unchecked และ Manual Review TASK-012 Pending 32/32.
+- **Runtime และ Owner cases** คลัง 129 → 158 entries, 127 → 150 forms และ 2 → 8 forms หลาย sense. แยก lexicon/valency และเพิ่มกรอบ identity แบบ read-only, attributes, possession, acquisition, desire/preference, motion, permission/skill และ requests. Planner ตอบ «คุณชื่อไร» และ «คุณทำไร» โดยใช้ ADDRESSEE พร้อมแสดง lexical witness และ planner basis ใน /debug. คงคำอ่านและ evidence ของ R9/R10 และ Name Memory authority เดิม [สัญญา](docs/thai-pilot-r11-contract.md) · [Lexical audit](reports/thai-pilot-r11.md#lexical-audit-และกลไก)
+- **Research** ใช้ Thai PUD, งาน potential/motion และ PyBot ที่ revision เดิมศึกษาวิธีแยก sense และ answer shape. ศึกษา license และคุณภาพของฐาน headwords, treebanks, WordNet และ social text เสนอ offline review และ subset ที่มี provenance ให้ Owner พิจารณาก่อน import [ข้อเสนอทรัพยากร](reports/thai-pilot-r11.md#reference-research-และข้อเสนอทรัพยากร)
+- **Test-first และ Fresh** RED 35 failures / 9 errors, GREEN Pilot 49/49. Shadow R6/R7/R10 คง projection ด้านความหมาย. R8 E02 ได้ continuative และ R9 F12 รับกรรมจดหมาย. Agent review ชุด 16 + 7 ข้อตรงเต็ม 9/16 + 5/7, เหมาะสมที่จะงดสรุป 4/16 + 2/7 และตอบตรง 13/16 + 6/7. ยังขาด WH หลัง noun คำกร่อนบางรูป และการระบุคำอ้างในคำตอบให้ตรง frame [ผล Fresh](reports/thai-pilot-r11.md#ผล-test-first-และ-fresh)
+- **Performance และ verification** workload เดิม 47 ข้อ p50/p95 0.0560/0.0952 → 0.0654/0.1069 ms. Typo และ ambiguity stress มีต้นทุนเพิ่มในรอบนี้และยังจำกัดด้วย budget. Regression ไม่เรียก Git 365/365, Live 4/4, Protected Datasets 6/6, Feedback schemas 3/3, evaluator protocols 2/3 ผ่าน fixture และ Production import guard ผ่าน. Full Suite inventory 377 methods มี 12 ที่ใช้ Git [ผลตรวจและไฟล์](reports/thai-pilot-r11.md#interactive-performance-และ-verification)
+- **Documentation Consistency และ Architecture Diagram Review** ตรวจ 4 Markdown files, 282 local links/anchors, README Python 4/4, Bash syntax 6/6, Python syntax 13 files และ Mermaid 10.9.3 syntax 7/7. เทียบลูกศร lexical resources, exact/repaired paths, contextual input และ Planner/Inspector กับ Runtime.
+- **Owner gate** ให้ทดลองสำนวนที่คิดเองด้วย /debug และใช้ sealed protocol เดิมวัด sense และ pragmatic response ก่อนตัดสิน external subset หรือเปลี่ยนเส้นทาง. รอ Owner Full Suite และหลักฐาน Commit/Push, CI, Merge แยกกัน. Linux, Windows, Clean Clone และ GitHub Mermaid rendering เป็น `NOT_TESTED`.
+
+### H-100 — `feat/v0.1-contextual-conversation` / TASK-022-R12
+
+- 2026-12-03 · `THAI_LEXICAL_KNOWLEDGE_BASE_READY_FOR_RESOURCE_EXPANSION` · Pilot Experimental/Standalone, TASK-022 unchecked, TASK-012 Manual Review Pending 32/32. Owner กำหนดทิศทางคลังคำขนาดใหญ่ แยกจากการประมวลผลและใช้ซ้ำได้.
+- **Architecture และ coverage** authoritative JSONL แยก source, lexeme, sense, form, relation และ valency. Immutable snapshot ใช้ร่วมกับ lexer, spelling และ grammar. คลัง 193 bindings / 183 surfaces / 182 senses มี 8 lexical-only senses. Loader ตรวจ schema, NFC, duplicates, rights attestation และ references. Owner เพิ่มไฟล์เสริมแบบ local ด้วย `--lexicon` และทดสอบผ่าน /debug หรือ /json [สัญญาและตัวอย่าง](docs/thai-pilot-r12-contract.md).
+- **Research** ตรวจ NECTEC LEXiTRON 2.0 CSV และ license ใน ZIP, Thai WordNet/OMW v1 และ PyThaiNLP ราย artifact. อ่าน PyBot lexicon, index และ lookup ใน revision เดิม. เสนอ CC0 `words_th.txt` เป็น candidate lexical-only รอ Owner อนุมัติ license/provenance และขอบนำเข้า [ผลเทียบสิทธิ์](reports/thai-pilot-r12.md#external-resources-และ-license-evidence).
+- **Test-first และ Fresh** R12 RED 2 failures / 9 errors รอบแรก, GREEN Pilot R7–R12 57/57 รวม R12 8 methods / 26 subtests. Replay รักษาคะแนน R11 และ F21 มี lexical evidence ของ «นิยาย» เพิ่ม. Fresh 16 ข้อรู้รูปครบ 15, semantic ตรงเต็ม 9, งดสรุปเหมาะ 6, ไม่มี skill mapping 1. ป้องกัน false partial EAT ของ «กินเวลา» [Lexical coverage และ Fresh](reports/thai-pilot-r12.md#inventory-validation-และ-semantic-coverage).
+- **Scalability และ local gate** Synthetic สูงสุด 50,225 bindings ให้ p50/p95 0.0823/1.0630 ms บนชุดคงที่, max RSS 245,448,704 bytes รวม harness. Protected Datasets 6/6, Feedback schemas 3/3, regression ไม่เรียก Git 373/373, Live 4/4 และ Production import guard ผ่าน. Full Suite inventory 385 methods มี 12 ที่ใช้ Git [Scalability](reports/thai-pilot-r12.md#scalability-และ-performance) · [Verification และไฟล์](reports/thai-pilot-r12.md#verification-และไฟล์สะสม).
+- **Documentation Consistency และ Architecture Diagram Review** ตรวจ Markdown 4 files, links/anchors 286, README Python 4/4, Bash syntax 8/8, Python syntax 15 files และ Mermaid 10.9.3 syntax 7/7. รันตัวอย่าง supplement ผ่าน importer และ Pilot ได้ 3/3 พร้อมหลักฐาน. ตรวจ flow JSONL → shared snapshot → lexer/spelling/grammar เทียบซอร์ส.
+- **Owner gate** รออนุมัติแหล่งข้อมูลราย artifact และแผนคัด sense ก่อนนำเข้า. Owner Full Suite, Commit/Push, CI และ Merge ยังรอหลักฐานแยกกัน. Linux, Windows, Clean Clone, Embedded และ GitHub Mermaid rendering เป็น `NOT_TESTED`.
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
@@ -1312,3 +1635,507 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 - ความพร้อมก่อน Commit/Push, Remote CI และ Merge ตามหลักฐาน Owner
 - งานถัดไปและเหตุผล
 ```
+
+### H-101 — `feat/v0.1-contextual-conversation` / TASK-022-R13
+
+- 2026-12-03 · `LARGE_SCALE_THAI_VOCABULARY_INTEGRATED_READY_FOR_OWNER_EVALUATION` · Pilot Experimental / Standalone, TASK-022 unchecked, TASK-012 Manual Review Pending 32/32.
+- **Owner approval และ resources** นำเข้าเฉพาะ PyThaiNLP `words_th.txt` ที่ pinned revision และ CC0-1.0 ตาม license รายไฟล์. รับ 60,965 จาก 62,109 records หลังตรวจ SHA-256, UTF-8, NFC และขอบเขตรูปไทย. เก็บต้นฉบับและ manifest เพื่อสร้าง index ซ้ำ. เพิ่มสาม project-owned grounded senses แยกจากคลังรูปคำ. [Manifest](experiments/thai_pilot/third_party/manifest.json) · [สัญญา R13](docs/thai-pilot-r13-contract.md)
+- **Runtime** แยก sorted read-only recognition index จาก semantic snapshot, trie, spelling และ grammar. L1 มาพร้อมพิกัด RAW/NFC และที่มาใน Inspector. Diagnostic hint ไม่เข้าการตัดสิน frame. เมื่อ enumeration เกินงบ Inspector งดแสดง L1 pass, semantic budget exhaustion ยังคง ABSTAIN. Production Terminal ใช้เส้นทาง Session เดิม.
+- **Evaluation** A/B core ตรง 12/12, lexical target spans 2/5 → 5/5. Fresh รอบแรกพบการแสดงรูปชื่อใน Debug จึงเพิ่ม guard และ re-freeze. Replay/Fresh รอบท้าย semantic เต็ม 5/16, partial 1/16, abstention 9/16 และ unsupported 1/16. R12 workload p95 1.092 → 1.082 ms, R13 0.176 → 0.672 ms. Actual process max RSS 42.17 MB หลังโหลดคลังจริง. R12 synthetic rich snapshot ใช้คนละ workload และข้อมูล. [ผล A/B และข้อจำกัด](reports/thai-pilot-r13.md#ab-และ-fresh-results) · [Timing และ RSS](reports/thai-pilot-r13.md#performance-และ-memory)
+- **Local gates** Pilot 63/63, regression ที่ไม่เรียก Git 379/379, Live 4/4, Protected Datasets 6/6, Feedback schemas 3/3, และ Production import guard ผ่าน. Documentation Consistency ตรวจคำสั่ง, local links และ anchor. Architecture Diagram Review เทียบเส้นทางจริงและ parse Mermaid 10.9.3 ได้ 7/7. Full Suite inventory 391 methods มี 12 รอ Owner.
+- **Owner gate** ให้ประเมิน semantic correctness และ overcorrection ด้วย aggregate-only protocol เดิมก่อนขยายแหล่ง semantic และพิจารณา integration. Full Suite, Commit/Push, CI และ Merge ต้องมีหลักฐานแยกกัน. Linux, Windows, Clean Clone, Embedded และ GitHub rendering เป็น `NOT_TESTED`. [Verification และไฟล์สะสม](reports/thai-pilot-r13.md#verification-และไฟล์สะสม)
+
+### H-102 — `feat/v0.1-contextual-conversation` / TASK-022-R14
+
+- 2026-12-03 · `THAI_SEMANTIC_KNOWLEDGE_BASE_READY_FOR_OWNER_EVALUATION` · TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone. Production Terminal ใช้เส้นทาง Session เดิม.
+- **Resources** Thai WordNet จาก OMW release v2.0 ใช้ PWN 3.0 offsets. หลังตรวจ hash, NICT license, UTF-8, NFC และ quarantine มี 82,499 lemmas / 95,512 associations / 73,346 synsets / 0 explicit graph edges. เก็บต้นฉบับและ notices. PyThaiNLP 60,965 forms และผล R13 คงตามที่ตรึง. [Manifest](experiments/thai_pilot/third_party/thai_wordnet/manifest.json)
+- **Architecture** ใช้ read-only packed forward/reverse indices สำหรับ associations และแสดง provenance, exact/broader mapping กับทางเลือกที่ unresolved. คลังโครงการ 185 grounded senses. Grammar ใช้ reviewed IS_A เพื่อรับช่วง compatibility, เก็บ concept path และคืน ABSTAIN เมื่อ semantic candidates เกินงบ. Spelling ซ่อม duplicate marks ตรงส่วน unknown ของ grounded compound เมื่อ grammar รองรับ. [สัญญา R14](docs/thai-pilot-r14-contract.md)
+- **Evidence** Paired exact lexical targets 10/10 ทั้ง A/B, WORDNET association 0/10 → 10/10 และ complete semantic frames 2/16 → 10/16. Final exploratory 8/19 full, 7/19 appropriate abstention และ 4/19 construction gaps. RSS max 77.84 MB หลังลดจาก 110.41 MB ใน R14 prototype. [ผลและข้อจำกัด](reports/thai-pilot-r14.md#ab-และผลสำรวจ) · [Benchmark](reports/thai-pilot-r14.md#performance-และ-memory)
+- **Quality gates** Pilot 72/72, Regression 388/388, Live 4/4, Protected Datasets 6/6, Feedback schemas 3/3, Mermaid 7/7 และ Documentation Consistency ผ่าน. Full Suite inventory 400 methods มี 12 รอ Owner. Owner ใช้ aggregate-only protocol 2/3 ตามเดิม. Clean Clone, Linux, Windows, Embedded, GitHub render, Remote CI และ Merge ยังไม่มีผลรอบนี้. [Verification](reports/thai-pilot-r14.md#verification-และไฟล์สะสม)
+
+### H-103 — `feat/v0.1-contextual-conversation` / TASK-022-R15
+
+- 2026-12-03 · `THAI_SEMANTIC_GRAPH_AND_CONCEPT_GENERALIZATION_READY_FOR_REVIEW` · TASK-022 unchecked, TASK-012 Manual Review Pending 32/32, Pilot Experimental / Standalone. Production Terminal ใช้เส้นทาง Session เดิม.
+- **Research และทรัพยากร** ตรวจ Princeton WordNet 3.0 archive พร้อม SHA-256 และ license ทางการใน RAM. Thai WordNet raw IDs ตรง offset/POS 73,350/73,350. เสนอ `data.noun` และ `LICENSE` รอ Owner; กราฟที่ใช้อยู่เป็น project-owned เท่านั้น. [ข้อเสนอและสิทธิ์](docs/thai-pilot-r15-princeton-review.md)
+- **Architecture** Shared snapshot ตรวจ directed typed edges, references, cycles และ slot policies. สืบทอดเฉพาะ reviewed roles เช่น DRINK กับเครื่องดื่มและ USE กับอุปกรณ์. คลังมี 215 senses (202 grounded) และ 21 project relations. Debug แสดง selected/competing synsets พร้อม path ที่ใช้จริง. Grammar เก็บ scope ของ modal MOVE; spelling ซ่อม duplicate mark โดยคง prefix; Planner ใช้ข้อมูลบทบาทระบบกับคำถาม. [สัญญา R15](docs/thai-pilot-r15-contract.md)
+- **Evidence** A/B/C/D/E ได้ความหมายเต็ม 3/4/9/7/12 จาก 16 ข้อ. Fresh สุดท้าย 14/22 full, 5/22 appropriate abstentions และ 3/22 unsupported constructions. Planner บน E parse เดียวกัน 8/12 → 12/12 บน paired cases. RSS peak 77.37 → 77.41 MB และ p95 บน workload R14 0.205 → 0.216 ms. [ผลและข้อจำกัด](reports/thai-pilot-r15.md#ablation-และ-fresh) · [Performance](reports/thai-pilot-r15.md#performance)
+- **Quality gates** Pilot 77/77, regression 393/393, Live 4/4, Protected Datasets 6/6, Feedback schemas 3/3, Mermaid 7/7 และ Documentation Consistency ผ่าน. Full Suite inventory 405 methods มี 12 รอ Owner. Aggregate-only protocol 2/3 พร้อม final fingerprint ในรายงาน. Linux, Windows, Clean Clone, GitHub rendering, Embedded, Remote CI และ Merge ยังไม่มีผลรอบนี้. [Verification](reports/thai-pilot-r15.md#verification-และไฟล์สะสม)
+
+### H-104 — `feat/v0.1-contextual-conversation` / TASK-022-R16
+
+- 2026-12-03 · `THAI_WORDNET_SEMANTIC_GRAPH_INTEGRATED_READY_FOR_INDEPENDENT_EVALUATION` · TASK-022 unchecked, TASK-012 Manual Review Pending 32/32 และ Pilot Experimental / Standalone. Production Terminal ใช้เส้นทาง Session เดิม.
+- **Resources** Owner อนุมัติ `data.noun` และ `LICENSE` ของ Princeton WordNet 3.0. ตรวจ archive และทั้งสองไฟล์ตรง SHA-256 ใน R15. กราฟ 82,115 nodes / 213,228 typed pointers. Thai noun alignment 57,043/57,043; 16,303 filtered IDs นอก POS คำนาม. [Manifest](experiments/thai_pilot/third_party/princeton_wordnet/manifest.json) · [License](experiments/thai_pilot/third_party/princeton_wordnet/LICENSE)
+- **Architecture** Packed index เก็บ raw semantic pointers โดยแยกจาก project graph. Reviewed role anchors ใช้คัด exact noun senses เพื่อเสนอ grammar reparse. เดิน taxonomy แบบมีงบและเก็บทางเลือกที่แข่งขันกัน. R16 ยังรักษา 202 project-grounded senses. เพิ่มคำถามสองกรรมผ่าน event grammar เดิม. [สัญญา R16](docs/thai-pilot-r16-contract.md)
+- **Evidence** A/B/C/D/E ตีความครบ 0/0/6/8/8 จากชุดช่องว่าง R15 จำนวน 16 ข้อ. Fresh 8/20 full, 8/20 appropriate abstention, 4/20 unsupported. RSS peak 78.14 → 103.30 MB และ p95 workload เดิม R15 0.225 → 0.421 ms. [ผลจริงและข้อจำกัด](reports/thai-pilot-r16.md)
+- **Gates** Pilot 83/83, regression 399/399, Live 4/4, Protected Datasets 6/6, Feedback schemas 3/3 และ Documentation/Architecture review ผ่าน. Full Suite inventory 411 methods มี 12 รอ Owner. ให้ Owner ทดลองและประเมินด้วย aggregate-only protocol 3 ก่อนพิจารณาขยายหรือเชื่อมต่อ Production. Linux, Windows, Clean Clone, Embedded, GitHub rendering, Remote CI และ Merge เป็น `NOT_TESTED`. [Owner evaluation receipt](reports/thai-pilot-r16-manifest.json)
+
+### H-105 — `feat/v0.1-contextual-conversation` / TASK-022-R17
+
+- 2026-12-03 · `THAI_SEMANTIC_TO_RESPONSE_FOUNDATION_REFINED_READY_FOR_OWNER_REVIEW` · TASK-022 unchecked, TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone และ Production Session ใช้เส้นทางเดิม.
+- **Owner Full Suite R16: FAILED** 411 methods / 4.187 s / 9 failures / 2 errors ใน Development Runner. Owner พบ modified Runtime 3 ไฟล์และ untracked 3 ไฟล์ใต้ `thai_ai/`. หลักฐานสนับสนุน inventory mismatch ที่ตัวตรวจรายงานก่อนทดสอบ blob, imports และ Engine samples. READ-only diagnosis และคง Source Integrity Gate. [หลักฐานและลำดับตรวจ](reports/thai-pilot-r17.md#source-integrity-ของ-owner)
+- **Semantic-to-response** เพิ่ม grounded speech act, calendar reason และ appetite compounds; grammar ประกอบ uncertainty กับ advice request. Planner ใช้ curated answer records ตาม goal และ role พร้อมแยกการเรียบเรียงเวลา ผู้ที่กล่าวถึง ทิศ และขั้ว. Standalone clarification ให้ตัวอย่างคำถามเต็ม. [สัญญา R17](docs/thai-pilot-r17-contract.md) · [ข้อเสนอ reuse Context/Publication](docs/thai-pilot-r17-context-proposal.md)
+- **Evidence** Owner-derived SUPPORTED 3/9 → 9/9; คำตอบตามเกณฑ์ 1/9 → 9/9. Fresh 12/20 full, 5/20 appropriate abstention, 3/20 unsupported goals. Frozen replay core 212/212. p95 matched R16 workload 0.642 → 0.691 ms. [ผลและข้อจำกัด](reports/thai-pilot-r17.md)
+- **Local gates** Pilot 87/87, Regression 403/403, Live 4/4, Protected Datasets 6/6, Feedback schemas 3/3. Documentation Consistency ผ่าน และ Architecture Diagram Review เทียบ source พร้อม Mermaid parse 7/7. Full Suite inventory 415 methods มี 12 รอ Owner. ผล Full Suite ล่าสุดที่ Owner รายงานยังเป็น FAILED ของ R16. การตรวจ Source Integrity และ Full Suite ใน candidate worktree ของ R17 รอ Owner. Linux, Windows, Embedded, Clean Clone, GitHub rendering, Remote CI และ Merge ยังไม่มีหลักฐานรอบนี้.
+
+### H-106 — `feat/v0.1-contextual-conversation` / TASK-022-R18
+
+- 2026-12-03 · `THAI_LANGUAGE_SYSTEMATIC_ARCHITECTURE_AND_GENERALIZATION_PLAN_READY_FOR_OWNER_REVIEW`. Owner ต้องการพัฒนาหลักภาษาให้ใช้ร่วมกันข้ามคำและ construction. TASK-022 unchecked, TASK-012 Manual Review Pending 32/32. Scope รอบนี้เป็น audit/research/planning; Pilot Experimental / Standalone และ Production Runtime คงเดิม.
+- **Architecture audit** มี transfer ใน lexical slots, bounded spelling reparse, noun graph และ NLG บางกลยุทธ์. จุดจำกัดคือ modifier attachment, scope และ clause composition ที่กระจายไปตาม construction; lexical recognition ไม่ license semantics เอง. Public probes 12 คู่พบ «วิ่งช้า» มี MANNER edge แต่ได้ partial, «หยุดวิ่ง» ยังไม่มี terminative reading และ directional NLG จาก independent frames ผ่าน 4/4 ตามเกณฑ์ที่ตรึง. [ผล audit และ R6–R17](reports/thai-pilot-r18.md) · [Implemented และ Proposed architecture](docs/thai-language-architecture-r18.md)
+- **Owner decision** ขออนุมัติแนวทางและลำดับ workstreams ก่อน implementation. เสนอวัด transfer แบบ family/construction/combination splits, ตรึง oracles และเพิ่ม Transfer evidence record. Reuse Session/Context Adapter/Publication ผ่าน route แบบ opt-in เมื่อมีสัญญาที่อนุมัติ. [Evaluation, plan และ policy proposal](docs/thai-generalization-evaluation-r18.md)
+- **Local gates** Pilot 87/87, Regression without Git 403/403, Live 4/4, Protected artifacts 6/6 และ Feedback schemas 3/3. Documentation Consistency และ Architecture Diagram Review ผ่าน พร้อม Mermaid parse 9/9. Full Suite inventory 415 methods มี 12 รอ Owner. Owner Full Suite R16 ยัง FAILED 9 failures / 2 errors และ Source Integrity Gate คงเดิม. Linux, Windows, Clean Clone, GitHub rendering, Remote CI, Merge และการประเมินอิสระยังไม่มีผลรอบนี้.
+
+### H-107 — `feat/v0.1-contextual-conversation` / TASK-022-R19
+
+- 2026-12-03 · `THAI_COMPOSITIONAL_LANGUAGE_FOUNDATION_READY_FOR_GENERALIZATION_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot ยัง Experimental / Standalone; Production Runtime และ Name Memory authorization คงเดิม.
+- **R18 implementation slice** คง lexical snapshot + bounded lattice แล้วเพิ่ม grounded adjuncts และ `EventComposition` ที่แยก modifiers กับ ordered operators. กรอบเดิมใช้เป็น compatibility projection. Grammar ใช้ activity และ argument slots ร่วมกัน. Planner ใช้ event content กับ Thai realization โดยรักษาขอบเขต operator และไม่ยืนยัน quoted/hypothetical propositions. [สัญญา R19](docs/thai-pilot-r19-contract.md)
+- **Transfer evidence** อัปเดต AGENTS.md ตาม Owner direction. Resource-only A/B ใช้ Runtime เดียวเพิ่มคำใหม่แล้วได้ semantic+response transfer 4/4, ambiguity retained 1/1, L1-only unsupported 1/1 และ validator rejections 2/2. Fresh public ได้ full 8/12, appropriate abstention 2/12, unsupported gaps 2/12 และไม่พบ false interpretation ในชุดนี้. Scope/phase แยกตรงตาม independently defined cases. [รายงานและข้อจำกัด](reports/thai-pilot-r19.md)
+- **Local gates** Pilot 96/96, Regression without Git 412/412, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid 9/9. Documentation Consistency และ Architecture Diagram Review ผ่าน. Full Suite inventory 424 methods มี 12 รอ Owner. Owner Full Suite ล่าสุดยัง FAILED ของ R16 ที่ 9 failures / 2 errors; Source Integrity Gate คงเดิม. Protocol 2/3 คง compatibility schema. ข้อเสนอ multi-turn, general motion goal และ clause attachments รอการอนุมัติ/ประเมินต่อ.
+
+### H-108 — `feat/v0.1-contextual-conversation` / TASK-022-R20
+
+- 2026-12-03 · `THAI_JOINT_LEXICAL_AND_SEMANTIC_RECOVERY_READY_FOR_GENERALIZATION_REVIEW`. TASK-022 unchecked, TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone; Production Runtime คงเดิม.
+- **Architecture** คง cluster/trie/lattice และ grammar เดิม. Recovery ใช้ indexed edit ใน UNKNOWN window ที่ยึด grounded fragment, รักษา exact complete readings และกลับเข้า shared semantics. เก็บ support ของ equivalent paths, งดสรุปเมื่อเกินงบ และแยก sense competition จาก spelling competition. [สัญญา R20](docs/thai-pilot-r20-contract.md)
+- **Variation และ transfer** คับ/ค้าบ/คร้าบ ใช้ canonical polite sense ตาม grammatical role; คับ แบบลักษณะความแน่นอยู่ระดับ lexical observation. Local JSONL experiment ถ่ายทอด form 3/3 constructions และรักษา semantic equivalence/ambiguity ทั้งสอง controls. Owner RAW ทำซ้ำ 12 inputs; «ดีครับ» ยังมี pragmatic ambiguity และสองกรณียัง unsupported. Fresh 10 public cases. [รายงาน R20](reports/thai-pilot-r20.md)
+- **Gates** Pilot 101/101, Regression without Git 417/417, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid 9/9. Full Suite inventory 429 methods มี 12 รอ Owner. Source Integrity Gate คงเดิม; ผลล่าสุดจาก Owner ยัง FAILED R16 9 failures / 2 errors. Protocol 2/3 และ Production publication/Name Memory authority คงเดิม. Linux, Windows, Clean Clone, GitHub render, Remote CI และ independent evaluation ยังไม่มีผลรอบนี้.
+
+### H-109 — `feat/v0.1-contextual-conversation` / TASK-022-R21
+
+- 2026-12-03 · `THAI_HUMAN_LANGUAGE_PRAGMATICS_AND_STRUCTURED_MEMORY_FOUNDATION_READY_FOR_REVIEW`. TASK-022 unchecked, TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone; Production Runtime และ NameFact authorization คงเดิม.
+- **Pragmatics** เพิ่ม grounded colloquial roles, marked register, delimited vocative, scoped evaluation/intensifier และ neutral handling ของ unresolved expressions. Planner เก็บเจตนาหลักและขอ referent เมื่อ «แก» มีสองทางอ่าน. Resource-only ดึง PERSON sense เดิมไปใช้กับ 3 constructions และปฏิเสธ collision กับคำปฏิเสธ. [ผลและข้อจำกัด](reports/thai-pilot-r21.md)
+- **Structured memory** ออกแบบและทดสอบ isolated Python prototype ที่รับ typed commands. ใช้ owner/entity key, unit, version และ provenance; preview/commit ผูก same snapshot และ synthetic receipt. Name Memory และ Publication Lifecycle ของ Production คงเดิม. ยังไม่มี text-to-memory และ experimental multi-turn route; รอ Owner พิจารณาสัญญา integration. [Safety contract](docs/thai-pilot-r21-contract.md) · [Architecture](docs/thai-structured-memory-r21.md)
+- **Gates** Pilot 107/107, Regression without Git 429/429, Live 4/4, Protected artifacts 6/6 และ Feedback schemas 3/3. Documentation Consistency และ Architecture Diagram Review ผ่าน พร้อม Mermaid parse 11/11. Full Suite inventory 441 methods มี 12 รอ Owner. Full Suite ล่าสุดที่ Owner รันยัง FAILED R16 9 failures / 2 errors. Source Integrity Gate และ Protocol 2/3 คงเดิม. Linux, Windows, Clean Clone, GitHub render, Remote CI และ independent evaluation ยังไม่มีผล.
+
+### H-110 — `feat/v0.1-contextual-conversation` / TASK-022-R22
+
+- 2026-12-03 · `THAI_ITERATIVE_LANGUAGE_UNDERSTANDING_AND_EXPERIMENTAL_CONTEXT_READY_FOR_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Experimental Pilot ค่าเริ่มต้นเป็น Standalone. Production Runtime และ NameFact authorization คงเดิม.
+- **Iterative analysis** exact lattice คง boundary/sense alternatives แล้วใช้ typed attachment retry เมื่อ phase กับคำขยายรู้จักครบแต่ทางอ่านแรกไม่สมบูรณ์. Candidate เก็บ EVENT/PHASE ต่างกัน และคืน ambiguity โดยไม่แก้คำ. Orthographic recovery ยังคง UNKNOWN gating; mandatory capacity ส่ง ABSTAIN. [Audit, test-first และผลสำรวจ](reports/thai-pilot-r22.md)
+- **Experimental opt-in** ใช้ checked Context Adapter, Name precedence, accept และ publication จริง. Pending capability/cause/referent จำกัดอายุหนึ่ง content turn. Explicit memory grammar ใช้ grounded noun, owner, unit/attribute ร่วมกับ R21 reducer; เขียนหลัง actual sink success. ไม่มีการปรับ default, persistence หรือ authority ของ NameFact. [Behavioral contract](docs/thai-pilot-r22-contract.md) · [การทดลองและข้อจำกัด](reports/thai-pilot-r22.md)
+- **Gates** Pilot 118/118, Regression without Git 440/440, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid 12/12. Documentation Consistency และ Architecture Diagram Review ผ่าน. Full Suite inventory 452, มี 12 รอ Owner. ผล Full Suite ล่าสุดที่ Owner รันยัง FAILED R16 9 failures / 2 errors. Source Integrity Gate คงเดิม. Linux, Windows, Clean Clone, Remote CI, Merge และ independent evaluation ยังไม่มีผลรอบนี้.
+
+### H-111 — `feat/v0.1-contextual-conversation` / TASK-022-R23
+
+- 2026-12-03 · `THAI_PARTIAL_SEMANTIC_UNDERSTANDING_AND_KNOWLEDGE_UTILIZATION_READY_FOR_OWNER_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone default พร้อมเส้นทาง multi-turn opt-in เดิม.
+- **Runtime** ใช้ lexical lattice และ grammar เดิมร่วมกับการซ่อมเครื่องหมายลอยและคำลงท้ายที่ขาดพยัญชนะ. เพิ่มหน้าที่คำถามแบบเปิดช่วงคำตอบ การเรียกผู้รับสาร คำขอที่ละกรรม และจำนวนที่มีลักษณนาม. ช่วงอารมณ์ที่จับได้จากข้อความไม่ครบมี scope ยังไม่ยืนยัน และไม่มีสิทธิ์เขียน Memory. คำตอบที่ผ่าน publication แสดง provenance แยกจากแผน; NameFact และ Production คงสัญญาเดิม. [สัญญา R23](docs/thai-pilot-r23-contract.md)
+- **Evidence** Resource-only transfer 2/2 โดยเพิ่ม noun ผ่าน JSONL. Fresh public 7/8 เป้าหมายตีความตรง, 4/4 negative controls ไม่สร้างผลตีความยืนยัน และไม่พบ accepted overcorrection ใน 12 ข้อ. «ฉันไปตลาดมาเหนื่อยมาก» ยังติดการประกอบจุดหมายกับ aspect. p95 ชุดเทียบเดิม 0.215 → 0.223 ms. [รายงานและข้อจำกัด](reports/thai-pilot-r23.md)
+- **Gates** Pilot 127/127, Regression without Git 449/449, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid parse 21/21. Documentation Consistency และ Architecture Diagram Review ผ่าน. Full Suite inventory 461 methods มี 12 รอ Owner. Full Suite ล่าสุดของ Owner ยังเป็น R16 FAILED 9 failures / 2 errors; Source Integrity Gate คงเดิม. Linux, Windows, Clean Clone, GitHub rendering, Remote CI, Merge และ independent evaluation ยังไม่มีผลรอบนี้.
+
+### H-112 — `feat/v0.1-contextual-conversation` / TASK-022-R24
+
+- 2026-12-03 · `THAI_GENERALIZED_SEMANTIC_COMPOSITION_AND_RESPONSE_GENERATION_READY_FOR_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone default พร้อม opt-in multi-turn. Production และ NameFact ใช้สัญญาเดิม.
+- **Composition** ใช้ typed phrase slots ของจุดหมาย ต้นทาง และจำนวนร่วมกับ bounded clause re-analysis. เก็บ frames แยกกันสำหรับเหตุการณ์กับอารมณ์ และแยกจุดประสงค์ออกจากผลที่เกิดขึ้น. Candidate role เก็บหลักฐานของคำที่ยังตีความไม่ได้โดยไม่มีสิทธิ์เขียน Memory. Planner เรียงกรอบและใช้กฎสร้างภาษาไทยร่วมกัน. [สัญญา R24](docs/thai-pilot-r24-contract.md)
+- **Evidence** Resource-only 4/4 ข้ามวลี จุดหมาย กิจกรรม และความสัมพันธ์. Fresh public ตรง 8/9 เป้าหมายและ 4/4 scope controls. จุดหมายผสมอย่าง «ร้านกาแฟ» ในกรณีสำรวจยังไม่รองรับ. p95 ชุดเดิม 0.209 → 0.225 ms และชุดหลายอนุประโยค 0.718 → 0.926 ms. [รายงานและรายการไฟล์](reports/thai-pilot-r24.md)
+- **Gates** Pilot 135/135, Regression without Git 457/457, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid parse 22/22. Documentation Consistency และ Architecture Diagram Review ผ่าน. Full Suite inventory 469 methods มี 12 รอ Owner. Full Suite ล่าสุดของ Owner ยังเป็น R16 FAILED 9 failures / 2 errors. Linux, Windows, Clean Clone, GitHub rendering, Remote CI, Merge และ independent evaluation ยังไม่มีผล.
+
+### H-113 — `feat/v0.1-contextual-conversation` / TASK-022-R25
+
+- 2026-12-03 · `THAI_HIERARCHICAL_PHRASE_COMPOSITION_READY_FOR_GENERALIZATION_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone default พร้อม opt-in multi-turn. Production และ NameFact ใช้สัญญาเดิม.
+- **Phrase hierarchy** ใช้หัวคำนามกับ constituent สำหรับคุณสมบัติ ผู้ครอบครอง และจำนวนร่วมกันในช่องจุดหมาย ต้นทาง กรรม และการครอบครอง. วลีที่ยังประกอบไม่ครบเก็บช่วงคำและ candidate role โดยไม่มีสถานะ grounded. Planner ถามเฉพาะบทบาทที่ยังขาดและคงกรอบเหตุการณ์หรืออารมณ์ที่มีหลักฐานตาม scope. [สัญญา R25](docs/thai-pilot-r25-contract.md)
+- **Evidence** «ผมไปร้านกาแฟมาเหนื่อยมาก» ได้ PARTIAL หลัง COMPOSITION. Resource-only ถ่ายทอด 4/4 พร้อม ambiguity control. Fresh ตรงด้านความหมาย 8/10 และด้านคำตอบ 7/10. ยังจำแนกขอบเขต «ร้านน้ำชา» ไม่ได้ และยังไม่รองรับส่วนขยายที่เกาะกับวลีไร้หัว. p95 ชุดเดิม 0.501 → 0.541 ms และชุดวลี 1.103 → 0.903 ms. [รายงานและไฟล์](reports/thai-pilot-r25.md)
+- **Gates** Pilot 143/143, Regression without Git 465/465, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid parse 23/23. Documentation Consistency และ Architecture Diagram Review ผ่าน. Full Suite inventory 477 methods มี 12 รอ Owner. Full Suite ล่าสุดของ Owner ยังเป็น R16 FAILED 9 failures / 2 errors. Linux, Windows, Clean Clone, GitHub rendering, Remote CI, Merge และ independent evaluation ยังไม่มีผล.
+
+### H-114 — `feat/v0.1-contextual-conversation` / TASK-022-R26
+
+- 2026-12-03 · `THAI_RECURSIVE_SEMANTIC_COMPOSITION_AND_EVIDENCE_PROPAGATION_READY_FOR_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone default พร้อม opt-in multi-turn. Production และ NameFact ใช้สัญญาเดิม.
+- **Recursive composition** นำวลีย่อยที่ประกอบแล้วไปเป็นส่วนของวลีอื่น เก็บคำเชื่อมและหลักฐานระดับ constituent. วลีไร้หัวเก็บส่วนขยายพร้อมความไม่แน่นอนเดิม. เมื่อทางแบ่งแข่งขันกันแต่ข้อมูลที่ยืนยันได้ตรงกัน ระบบคืนส่วนร่วมแบบ PARTIAL และคงทางเลือก. อัปเดตนโยบายประเมินใน AGENTS. [สัญญา R26](docs/thai-pilot-r26-contract.md)
+- **Evidence** Resource-only ถ่ายทอด 3/3. Fresh ตรงตามเกณฑ์ที่ตรึง 6/9 มีหนึ่งกรณีที่ยืนยันได้เพิ่มจากหลักฐานกราฟ อีกสองกรณีติดงบทางแบ่งและความเข้ากันได้ของกรรม. ทดสอบได้ถึง depth 8 ด้วยงบปกติในชุดวัด และ depth 12 ด้วยงบทางแบ่งที่เพิ่มเฉพาะการทดลอง. [รายงานและไฟล์](reports/thai-pilot-r26.md)
+- **Gates** Pilot 152/152, Regression without Git 474/474, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid parse 24/24. Documentation Consistency และ Architecture Diagram Review ผ่าน. Full Suite inventory 486 methods มี 12 รอ Owner. Full Suite ล่าสุดของ Owner ยังเป็น R16 FAILED 9 failures / 2 errors. Linux, Windows, Clean Clone, GitHub rendering, Remote CI, Merge และ independent evaluation ยังไม่มีผล.
+
+### H-115 — `feat/v0.1-contextual-conversation` / TASK-022-R27
+
+- 2026-12-03 · `THAI_SEMANTIC_SUFFICIENCY_AND_FLEXIBLE_COMMUNICATIVE_UNDERSTANDING_READY_FOR_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone default พร้อม opt-in multi-turn. Production และ NameFact ใช้สัญญาเดิม.
+- **Semantic Sufficiency** แยกความครบของการค้นหา ความหมาย เจตนา และความเพียงพอของคำตอบ. อนุประโยคที่มีหลักฐานอิสระและตรงกันทุกทางอ่านที่ผ่านการคัดเลือกใช้ตอบได้แม้สถานะรวมเป็น PARTIAL. ส่วนที่จำเป็นต่อคำตอบ เช่น หัวข้อคำแนะนำที่ยังไม่ทราบ ใช้คำถามชี้แจงเจาะจง. หลักฐานเพื่อใช้ตอบไม่เพิ่มสิทธิ์เขียน Memory. [สัญญา R27](docs/thai-pilot-r27-contract.md)
+- **Evidence** Resource-only ถ่ายทอด 2/2, fresh public ตรงผลคาดหวัง 9/9. Memoization ใช้ผลอนุประโยคซ้ำ 146 ครั้งต่อหนึ่งรอบของชุดใหม่ โดยจำนวนทางอ่านและการงดสรุปเมื่อเกินงบเท่าเดิม. p95 ในการปิด→เปิด cache 2.881 → 2.322 ms บนชุดนี้. ยังจำกัดที่ขอบเขตอิสระแบบจุดหนึ่งตำแหน่ง และการซ่อมกริยาขอความช่วยเหลือที่ไม่รู้จักยังไม่รองรับ. [รายงานและไฟล์](thai-pilot-r27.md)
+- **Gates** Pilot 160/160, Regression without Git 482/482, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid parse 25/25. Documentation Consistency และ Architecture Diagram Review ผ่าน. Full Suite inventory 494 methods มี 12 รอ Owner. Full Suite ล่าสุดของ Owner ยังเป็น R16 FAILED 9 failures / 2 errors. Linux, Windows, Clean Clone, GitHub rendering, Remote CI, Merge และ independent evaluation ยังไม่มีผล.
+
+### H-116 — `feat/v0.1-contextual-conversation` / TASK-022-R28
+
+- 2026-12-03 · `THAI_LINGUISTIC_FLEXIBILITY_AND_COMPOSITION_CONSOLIDATION_READY_FOR_OWNER_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone default พร้อม opt-in multi-turn. Production และ NameFact คงสัญญาเดิม.
+- **Owner evidence และ composition** ทดสอบ R27.1 แล้วได้ผลเท่ากันทั้งสี่รูปเว้นวรรค. พบว่าตำแหน่ง «ไป» หลังกรรมและช่องลักษณนามเป็นจุดที่ Grammar เดิมรับไม่ได้. R28 ใช้ตัวอ่านจำนวนร่วมกับการจำกัดชนิดคำด้วยหลักฐานกราฟและปรับโครงสร้าง beneficiary กับคำลงท้าย. กรณีที่ยังไม่ทราบสิ่งที่นับจะถามเฉพาะบทบาทนั้น. [สัญญา R28](docs/thai-pilot-r28-contract.md)
+- **Memory และผลทดลอง** ใช้ READ กับจำนวนที่ได้รับอนุญาตให้จำและ SIMULATE แบบอ่านอย่างเดียวเมื่อเจ้าของ สิ่งของ และลักษณนามตรงกัน. การรับฟังข้อความกินหรือมีจำนวนไม่สร้าง fact และไม่หักจำนวน. Resource-only 3/3, fresh ตรงเกณฑ์ 9/9 รวมสองกรณีที่คาดว่าไม่รองรับ. p95 ชุดเทียบ snapshot 0.416 → 0.595 ms. [รายงานและไฟล์](reports/thai-pilot-r28.md)
+- **Gates** Pilot 168/168, Regression without Git 490/490, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid parse 26/26. Documentation Consistency และ Architecture Diagram Review ผ่าน. Full Suite inventory 502 methods มี 12 รอ Owner. Full Suite ล่าสุดของ Owner ยังเป็น R16 FAILED 9 failures / 2 errors. Linux, Windows, Clean Clone, GitHub rendering, Remote CI, Merge และ independent evaluation ยังไม่มีผล.
+
+### H-117 — `feat/v0.1-contextual-conversation` / TASK-022-R29
+
+- 2026-12-04 · `THAI_FOUNDATION_AUDIT_AND_KNOWLEDGE_UTILIZATION_CONSOLIDATION_READY_FOR_OWNER_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. Pilot Experimental / Standalone default พร้อม opt-in multi-turn.
+- **Foundation audit** ตรวจ 18 subsystem และ 17 หน้าที่ภาษา แยกการรู้จักรูปคำ หลักฐาน sense การประกอบ และการใช้ในคำตอบ. ช่องจำนวนเดิมรองรับคำอ่านไทย 0–99 และ proof แบบผูกบทบาทของ ACQUIRE. เก็บส่วนวลีที่ยัง unresolved เมื่อขอบตัวเลขชนคำประสม. Planner เก็บ modifier ในคำตอบเมื่อไม่ทราบ actor. NameFact, Memory authorization และ Production ใช้สัญญาเดิม. หลักฐานเว้นวรรค R27.1 ให้ผลเท่ากันทั้งสี่แบบ. [สัญญา](docs/thai-pilot-r29-contract.md) · [Audit และ Gap Register](reports/thai-pilot-r29.md)
+- **Evidence** Resource-only A/B 0/3 → 3/3. Fresh 14/15 ตรงผลคาดไว้และระบุข้อผิดพลาดของ oracle. Count workload p95 0.439 → 0.720 ms พร้อมจำนวนทางอ่านเพิ่ม. CLI เผยแพร่ SET 5, SIMULATE 3 ได้ 2 และ READ ยังได้ 5. เลขหลักร้อยและการผูก modifier หลายชั้นยังจำกัด. [หลักฐานและไฟล์สะสม](reports/thai-pilot-r29.md#performance-and-verification)
+- **Gates** Pilot 176/176, Regression without Git 498/498, Live 4/4, Protected artifacts 6/6 และ Feedback schemas 3/3. Mermaid 26/26 ใน checkout นี้ และ Documentation Consistency กับ Architecture Diagram Review ผ่านในส่วน R29 และ README Pilot. รายงาน R27 ที่ประวัติอ้างถึงไม่มีใน checkout จึงใช้ contract และหลักฐาน H-115. Full Suite inventory 510 methods มี 12 รอ Owner. Full Suite ล่าสุดของ Owner ยังเป็น R16 FAILED 9 failures / 2 errors. Linux, Windows, Clean Clone, GitHub rendering, Remote CI, Merge และ independent evaluation ยังไม่มีผล.
+
+### H-118 — `feat/v0.1-contextual-conversation` / TASK-022-R30
+
+- 2026-12-05 · `THAI_FOUNDATION_GAP_CLOSURE_AND_CROSS_CAPABILITY_INTEGRITY_READY_FOR_REVIEW`. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. สำรวจ 18 subsystems และ 17 หน้าที่ภาษา. R27 มีรายงานอยู่ที่ Repository Root โดยผลตรง H-115 แก้ลิงก์ตามพาธที่พบ เหตุที่ตำแหน่งต่างจากประวัติยังไม่ยืนยัน. [รายงาน R27](thai-pilot-r27.md) · [Audit R30](reports/thai-pilot-r30.md)
+- **Experimental Pilot** ประกอบค่าประจำหลักและกลุ่มล้านผ่านช่องจำนวนเดิม คง proper-name constituent ที่ชนกับ numeral path และเปิด proof เดิมเมื่อ exact record เป็น lexical-only. เพิ่ม READ license ของ «สมุด» ผ่าน project resource และคงขอบเขตคำถาม polarity, modality และวลีประกอบใน Planner. การเขียน Memory ใช้ authorization และ publication ตามสัญญาเดิม. [สัญญา](docs/thai-pilot-r30-contract.md) · [Gap Register](reports/thai-pilot-r29.md#foundation-gap-register)
+- **Evidence** RED → GREEN บน oracles ที่ตรึงไว้และบันทึก amendment ของ fixture. Resource-only cardinal 0/3 → 3/3, READ 0/1 → 1/1, TOPONYM 0/1 → 1/1 และ graph 4/4 คงผลพร้อม ambiguity control. Fresh 16/16 ตามเกณฑ์รอบนี้. Interaction workload p95 4.757 → 4.723 ms และ candidates/attempts 2/186 → 6/173. หน่วยวัดทั่วไป, modifier attachment กำกวม, case ที่มีหลายทางแบ่ง, ellipsis ทั่วไป และ Human Naturalness ยังเปิด. [ผลและข้อจำกัด](reports/thai-pilot-r30.md)
+- **Local readiness** Regression without Git 519/519 รวม Pilot 197/197, Live 4/4, Protected artifacts 6/6, Feedback schemas 3/3 และ Mermaid 27/27. Documentation Consistency และ Architecture Diagram Review ผ่านในขอบเขตที่ระบุ. Full Suite inventory 531 methods มี 12 รอ Owner. Full Suite ล่าสุดที่ Owner ยืนยันคือ R16 FAILED 9 failures / 2 errors. Owner candidate worktree gate และ committed-tree gate ยังรอผล. Remote CI, Commit, Push และ Merge ยังไม่มีหลักฐานสำหรับ R30. [Verification](reports/thai-pilot-r30.md#verification-และสถานะก่อนส่ง-owner)
+- **ตรวจรอบถัดไปที่เสนอ** Owner ตรวจ candidate tree ตาม Source Integrity Gate เดิม แล้วพิจารณางบ search และหน่วยวัดจากหลักฐานที่ยังค้างใน Gap Register ก่อนอนุมัติขอบเขตถัดไป.
+
+### H-119 — `feat/v0.1-contextual-conversation` / TASK-022-R31
+
+- Owner ยืนยัน Working Tree DIRTY สิบไฟล์ unstaged และ untracked เดิมหลายไฟล์. ตรวจ baseline ตรง fingerprints R30 และแก้เฉพาะจุด. TASK-022 ยัง unchecked และ TASK-012 Manual Review Pending 32/32. [แผนและสัญญา](docs/thai-pilot-r31-contract.md)
+- **Audit** เทียบ 18 subsystems และ 17 หน้าที่ภาษา. พบ actor, time, degree และ operators หยุดที่ FEEL/SHARE fallback ทั้ง direct และ independent partial. ใช้ report realizer เดิม เก็บกรรมที่ละไว้ และคงความต่างของ polarity/modality. [Evidence trace](reports/thai-pilot-r31.md#evidence-trace-และ-root-cause)
+- **Verification** RED 11 failed assertions และ follow-on RED 3 controls → R31 8/8 methods, 18/18 subtests. Guarded suite 527/527 methods และ 2,544 subtests, Pilot 205/205. Fresh 7/8 และคง expected เดิมสำหรับกรณี «เศร้า». Resource-only 0/2 → 2/2. Matched workloads มี candidate/attempt totals เท่าเดิม. [ผลตรวจ](reports/thai-pilot-r31.md#test-first-regression-และ-generalization)
+- **Readiness** Live 4/4 และ Mermaid syntax 6/6. Documentation Consistency และ Architecture Diagram Review ผ่านในขอบเขตเอกสารที่แก้. Full Suite inventory 539 methods มี 12 รอ Owner. ผล Owner Full Suite ล่าสุดที่มีหลักฐานยัง R16 FAILED 9 failures / 2 errors. ยังรอผล candidate worktree, committed-tree gate, Remote CI และ Merge. [Gap Register](reports/thai-pilot-r29.md#foundation-gap-register)
+- **งานถัดไปที่เสนอ** ศึกษาการคง fragment เมื่อสอง clause ยังไม่ปิดและการจัดงบวลีซ้อน ก่อนขยาย lexical data หรือเปลี่ยน contract. [ช่องว่างและข้อเสนอ](reports/thai-pilot-r31.md#open-gaps-และข้อเสนอ-owner)
+
+### H-120 — `feat/v0.1-contextual-conversation` / TASK-022-R32
+
+- **Experimental** ใช้ Branch และ Working Tree ที่ Owner ยืนยันล่าสุดเป็นฐาน. TASK-022 ยัง unchecked และ TASK-012 Manual Review Pending 32/32. [Oracle และ dependency map](docs/thai-pilot-r32-contract.md)
+- **Root cause** ขอบจุดเดิมทำหล่น scoped affect และสอง argument fragments. การแยก Frame ตาม Act ใน Sufficiency ให้ Planner ใช้เฉพาะ clause ที่หลักฐานพอและถามตัวอ้างเมื่อ competing roles ต่างกัน. ยังคงขอบและความไม่แน่นอนทั้งคู่. [Evidence trace](reports/thai-pilot-r32.md#evidence-trace)
+- **Verification** resource-only A/B 0/2 → 2/2 ในงบทดลอง. Fresh 8/8 รวม expected unsupported 3 และ abstention 1. Regression แบบไม่เรียก Git 534/534 methods และ 2,560 subtests. Live 4/4, protected hashes 6/6, Mermaid 6/6 และ Documentation Consistency ผ่านในขอบที่ตรวจ. Full Suite inventory 546 มี 12 รอ Owner. ผล Full Suite ล่าสุดของ Owner ยัง R16 FAILED 9 failures / 2 errors. [ผล R32](reports/thai-pilot-r32.md#verification)
+- **Owner gates** รอ candidate worktree, committed-tree gate และหลักฐาน Remote CI/Merge. เสนอวัดขอบ temporal ที่มี cue กับ retrospective fragments ก่อนขยาย grammar. Ownership clause ที่ยังไม่ปิดและ OOV affect ต้องมีหลักฐานแยก. [Gap Register](reports/thai-pilot-r29.md#foundation-gap-register) · [Remaining gaps](reports/thai-pilot-r32.md#remaining-gaps)
+
+### H-121 — `feat/v0.1-contextual-conversation` / TASK-022-R33
+
+- `THAI_FOUNDATION_DEEP_AUDIT_READY_FOR_OWNER_REVIEW`. ตรวจ snapshot R32 แบบอ่านอย่างเดียวและแก้เอกสารตามขอบที่อนุมัติ. TASK-022 unchecked และ TASK-012 Manual Review Pending 32/32. [Audit matrix และแผนภาพ](reports/thai-foundation-deep-audit-r33.md)
+- **Root cause** Graph reparse สร้าง proof ที่ Grammar ใช้ประกอบได้ แต่ `_graph_readings` ตัด candidate ที่มี unknown. แยกจากการหมดงบ default. ตรวจซ้ำพบ evidence loss ใน comparison/contrast/nominal confirmation และข้อจำกัด temporal/ownership composition. [Evidence lineage](reports/thai-foundation-deep-audit-r33.md#evidence-lineage) · [Gap Register amendment](reports/thai-pilot-r29.md#r33-audit-amendment)
+- **Verification** Guarded regression 534/534 methods และ 2,560 subtests, Live 4/4, protected hashes 6/6 และ Mermaid 7/7. Documentation Consistency และ Architecture Diagram Review ผ่านในขอบที่ตรวจ. Full Suite inventory 546 มี 12 รอ Owner. R16 9 failures / 2 errors เป็นหลักฐานย้อนหลัง. ไม่มีผล Owner Full Suite, Remote CI หรือ Merge สำหรับ R33. Production/Pilot fingerprints ตรง R32.
+- **งานถัดไปที่เสนอ** ให้ Owner ตัดสินข้อเสนอรับ graph-backed partial โดยรักษา proof/role, competing synsets และ search limits ก่อนเริ่ม implementation. README ยังคงตรงกับระบบที่ใช้งานจริงในขอบที่ตรวจ. [Root Cause Register](reports/thai-foundation-deep-audit-r33.md#root-cause-register)
+
+### H-122 — `feat/v0.1-contextual-conversation` / TASK-022-R34
+
+- `DOCUMENTATION_CONSOLIDATION_READY_FOR_OWNER_REVIEW`. จัด README เป็นคู่มือภาพรวมและใช้งาน ลดจาก 384 เหลือ 163 บรรทัด. จัดสถาปัตยกรรมปัจจุบันใน DESIGN ให้เห็นหน้าที่ ขอบเขตความรับผิดชอบ Knowledge Flow, Evidence Flow และ lifecycle. กำหนดแหล่งข้อมูลหลักของเอกสารใน AGENTS และรักษาลิงก์จากรายงานเดิม. TASK-022 ยัง unchecked.
+- **การติดตั้งและใช้งาน** macOS arm64 / CPython 3.14.8 ตรวจ `venv --help`, `pip install -r requirements-chat.txt` แบบ offline ใน venv เดิม และ `pip check`, Exit 0. Pins มีอยู่ครบแล้ว. README Python 2/2, Bash syntax 3/3, Pilot CLI 2/2 และ `tests.terminal_session_live` 4/4, Exit 0. ยังไม่ได้สร้าง venv ใหม่หรือติดตั้งบน Linux/Windows ในรอบนี้.
+- **Documentation Consistency** ตรวจลิงก์จากเอกสารหลัก 341 จุดและลิงก์จากเอกสารเดิมเข้าเอกสารหลักอีก 64 จุด ไม่มีลิงก์เสีย. Mermaid syntax 4/4 และตรวจทิศทางลูกศรกับ Runtime. ไม่มี timeline หรือจำนวน test methods/subtests ใน README. Full Suite และ GitHub rendering ยังไม่ตรวจในรอบเอกสารนี้.
+- **Source integrity** Hash ตรงก่อนและหลังสำหรับ 285 ไฟล์ใน inventory ที่ตรวจ รวม Runtime, Tests, Knowledge Resources, dependency pins, contracts และรายงานเดิม. Development History ก่อน H-122 คงเดิมทุกไบต์. งานรอบนี้เปลี่ยนเฉพาะ README.md, DESIGN.md และ AGENTS.md.
+
+### H-123 — `feat/v0.1-contextual-conversation` / TASK-022-R35
+
+- **Owner กำหนดให้ตรวจทั้ง Typed Arbitration และ End-to-End Lexical/Graph Conflict** รอตรวจรับสัญญาและ Test Matrix ฉบับปรับรายละเอียดสำหรับ Experimental Pilot. [Source verification, Behavioral Contract และ Test Matrix](docs/thai-pilot-r30-graph-contract.md#r35--ข้อเสนอสัญญาการรักษา-graph-backed-partial)
+- **Final Contract Review · `NEEDS_REVISION`** F9 ยืนยัน semantic competition ก่อน admission. F3/F10 ต้องเพิ่ม assertions ที่จุดตัดสินและตรวจการยืม proof. รอ Owner ตรวจรับข้อเสนอและตัดสินขอบ precedence ก่อน Implementation. TASK-022 ยัง unchecked. [ผลตรวจและข้อเสนอ](docs/thai-pilot-r30-graph-contract.md#r35-final-acceptance-review)
+- **Contract Revision · รอ Owner ตรวจรับ Final Contract** นำ Owner Decision เข้า F3/F10 และแยกความครบของการค้นจากสถานะความเข้าใจในขอบ counted `ACQUIRE/THEME/DIRECT`. Implementation ยังรออนุมัติแยก และ TASK-022 ยัง unchecked. [สัญญาที่ปรับแล้ว](docs/thai-pilot-r30-graph-contract.md#behavioral-contract-ฉบับปรับตาม-owner) · [บันทึกผลตรวจ](docs/thai-pilot-r30-graph-contract.md#r35-owner-decision--contract-revision)
+- **Implementation · รอ Owner ตรวจผล** หลัง Owner ตรวจรับ Final Contract แล้ว Pilot ใช้ proof ที่ผูกกับ candidate เดิมใน counted `ACQUIRE/THEME/DIRECT` แบบ clause อิสระ. F9 คงสองทางอ่านจนถึงแผนถามชี้แจง. TASK-022 ยัง unchecked. ผลทดสอบ local และ Owner gates อยู่ใน [รายงาน R35](reports/thai-pilot-r35.md#ผลตรวจ).
+
+### H-124 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S1-CR1
+
+- **Final Behavioral Contract Review · `PENDING_OWNER_APPROVAL`** ระบุแหล่งอ้างอิงของ Frame, ผู้กล่าวและผู้ถูกประเมิน, ขอบ `NEG` และ diagnostic round-trip รอ Owner ตรวจรับก่อน Test-first. [สัญญาและ Test Matrix](docs/thai-pilot-r36-s1-grammar-contract.md).
+
+### H-125 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S1 Phase 1
+
+- **Implemented in Experimental Pilot · รอ Owner ตรวจรับ** เพิ่ม typed assessment จาก grounded slots ระดับ clause และ role complement แยก NEG สอง scope และคง wire ของ legacy Frames. Phase 1 Grammar ผ่าน ชุด R35 ที่รันโดยไม่ใช้ Git ผ่าน 544 methods. Full Suite บนซอร์ส Phase 1 และงาน admission, Planner, typed decoder รอการตรวจตามขอบที่อนุมัติ. [หลักฐานและข้อจำกัด Phase 1](reports/thai-pilot-r36-s1-test-first.md#8-phase-1--grammar-composition).
+
+### H-126 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2
+
+- **Audit complete · Proposed Contract รอ Owner และ ChatGPT ตรวจรับ** ยืนยันว่า typed assessment และ owner evidence ถึง Planner แต่ entity reply ละ target หรือ modifier และ Plan ขาดการผูก basis กับ Candidate. เสนอ typed projection เดียวสำหรับ Plan และ Realizer โดยรักษา scope และ receipt lifecycle เดิม. TASK-022 ยัง unchecked. [Audit, Test Matrix และผลตรวจ](reports/thai-pilot-r36-s2-planner-audit.md)
+
+### H-127 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Contract
+
+- **Audit รับแล้ว · Contract `PENDING_OWNER_APPROVAL`** กำหนดการผูก Plan กับ Frame เจ้าของ, semantic gate ก่อน realization และการตรวจข้อความตอนส่งต่อ Reply. Final Matrix ระบุ oracle เจ็ดชั้นและแยก form recognition จาก license และ Grammar. Baseline และข้อจำกัดอยู่ใน Matrix. TASK-022 ยัง unchecked และรอ Owner กับ ChatGPT ตรวจรับก่อน Test-first RED. [Behavioral Contract](docs/thai-pilot-r36-s2-contract.md) · [Final Test Matrix และหลักฐาน](docs/thai-pilot-r36-s2-test-matrix.md)
+
+### H-128 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Phase 1
+
+- **Owner authorized · รอตรวจรับ Phase 1** เพิ่ม Candidate owner และตรวจหลักฐานของ direct assessment ก่อน realization. คง Analysis Verdict และ diagnostic wire เดิม. Assessment ambiguity ใช้ PA และเก็บ proof แยกตามเจ้าของ. [Phase 1 Tests](tests/test_thai_pilot_r36_s2_phase1.py) · [เส้นทางข้อมูล](#57-thai-pilot-report-integration--การส่งหลักฐานถึงคำตอบ)
+- **ผลตรวจ Local** Phase 1 ผ่าน 13 methods และ 29 subtests รวม stale Analysis, Turn และ Session. R35 ผ่าน 10 methods และ 45 subtests. S1 main เหลือ RED เดิม A02 หนึ่ง method เพราะ search limit ทิ้ง local evidence และ typed decoder ยัง skip สาม methods. S1 Grammar ผ่านเก้า methods. Publication และ isolation ที่รันผ่าน 74 methods. Owner Full Suite, Remote CI, independent human evaluation, Resource-only Transfer ของ S2 และ Output Integrity acceptance ยัง `NOT_TESTED`. TASK-022 ยัง unchecked. [Frozen S1](tests/test_thai_pilot_r36_s1.py) · [Frozen R35](tests/test_thai_pilot_r35.py)
+
+### H-129 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Phase 1 Evidence Integrity Repair
+
+- **`PHASE1_EVIDENCE_INTEGRITY_REPAIR_READY_FOR_INDEPENDENT_REVIEW`** คงทะเบียน owner ที่สร้างก่อน Arbitration ส่ง Relation และ cue ที่ตรวจได้ราย Candidate สำหรับ independent assessment และเก็บ admissions เมื่อ Planner งดสรุปหลาย Frame. Frozen S1 ยังมี A02 baseline RED กับ decoder skips ตามเดิม. TASK-022 ยัง unchecked. Owner Full Suite, Remote CI และ Phase 2 รอตรวจแยก. [สัญญาเฉพาะรอบ ผล RED/GREEN และข้อจำกัด](reports/thai-pilot-r36-s2-phase1-evidence-repair.md)
+
+### H-130 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Phase 1 Final Evidence Integrity Repair
+
+- ตรวจ assessment และ Relation ก่อนรวมทางอ่าน รักษาหลักฐานรายเจ้าของ ใช้สัญญา clause role ร่วมระหว่าง Grammar กับ Admission และตรวจดัชนีกับ Evidence ซ้อนก่อนใช้. คง multi-frame abstention และ Frozen S1-A02 baseline RED กับ decoder skips เดิม. TASK-022 ยัง unchecked รอ Owner และ ChatGPT ตรวจอิสระ. [สัญญา ผล RED/GREEN และ Resource-only Transfer](reports/thai-pilot-r36-s2-phase1-final-integrity.md)
+
+### H-131 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Phase 1 Partial Admission and Multi-frame Integrity Repair
+
+- กำหนด dependency ของ PARTIAL จาก Candidate ในทะเบียน ตรวจโครงสร้างก่อน Arbitration และตรวจ typed assessment ทุก Frame ตามขอบที่เลือกก่อนเรียบเรียง. คง Frozen S1-A02 baseline RED กับ decoder skips เดิม. TASK-022 ยัง unchecked รอ Owner และ ChatGPT ตรวจอิสระ. [สัญญา ผลตรวจ และข้อจำกัด](reports/thai-pilot-r36-s2-phase1-partial-multiframe.md)
+
+### H-132 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Shared Partial Projection Ownership Repair
+
+- `SHARED_PARTIAL_PROJECTION_OWNERSHIP_REPAIR_READY_FOR_INDEPENDENT_REVIEW` · ตรึง Projection ของ A แล้วสลับ selected order. แก้ Planner ให้ resolve เจ้าของจากทะเบียนและตรวจสิทธิ์ก่อนใช้ B1. ผลตรวจ local, Frozen S1 baseline เดิม และ Foundation Gap ของ Public Grammar อยู่ในรายงาน. TASK-022 ยัง unchecked. [ผล RED, GREEN และ Regression](reports/thai-pilot-r36-s2-shared-partial-ownership.md)
+
+### H-133 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Grammar Composition Contract
+
+- `GRAMMAR_COMPOSITION_CONTRACT_READY_FOR_OWNER_REVIEW` · ข้อเสนอเอกสารกำหนด shared evaluator, scope policy, independent boundary, การแยก Grammar/Planner acceptance และ Resource-only A/B จากผล Audit. Matrix มี 27 proposed IDs ในหมวด A–J ทุก ID ยัง `NOT_TESTED`. Frozen S1/S2 และ R35 คงเดิม. TASK-022 ยัง unchecked และรอ Owner กับ ChatGPT ตรวจรับก่อน Test-first. [Contract, ต้นเหตุและความเสี่ยง](docs/thai-pilot-r36-s2-grammar-composition-contract.md) · [Matrix](docs/thai-pilot-r36-s2-grammar-composition-test-matrix.md)
+
+### H-134 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Milestone 1
+
+- **Implemented in Experimental Pilot · รอตรวจอิสระ** ผูก clause cache กับ ordered lexical edge identity และคงการใช้ผลซ้ำภายใน Analysis. Cache ownership RED เปลี่ยนเป็น GREEN. Nested Grammar และ Partial Boundary ยังรอ Milestone ที่เกี่ยวข้อง. TASK-022 ยัง unchecked. [Root cause, regression และ native cache probe](reports/thai-pilot-r36-s2-milestone-1-cache-evidence-integrity.md)
+
+### H-135 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Milestone 2
+
+- **Implemented in Experimental Pilot · รอ Owner และ ChatGPT ตรวจรับ** ใช้ Clause Evaluator ร่วมสำหรับคู่ direct coordination และ assessment ที่อยู่ก่อน independent fragment. แยก cache ตามสิทธิ์ของ parent และยืนยัน resource-only transfer ของ QUALITY กับ LINK. การทับ cue ของ fragment ก่อนจุดอยู่ในขอบ Milestone 3. TASK-022 ยัง unchecked. [RED/GREEN, Regression และผลตรวจ](reports/thai-pilot-r36-s2-milestone-2-grammar-composition.md)
+
+### H-136 — `feat/v0.1-contextual-conversation` / TASK-022-R36-S2 Milestone 3
+
+- **Implemented in Experimental Pilot · รอ Owner และ ChatGPT ตรวจรับ** แยก lexical content ของ unknown จากจุดที่เป็น independent boundary และยืนยัน typed focus ได้ทั้งสองทิศ. B1 ตรวจ overlap ของ unresolved reference กับ cue. Final Matrix และ Supplemental ผ่านครบโดยคง oracle เดิม. TASK-022 ยัง unchecked. [ผลตรวจและข้อจำกัด](reports/thai-pilot-r36-s2-milestone-3-partial-boundary-integrity.md)
+
+### H-137 — `feat/v0.1-contextual-conversation` / TASK-022 P0 Contract Supplement
+
+- `P0_FRAGMENT_AUTHORITY_AND_COVERAGE_CONTRACT_READY_FOR_OWNER_REVIEW` · ตรึงข้อผูกพันเรื่อง predicate/role authority และ RAW/NFC source coverage ก่อน intake พร้อมประกบผล tests ของ A/B, B/A และ Planner handoff. มี Behavioral RED ในขอบที่ฉีดหลักฐานทดสอบ. TASK-022 ยัง unchecked และ Runtime รอ Owner กับ ChatGPT อนุมัติ. [Foundation Integrity Audit เดิม](reports/thai-pilot-foundation-integrity-test-first.md) · [ผลตรวจและข้อจำกัด P0](reports/thai-pilot-r36-s2-p0-fragment-contract.md)
+
+### H-138 — `feat/v0.1-contextual-conversation` / TASK-022 P0 Contract Repair
+
+- `P0_CONTRACT_REPAIR_NEEDS_REVISION` · Contract และเทสต์เพิ่ม snapshot-bound authority, coverage ทั้ง TextView และ RAW provenance ราย component. แก้ Oracle ฝั่งเทสต์ให้ตรวจ typed meaning และ Evidence identity. Frozen S2 ยังรอ Owner และ ChatGPT ตัดสินการย้าย fixture ที่ตรึงพิกัด. TASK-022 ยัง unchecked และ Runtime Implementation ยังรอตรวจรับ. [ผลตรวจและข้อเสนอ](reports/thai-pilot-r36-s2-p0-contract-repair.md)
+
+### H-139 — `feat/v0.1-contextual-conversation` / TASK-022 P0 Contract Closure
+
+- `P0_AUTHORITY_COVERAGE_PROVENANCE_CLOSURE_READY_FOR_OWNER_REVIEW` · แยก coordinate `[9,12)` จาก licensed THEME/ORIGIN ownership และตรวจ AB/BA ด้วย companion tests. R03 เปลี่ยนจาก blocked เป็น Expected RED โดยคง denominator. Frozen Fixtures และ Runtime ยังรอ Owner กับ ChatGPT ตรวจรับ. TASK-022 ยัง unchecked. [ผลตรวจและ Proposed Split Diff](reports/thai-pilot-r36-s2-p0-contract-closure.md)
+
+### H-140 — `feat/v0.1-contextual-conversation` / TASK-022 P0 Non-Frozen Fixtures
+
+- `P0_NONFROZEN_AUTHORITY_FIXTURES_READY_FOR_OWNER_REVIEW` · แยก fixture ที่มี authority จาก Knowledge Resources จริงออกจาก coordinate `[9,12)` ใน non-Frozen module. คง Frozen S2 และชุด P0 ก่อนหน้าทุกไบต์. R03 คง Expected RED. TASK-022 ยัง unchecked และ Runtime Implementation รอการตรวจรับ. [Integrity และผล Test-first](reports/thai-pilot-r36-s2-p0-nonfrozen-fixtures.md)
+
+### H-141 — `feat/v0.1-contextual-conversation` / TASK-022 P0 Frozen Compatibility Audit
+
+- `P0_FROZEN_COMPATIBILITY_NEEDS_REVISION` · `NEEDS_OWNER_DECISION`. ตรวจ Frozen S2 13 ไฟล์และพบ 14 methods ที่คาด successful B1 จาก typed fragment ไม่มี predicate. Regression baseline และ Frozen Expected Results คงเดิม. TASK-022 ยัง unchecked และ Runtime Implementation รอ compatibility contract. [Audit](reports/thai-pilot-r36-s2-p0-frozen-compatibility-audit.md) · [Matrix 91 methods](reports/thai-pilot-r36-s2-p0-frozen-compatibility-matrix.md)
+
+### H-142 — `feat/v0.1-contextual-conversation` / TASK-022 P0 Semantic Admission Adjudication
+
+- `P0_STRUCTURAL_SEMANTIC_ADMISSION_NEEDS_OWNER_DECISION` · trace Frozen 14 methods ยืนยันว่า B1 คืน assessment proof ที่ Planner ใช้สร้าง assertion จริง. Frozen และ P0-F02 กำหนดสิทธิ์ต่างกันสำหรับ Candidate เดียวกัน. รอ Owner ตัดสิน semantic admission oracle ก่อน Runtime Implementation. TASK-022 ยัง unchecked. [Trace, Contract Conflict และ focused regression](reports/thai-pilot-r36-s2-p0-semantic-admission-adjudication.md)
+
+### H-143 — `feat/v0.1-contextual-conversation` / TASK-022 Independent Proof Separation
+
+- `NEEDS_REVISION · CONTRACT_CONFLICT` · เสนอ S/B/R แยกกันและตรึง native role-free boundary controls. Frozen S2 ผ่านบน Runtime เดิมแต่ strict snapshot/endpoint admission ยังขัดกับ frozen fixtures และ P0-F02. TASK-022 ยัง unchecked. รอ Owner และ ChatGPT ตรวจสัญญากับ Test-first Delta ก่อน Runtime Implementation. [ผลตรวจและข้อจำกัด](reports/thai-pilot-independent-proof-reconciliation.md) · [Frozen 91-method mapping](reports/thai-pilot-independent-proof-frozen-mapping.md)
+
+### H-144 — `feat/v0.1-contextual-conversation` / TASK-022 Proof Separation & Contract Reconciliation
+
+- `CONTRACT_CONFLICT_REQUIRES_OWNER_DECISION` · ตรวจซอร์สและ Frozen S2 ครบ 91 methods. ยืนยัน B1/Planner conflict กับ P0-F02 และข้อจำกัดของ native bare-OOV/paragraph route. Native licensed controls และ resource-only transfer ใช้เป็น positive evidence ตามขอบที่ตรวจ. TASK-022 ยัง unchecked. รอ Owner และ ChatGPT ตรวจอิสระก่อน Runtime. [ข้อขัดแย้ง, ผลตรวจ และ Owner options](reports/thai-pilot-proof-contract-reconciliation.md) · [Frozen oracles และ trace](reports/thai-pilot-independent-proof-frozen-mapping.md#oracle-separation--current-source-replay)
+
+### H-145 — `feat/v0.1-contextual-conversation` / TASK-022 Final Proof Separation & Frozen Compatibility Adjudication
+
+- `CONTRACT_CONFLICT_REQUIRES_OWNER_DECISION` · ทวน Frozen S2 91 methods และจับ exact B1 payload ใน 14 positive methods. Trace ยืนยัน assessment/Relation wire ที่ส่ง exact Frame ถึง Realizer และช่องว่าง Role/Snapshot/S retention. Native role-free ยัง `NOT_VERIFIED`. TASK-022 ยัง unchecked. รอ Owner และ ChatGPT ตรวจอิสระก่อน Runtime. [Final adjudication](reports/thai-pilot-final-proof-adjudication.md) · [Frozen matrix](reports/thai-pilot-independent-proof-frozen-mapping.md#oracle-separation--current-source-replay)
+
+### H-146 — `feat/v0.1-contextual-conversation` / TASK-022 Semantic Admission & Publication Gate Reconciliation
+
+- `CONTRACT_CONFLICT_REQUIRES_OWNER_DECISION` · กำหนด dependency ของ clause-local S และข้อสรุปที่ต้องใช้ licensed R. Moved cue ถูกกันแต่ selected projection ที่เสีย coverage/subject RAW origins ยังถึง Realizer. Native resource-only 2×2 ผ่านใน Grammar ขณะที่ cross-snapshot intake ยัง RED. Frozen S2 และ P0 conflict ตรงหลักฐานเดิม. TASK-022 ยัง unchecked และรอ Owner กับ ChatGPT ตรวจรับก่อน Runtime. [รายงานและ Owner decision](reports/thai-pilot-semantic-admission-gate-reconciliation.md)
+
+### H-147 — `feat/v0.1-contextual-conversation` / TASK-022 Final Foundation Integrity Repair & Verification
+
+- `CONTRACT_CONFLICT_REQUIRES_OWNER_DECISION` · Owner อนุมัติ Runtime Repair ภายใต้เงื่อนไข Frozen และ Evidence Integrity. ทวน 91 methods และ exact wire ของ 14 positives แล้วพบ Q2 เป็น strict S provenance conflict แยกจาก Fragment Role. Frozen ต้องใช้ exact fixture Entry และตอบทั้งที่ snapshot ไม่ได้ออก Entry นั้น. หยุดก่อนแก้ Runtime. TASK-022 ยัง unchecked. [Focused witness, RED และ Owner decision](reports/thai-pilot-final-foundation-integrity-repair.md)
+
+### H-148 — `feat/v0.1-contextual-conversation` / TASK-022 Fixture Provenance Migration
+
+- `FIXTURE_PROVENANCE_MIGRATION_READY_FOR_INDEPENDENT_REVIEW` · ย้าย Q2 fixture setup ไปใช้ Entry จาก Snapshot Compiler ใน RAM. Frozen S2 ผ่าน 91/91 และคง exact Frame ถึง Realizer. เทสต์ใหม่พิสูจน์ ownership ของ Fixture ผ่าน object identity. Runtime `AnalysisOrigin` ยังมีเพียง TextView และ Turn. TASK-022 คง `[ ]` ระหว่างรอ Owner และ ChatGPT ตรวจอิสระ. [ผลตรวจและข้อจำกัด](reports/thai-pilot-q2-fixture-provenance-migration.md)
+
+### H-149 — `feat/v0.1-contextual-conversation` / TASK-022 Snapshot Authority & Candidate Provenance Contract
+
+- `SNAPSHOT_AUTHORITY_CONTRACT_READY_FOR_OWNER_REVIEW` · ตรึง effective snapshot identity, Candidate authority, Planner proof และ cross-snapshot cache scope. Matrix 16 cases พร้อม expected behavior. Frozen และ Q2 ผ่านบน Runtime ปัจจุบัน. Strict compatibility รอการตัดสิน trusted ingress และ Frozen/P0-F02. TASK-022 ยัง unchecked. [หลักฐานและข้อจำกัด](reports/thai-pilot-snapshot-authority-contract-review.md)
+
+### H-150 — `feat/v0.1-contextual-conversation` / TASK-022 Snapshot Authority Contract Reconciliation
+
+- `SNAPSHOT_AUTHORITY_CONTRACT_RECONCILIATION_READY_FOR_INDEPENDENT_REVIEW` · ตรึง canonical graph manifest, trusted ingress และ S/R/B/C publication gate. ทวน Frozen 13 ไฟล์และ 91 methods. Exact Frozen/P0-F02 conflict คง `CONTRACT_CONFLICT_REQUIRES_OWNER_DECISION` และ Q2 ยังต้อง trusted analysis binding. ขยาย Matrix จาก 16 เป็น 20 cases โดยคง oracles เดิม. TASK-022 ยัง unchecked. [รายงานและ Owner Decision Register](reports/thai-pilot-snapshot-authority-contract-reconciliation.md)
+
+### H-151 — `feat/v0.1-contextual-conversation` / TASK-022A Frozen S2 Compatibility Adjudication
+
+- `FROZEN_S2_COMPATIBILITY_PROPOSAL_READY_FOR_INDEPENDENT_REVIEW` · P0-F02 เป็น Normative Safety Contract. Frozen S2 13 ไฟล์และ 91 oracles คงเดิม. ยืนยัน `CONTRACT_CONFLICT_REQUIRES_OWNER_DECISION` จาก exact B1 payload เดียวกัน. เสนอเก็บ Frozen เป็น historical reference lane และให้ Owner ตรวจรับการแยกจาก normative acceptance. TASK-022 ยัง unchecked. [ข้อเสนอและหลักฐาน](reports/thai-pilot-022a-frozen-s2-compatibility-adjudication.md) · [Mapping 91 methods](reports/thai-pilot-022a-frozen-s2-compatibility-mapping.md)
+
+### H-152 — `feat/v0.1-contextual-conversation` / TASK-022B Historical Baseline Isolation and Exact Wire Closure
+
+- `HISTORICAL_BASELINE_NOT_REPRODUCIBLE` · รับมติแยก Frozen Historical Baseline จาก P0-F02 Normative Safety. Current checkout replay ผ่าน 91/91 ทั้งสอง fresh processes แต่ยังไม่มี Owner-designated isolated reference artifact. ส่ง Typed S/R/B/C and Snapshot Exact Wire, 18-case matrix และ exact conflict evidence ให้ตรวจอิสระ. TASK-022 ยัง unchecked. [Audit และ Exact Wire Proposal](reports/HISTORICAL_BASELINE_ISOLATION_AND_EXACT_WIRE_CLOSURE.md)
+
+
+### H-153 — `feat/v0.1-contextual-conversation` / TASK-022C Normative Exact Wire Test-first RED
+
+- แยกชุด P0-F02 Normative Exact Wire 18 methods จาก Frozen S2. ผลบน checkout ปัจจุบันคือ Behavioral PASS 58, RED 39 และ BLOCKED_DEPENDENCY 9 จาก 106 subtests. Frozen S2 ผ่าน 91 methods ใน CURRENT_CHECKOUT_REPLAY. Historical Reference คง HISTORICAL_BASELINE_NOT_REPRODUCIBLE. TASK-022 ยัง unchecked และรอ Owner กับ ChatGPT ตรวจอิสระก่อน Runtime Implementation. [หลักฐานและข้อจำกัด](reports/NORMATIVE_EXACT_WIRE_TEST_FIRST_RED.md)
+
+
+### H-154 — `feat/v0.1-contextual-conversation` / TASK-022D Normative RED Root Cause Consolidation
+
+- Guarded replay ยืนยัน 39 Behavioral RED, 58 PASS และ 9 BLOCKED_DEPENDENCY. แยกต้นเหตุหลัก 8 กลุ่มและเสนอ 5 กลไกกลาง โดยให้ trusted issuance และ evidence validation มาก่อน claim selection กับ publication. Frozen S2 แยกเป็น CURRENT_CHECKOUT_REPLAY และ Historical Reference ยัง HISTORICAL_BASELINE_NOT_REPRODUCIBLE. TASK-022 ยัง unchecked. รอ Owner และ ChatGPT ตรวจอิสระก่อน Runtime Implementation. [Root Cause Audit และ Regression](reports/NORMATIVE_RED_ROOT_CAUSE_CONSOLIDATION.md)
+
+
+### H-155 — `feat/v0.1-contextual-conversation` / TASK-022E Central Foundation Runtime Repair
+
+- `FOUNDATION_RUNTIME_REPAIR_NEEDS_REVISION` · Implemented trusted Snapshot/ownership, role/complement validation, RAW/NFC และ whole-source coverage, scoped cache และ exact publication grant ใน Experimental Pilot. Normative 97 PASS / 0 RED / 9 BLOCKED. Frozen S2 CURRENT_CHECKOUT_REPLAY ผ่าน 43/91. พบ 14 incompatibilities เดิมและ 34 methods ที่ต้อง adjudicate เพิ่ม. Historical Reference ยัง HISTORICAL_BASELINE_NOT_REPRODUCIBLE. TASK-022 ยัง unchecked. [Integrated repair, regressions และ Owner gate](reports/CENTRAL_FOUNDATION_RUNTIME_REPAIR.md)
+
+
+### H-156 — `feat/v0.1-contextual-conversation` / TASK-022F Post-Repair Regression Attribution & Compatibility Audit
+
+- Read-only audit ยืนยัน Frozen S2 43/91, Broad 379/460 และ Normative 97 PASS / 9 BLOCKED. จำแนก non-PASS ครบ 81 methods รวม Frozen S2 48 methods. พิสูจน์ detached SPACE coverage regression 4 methods และแยก exact F02 จากบล็อกเกอร์ที่ Owner ยังไม่ตัดสิน. Native role-free publication ยัง NOT_VERIFIED. TASK-022 คง unchecked รอ Owner และ ChatGPT ตรวจอิสระ. [Audit และ Failure Mapping](reports/POST_REPAIR_REGRESSION_ATTRIBUTION_AND_COMPATIBILITY_AUDIT.md)
+
+### H-157 — `feat/v0.1-contextual-conversation` / TASK-022G Neutral Source Coverage Repair
+
+- `NEUTRAL_SOURCE_COVERAGE_REPAIR_READY_FOR_INDEPENDENT_REVIEW` · Experimental Pilot ลงบัญชีช่องว่างแนวนอนจาก TextView โดยตรวจ operands, cues และ RAW/NFC origins ก่อนให้สิทธิ์. 4 Frozen methods ที่ตกเพราะ SPACE กลับมาผ่านครบ. Broad 383/460 และ Normative 97 PASS / 9 BLOCKED. TASK-022 ยัง unchecked. Commit, Remote CI และ Merge รอหลักฐาน Owner. [RED/GREEN, Gap Register และ integrity](reports/NEUTRAL_SOURCE_COVERAGE_REPAIR.md)
+
+### H-158 — `feat/v0.1-contextual-conversation` / TASK-022H-R1 Authoritative Search Budget Replay
+
+- `SEARCH_BUDGET_AUTHORITATIVE_REPLAY_READY_FOR_INDEPENDENT_REVIEW` · Non-Frozen replay ยืนยัน exact lexical issuance และ registered owner แล้วพิสูจน์ RED ที่การคืนผลเมื่อหมดงบ. Planner คง ABSTAIN/INCOMPLETE และ Realizer 0. Frozen S1-A02 คง fixture error เดิม ส่วน Broad 383/460 ตรงกับ baseline. TASK-022 ยัง unchecked. [Replay, RED และ Change Integrity](reports/SEARCH_BUDGET_AUTHORITATIVE_REPLAY.md)
+
+### H-159 — `feat/v0.1-contextual-conversation` / TASK-022H Search Budget Evidence Preservation
+
+- `SEARCH_BUDGET_EVIDENCE_PRESERVATION_READY_FOR_INDEPENDENT_REVIEW` · Experimental Pilot เก็บหลักฐานกับ exact owners เมื่อ required search หมดงบ และคง ABSTAIN/INCOMPLETE โดยไม่มี selection. R1 ทั้ง 9 RED เป็น GREEN และ Broad 383/460 ตรง baseline. Frozen S1-A02 คง fixture error ตาม provenance เดิม. TASK-022 ยัง unchecked. [Runtime evidence, Regression และ Gap Register](reports/SEARCH_BUDGET_EVIDENCE_PRESERVATION.md)
+
+### H-160 — TASK-023-PYBOT PyBot English NLP Feasibility Audit
+
+- 2026-12-08 · `NEEDS_REVISION` · ส่งรายงานวิจัยเบื้องต้นและรอ Source snapshot ที่ Owner อนุญาต เสนอใช้ Thai-only เป็นฐานเปรียบเทียบ พร้อมร่างสัญญาความหมายและชุดทดสอบไทย–อังกฤษสำหรับตรวจรับ ขอบงานคือเอกสารและการตรวจแบบอ่านอย่างเดียว. [รายงาน ข้อจำกัด และผลตรวจ](reports/task-023-pybot-english-nlp-feasibility.md)
+- ชื่อ Branch ของ TASK-023-PYBOT ยังไม่มีข้อมูลจาก Owner ความพร้อมก่อน Commit/Push, Remote CI และ Merge ของงานนี้ยังรอหลักฐาน Owner งานถัดไปคือทวน Source โดยตรงเมื่อได้รับ snapshot.
+
+### H-161 — TASK-023C Comparative Language Architecture Experiment
+
+- 2026-12-08 · `EXPERIMENT_READY_FOR_INDEPENDENT_REVIEW` · Thai/English adapters ทดลองใช้ clause grammar และสัญญาความหมายร่วมกัน คู่หลักตรง oracle 15/15 ต่อภาษา Translation Bridge `BLOCKED` เพราะไม่มี engine ที่ได้รับอนุญาต. [ผลทดลอง เหตุผล และข้อจำกัด](reports/task-023c-comparative-language-architecture.md)
+- Branch, ความพร้อมก่อน Commit/Push, Remote CI และ Merge รอหลักฐานจาก Owner งานหยุดที่ตรวจรับผลทดลองและข้อจำกัดของตัวเทียบ.
+
+### H-162 — `feat/v0.1-contextual-conversation` / TASK-022H Graph Evidence Retention
+
+- Experimental Pilot เก็บ exact graph Lexemes ที่พิสูจน์แล้วและอยู่ในงบเมื่อ Graph search หยุดกลางทาง. Non-Frozen RED เดิมของรอบนี้ 4 subtests เปลี่ยนเป็น GREEN โดยคง `ABSTAIN/INCOMPLETE` และ Broad Regression เท่ากับ baseline. TASK-022 คง `[ ]` ระหว่างรอ Owner ตรวจรับ. [Root cause, Regression และ Change Integrity](reports/SEARCH_BUDGET_GRAPH_EVIDENCE_RETENTION.md)
+
+### H-163 — `feat/v0.1-contextual-conversation` / TASK-022 Graph Proof Ownership Test-first
+
+- `TEST_FIRST_RED_READY_FOR_INDEPENDENT_REVIEW` · ยืนยัน foreign `NounProof` และ nested Evidence ผ่าน Candidate Registration ได้ แม้ lexical path มาจาก Analysis ปัจจุบัน. เทสต์ Non-Frozen ได้ 3 PASS / 6 Behavioral RED methods และ Broad Regression ตรง baseline. Runtime Repair รอ Owner และ ChatGPT ตรวจรับ. TASK-022 คง `[ ]`. [RED และ Regression](reports/GRAPH_PROOF_OWNERSHIP_TEST_FIRST.md) · [Proposed NounProof Ownership Contract](docs/thai-pilot-graph-proof-ownership-contract.md)
+
+### H-164 — `feat/v0.1-contextual-conversation` / TASK-022 Graph Proof Ownership Runtime Repair
+
+- `GRAPH_PROOF_OWNERSHIP_REPAIR_READY_FOR_INDEPENDENT_REVIEW` · Owner อนุมัติ Runtime Repair. Experimental Pilot ตรวจ exact graph witness และ nested Evidence ก่อนใช้ Graph claim จัดกลุ่ม. Counted merge คง original owners. Ownership suite ผ่าน 9/9, Graph Budget ผ่าน 3/3 และ Broad Regression ตรง baseline. TASK-022 คง `[ ]` ระหว่างรอ Owner และ ChatGPT ตรวจอิสระ. [Runtime repair, RED/GREEN และ Integrity](reports/GRAPH_PROOF_OWNERSHIP_RUNTIME_REPAIR.md)
+
+### H-165 — `feat/v0.1-contextual-conversation` / TASK-022 Graph Authority and Detached Selection Test-first
+
+- `TEST_FIRST_RED_READY_FOR_INDEPENDENT_REVIEW` · Graph issuer รับ witness ที่ผสมเจ้าของและเขียน authority ทับได้. Detached capture ส่ง Candidate ที่ตก Registration ไปถึง Planner และ Realizer. Non-Frozen ได้ 3 PASS / 11 Behavioral RED methods และ Regression ตรง baseline ราย Test ID/Subtest ID. Runtime Repair รอ Owner และ ChatGPT ตรวจรับ. TASK-022 คง `[ ]`. [Test-first, Regression และ Change Integrity](reports/GRAPH_AUTHORITY_DETACHED_SELECTION_TEST_FIRST.md) · [Proposed Authority และ Admission Contract](docs/thai-pilot-graph-authority-detached-selection-contract.md)
+
+### H-166 — `feat/v0.1-contextual-conversation` / TASK-022 Graph Authority and Detached Selection Runtime Repair
+
+- `GRAPH_AUTHORITY_DETACHED_SELECTION_REPAIR_READY_FOR_INDEPENDENT_REVIEW` · Experimental Pilot รักษา Graph authority ตาม exact producer witness และตรวจ Candidate Admission ซ้ำก่อนเลือกและเผยแพร่. Non-Frozen ผ่าน 14/14 methods และ Regression ตรง baseline ราย Test ID/Subtest ID. Human Evaluation เป็น `NOT_TESTED`. TASK-022 คง `[ ]` ระหว่างรอ Owner และ ChatGPT ตรวจรับ. [Runtime, Regression และ Integrity](reports/GRAPH_AUTHORITY_DETACHED_SELECTION_RUNTIME_REPAIR.md) · [Human Evaluation Contract](docs/thai-pilot-human-evaluation-contract.md)
+
+### H-167 — `feat/v0.1-contextual-conversation` / TASK-022 Diagnostic Admission Publication Test-first
+
+- `DIAGNOSTIC_ADMISSION_PUBLICATION_RED_READY_FOR_INDEPENDENT_REVIEW` · ยืนยัน diagnostic owner ทำให้ rejected Event ไปถึง Realizer และ rejected Assessment รบกวนการเผยแพร่ของ valid Candidate. Non-Frozen ได้ 6 PASS / 5 Behavioral RED methods และ Regression ตรง baseline. Runtime Repair รอ Owner และ ChatGPT ตรวจรับ. TASK-022 คง `[ ]`. [ผล RED และ Frozen diagnostic wire](reports/DIAGNOSTIC_ADMISSION_PUBLICATION_TEST_FIRST.md) · [Proposed Contract](docs/thai-pilot-graph-authority-detached-selection-contract.md#proposed-diagnostic-admission-และ-publication-separation)
+
+### H-168 — `feat/v0.1-contextual-conversation` / TASK-022 Diagnostic Admission Publication Runtime Repair
+
+- `DIAGNOSTIC_ADMISSION_PUBLICATION_REPAIR_PENDING_REFERENCE_REPLAY` · Owner รับ Fixture Migration แล้ว. Experimental Pilot แยก diagnostics จาก Candidate Admission และตรวจ exact source projection ก่อน Event realization. ผลชุดล่าสุดผ่าน 14/14 methods และ Frozen focused 3/3 บน CPython 3.12.13 พร้อม deferred annotations ใน RAM. การตรวจโค้ดชุดสุดท้ายบน CPython 3.14.8 รอ interpreter อ้างอิง. TASK-022 คง `[ ]`. [Runtime และผลตรวจ](reports/DIAGNOSTIC_ADMISSION_PUBLICATION_RUNTIME_REPAIR.md)
+
+### H-169 — `feat/v0.1-contextual-conversation` / TASK-022 Event Evidence Lineage and Candidate Isolation Test-first
+
+- `TEST_FIRST_RED_READY_FOR_INDEPENDENT_REVIEW` · Non-Frozen tests ยืนยัน foreign Event evidence, unbound Event Preview และ candidate isolation ใน `_result()`. Native Graph-backed Assessment เป็น `NOT_TESTED`. ขอบ Frozen Preview ที่ตรวจรองรับการแยก typed Assessment preview จาก Event publication. TASK-022 คง `[ ]` รอ Owner และ ChatGPT ตรวจอิสระก่อนพิจารณา Runtime Repair. [Root cause, RED matrix และ Regression Mapping](reports/TASK_022_EVENT_EVIDENCE_LINEAGE_AND_CANDIDATE_ISOLATION.md)
+
+### H-170 — `feat/v0.1-contextual-conversation` / TASK-022 Event Publication Foundation Repair
+
+- `EVENT_PUBLICATION_REPAIR_READY_FOR_INDEPENDENT_REVIEW` · Experimental Pilot ตรวจ Event Evidence กับ exact lexical path และ Analysis ต้นทาง, แยก Preview จาก Publication และเก็บ indices ของ Candidate ที่ผ่านเมื่อ peer ตก structure. RED เดิม 12/12 เป็น GREEN. Regression 95/96 ตรง baseline. CPython 3.14.8 และ Owner Full Suite ยัง `NOT_TESTED`. TASK-022 คง `[ ]` ระหว่างรอ Owner และ ChatGPT ตรวจรับ. [ผลตรวจราย ID และ Change Integrity](reports/TASK_022_EVENT_PUBLICATION_FOUNDATION_REPAIR.md)
+
+### H-171 — `feat/v0.1-contextual-conversation` / TASK-022 Independent Findings Test-first Consolidation
+
+- `NEEDS_REVISION` · Non-Frozen oracles ยืนยันช่องว่างหลัง Grant ใน CONFIRM/PURPOSE, การล้าง selection เมื่อ projection ปน rejected Frame, phase ที่ขัดกับ lexical evidence และ object ที่เพิ่มในข้อความตอบ. Native Graph-backed Assessment คง `BLOCKED`. Regression 95/96 ตรง baseline ราย ID. TASK-022 คง `[ ]` ระหว่างรอ Owner และ ChatGPT ตรวจรับ Contract. [ผล RED และ Change Integrity](reports/TASK_022_INDEPENDENT_FINDINGS_TEST_FIRST_RED.md) · [Proposed Test Contract](docs/task-022-independent-findings-test-contract.md)
+
+### H-172 — `feat/v0.1-contextual-conversation` / TASK-022 Foundation Repair Consolidation
+
+- `FOUNDATION_REPAIR_CONSOLIDATION_READY_FOR_INDEPENDENT_REVIEW` · Non-Frozen 12 RED เป็น GREEN และ native Graph-backed Assessment ผ่านสองลำดับ. Focused Regression 95/96 คงเดิม, Broad 442/529 จาก 441/529, `NEW_REGRESSION=0` ในชุดที่ตรวจ. TASK-022 คง `[ ]` ระหว่างรอ Owner และ ChatGPT ตรวจรับ. [หลักฐานและ Change Integrity](reports/TASK_022_FOUNDATION_REPAIR_CONSOLIDATION.md)
+
+### H-173 — `feat/v0.1-contextual-conversation` / TASK-022 Final Independent Verification
+
+- `NEEDS_REVISION` · Regression ตรง H-172 ราย ID. Native Graph-backed Assessment ผ่าน แต่ controlled complete Graph Admission ยังรับ ACQUIRE ที่เปลี่ยน object หรือ quantity ให้ขัดกับหลักฐาน. TASK-022 คง `[ ]` รอ Owner และ ChatGPT ตรวจรับผลและ Proposed Test-first. [Final Verification Report](reports/TASK_022_FINAL_INDEPENDENT_VERIFICATION.md)
+
+### H-174 — `feat/v0.1-contextual-conversation` / TASK-022 Graph Semantic Consistency Repair
+
+- `READY_FOR_INDEPENDENT_REVIEW` · Graph witness สำหรับ counted Frame ตรวจ exact THEME, object และจำนวนจาก lexical operands ก่อน Admission. Non-Frozen RED ทั้ง 16 แขนเป็น GREEN. TASK-022 คง `[ ]`. [ผลตรวจและข้อจำกัด](reports/TASK_022_GRAPH_SEMANTIC_CONSISTENCY_REPAIR.md)
+
+### H-175 — `feat/v0.1-contextual-conversation` / TASK-022 Final Evidence Completion
+
+- ตรวจ exact lexical path ของ counted operands และบันทึก manifest สำหรับ Owner. Negative probes ของ copied cardinal/classifier ถูกปฏิเสธทั้งสองลำดับ. TASK-022 คง `[ ]` รอ independent review และ Owner Full Suite. [Final Evidence Completion](reports/TASK_022_FINAL_EVIDENCE_COMPLETION.md)
+
+### H-176 — `feat/v0.1-contextual-conversation` / TASK-022 Consolidated Snapshot Authority & Graph Structure Repair
+
+- Experimental Pilot คัดทะเบียนต่าง Analysis ออกจาก Selection ราย Candidate และตรวจ lexical adjacency ก่อนเก็บ OOV. การตรวจ CPython 3.14.8 ยืนยันว่า positive controls ที่อาศัย owner ต้นทางผ่าน และ Fixture เดิมที่สร้าง origin ใหม่ยังตกตามขอบเขต authority. TASK-022 คง `[ ]` รอ Owner และ ChatGPT ตรวจรับ รวมถึง Owner Full Suite, Remote CI และ Merge. [Root cause, RED/GREEN และ Change Integrity](reports/TASK_022_SNAPSHOT_GRAPH_STRUCTURE_REPAIR.md)
+
+### H-177 — `feat/v0.1-contextual-conversation` / TASK-022 Final Independent Evidence Reconciliation
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · เทียบ Broad ราย Test ID และ Subtest ID บน CPython 3.14.8 ได้ `NEW_REGRESSION=0` ในขอบที่ตรวจ. A/B และ B/A คง exact owner, Frame และหลักฐานต้นทาง ส่วน B1 สร้าง AssessmentProof แยกต่อการประเมิน. Runtime, Tests และ Expected Results คงเดิม. รอ Owner และ ChatGPT ตรวจรับความหมายของ Proof identity และ Owner Clean-Checkout Verification. [ข้อสรุปและหลักฐาน](reports/TASK_022_FINAL_INDEPENDENT_EVIDENCE_RECONCILIATION.md)
+
+### H-178 — `feat/v0.1-contextual-conversation` / TASK-022 Final Publication Path Adjudication
+
+- `OPEN / OUTSIDE_TRUSTED_CONTRACT` สำหรับ copied AssessmentProof ที่ส่งตรงเข้า private Publication helper. เส้นทาง SUPPORTED และ PARTIAL จาก Public Analyzer ส่ง exact selected B1 admission ถึง Publication. Grant สำหรับ Frame ทั่วไปใช้ Candidate Admission และปฏิเสธ assessment projection. Runtime, Tests และ Expected Results คงเดิม. รอ Owner และ ChatGPT ตรวจรับ. [Call graph และผลพิสูจน์](reports/TASK_022_FINAL_PUBLICATION_PATH_ADJUDICATION.md)
+
+### H-179 — `feat/v0.1-contextual-conversation` / TASK-022 Final Verification
+
+- `READY_FOR_OWNER_VERIFICATION` · CPython 3.14.8 จาก Python Framework รัน Focused 65 methods ได้ผลตรงกับฐานราย ID รวม 9 `BLOCKED_DEPENDENCY`. ตรวจ exact selected B1 proof handoff และ Change Integrity โดยคง Runtime, Tests และ Expected Results. TASK-022 คง `[ ]` และรอ Owner Full Suite, ChatGPT review และหลักฐาน Merge. [Final Verification, Skip Adjudication และ Owner command](reports/TASK_022_FINAL_VERIFICATION.md)
+
+### H-180 — `feat/v0.1-contextual-conversation` / TASK-022 Snapshot Binding and Lexical Lattice Fixture Consolidation
+
+- `OPEN / NEEDS OWNER VERIFICATION` · ซ่อม Fixture ให้เก็บทะเบียนจาก Analysis จริงและใช้ lexical lattice จาก Producer จริง. Local replay บน CPython 3.14.8 ลด Snapshot fixture errors 29 → 0 และ adjacency errors 27 → 0. ได้ 27 methods กลับมาผ่าน และ 23 legacy records เปลี่ยนจาก error เป็น assertion failure ที่ยังเป็น BASELINE_RED. Runtime และ Expected Results คงเดิม. TASK-022 คง `[ ]` รอ Owner Full Suite IDs และ ChatGPT ตรวจรับ. [Root cause, regression IDs และ Change Integrity](reports/TASK_022_SNAPSHOT_LATTICE_ROOT_CAUSE_CONSOLIDATION.md)
+
+### H-181 — `feat/v0.1-contextual-conversation` / TASK-022 Compositional Identity, Copula and Negation
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · เพิ่ม grounded copula overlay ใน Pilot profile ปัจจุบันและคง pinned foundation snapshot. Grammar ประกอบ classification, identification และ polarity response พร้อมรักษา scope, exact evidence และ Publication Grant. Focused 100 methods ได้ Exit 0 พร้อม 9 dependency skips. Broad ราย ID เทียบ H-180 ได้ `NEW_REGRESSION=0`. TASK-022 คง `[ ]` รอ Owner และ ChatGPT ตรวจรับ. [Contract](docs/task-022-copula-contract.md) · [Resource A/B, Runtime และผลตรวจ](reports/TASK_022_COMPOSITIONAL_COPULA_GENERALIZATION.md)
+
+### H-182 — `feat/v0.1-contextual-conversation` / TASK-022 Knowledge Type and Semantic Role Decoupling
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · Resource แบบ opt-in ใช้ grounded nouns ร่วมกับ `IS_A` เพื่อให้ classification และ counted THEME ใช้ความรู้ร่วมกัน. คง Frozen grounded precedence และ WordNet proof สำหรับคำนามนอก overlay. Focused 54 methods ได้ Exit 0. Broad เทียบ H-181 ราย ID ได้ `NEW_REGRESSION=0`. TASK-022 คง `[ ]`. [ข้อวินิจฉัย A/B, RED/GREEN และ Change Integrity](reports/TASK_022_NOUN_ROLE_DECOUPLING.md)
+
+### H-183 — `feat/v0.1-contextual-conversation` / TASK-022 Cross-Construction Knowledge Generalization
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · A/B/A ยืนยันการนำ resource เดิมไปใช้กับ polarity, counted predicates และอนุประโยคอิสระ พร้อมตรวจคำนามนอก overlay และ WordNet THEME. ทดลอง resource ในหน่วยความจำกับกลุ่มเครื่องดื่มและบันทึกผลที่ต่างจาก oracle แรก. Broad ราย ID ตรง H-182. TASK-022 คง `[ ]`. [ขอบ transfer และหลักฐานตรวจซ้ำ](reports/TASK_022_CROSS_CONSTRUCTION_GENERALIZATION.md)
+
+### H-184 — `feat/v0.1-contextual-conversation` / TASK-022 Generalized Classifier Compatibility and Transfer
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · A/B/A ยืนยัน class license จาก resource ผ่าน counted construction เดิมและคง WordNet THEME สำหรับคำนามนอก overlay. ตรวจพบช่องว่างระหว่าง Project Concept Graph กับดัชนี classifier ในกรณีจักรยาน และข้อจำกัดของ supplement สำหรับ «เครื่อง». Focused 60 methods ตรง baseline ราย ID. Runtime และ Expected Results คงเดิม. [Schema audit, oracle reconciliation และหลักฐาน](reports/TASK_022_CLASSIFIER_COMPATIBILITY.md)
+
+### H-185 — `feat/v0.1-contextual-conversation` / TASK-022 Unified Concept-to-Classifier Resolution
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · Quantity composition ใช้ project `IS_A` ภายใต้ classifier class license เดิม. Admission ตรวจ exact GraphEdge จาก Snapshot พร้อมจำนวนและ lexical operands. Transfer ผ่านจักรยาน รถราง และน้ำขิง พร้อมคง WordNet THEME และ duplicate validation. [Root cause, architecture decision, regression และ integrity](reports/TASK_022_CONCEPT_CLASSIFIER_RESOLUTION.md)
+
+### H-186 — `feat/v0.1-contextual-conversation` / TASK-022 Quantity Frame and Evidence Integrity
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · ปิดกรณีลบ nominal structure หรือใช้ numeral เพียงบางส่วนแล้วเสนอจำนวนใหม่. คง Graph และ WordNet evidence เดิม และแยก diagnostic projection จาก Admission authority. Focused 12 methods ผ่าน. Targeted 145 methods มี 6 baseline failures เดิมและ `NEW_REGRESSION=0`. [Root cause, RED/GREEN และ Change Integrity](reports/TASK_022_QUANTITY_FRAME_INTEGRITY_CLOSURE.md)
+
+### H-187 — `feat/v0.1-contextual-conversation` / TASK-022 Evidence-grounded Multi-frame Conversation
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · Pilot ปัจจุบันรับรู้ A2/G6 แยกตาม Grant ราย Frame และถามชี้แจงเมื่ออีก clause ยังมีหลายทางอ่าน. Grammar, Admission, WordNet witness, Quantity authority และ frozen profile policy คงเดิม. Focused 18 methods ผ่าน และ Targeted เทียบราย ID ได้ `NEW_REGRESSION=0`. [Root cause, public results และ regression](reports/TASK_022_INDEPENDENT_ACKNOWLEDGMENT.md)
+
+### H-188 — `feat/v0.1-contextual-conversation` / TASK-022 Generalized Clause Composition
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · เพิ่มคำตอบคู่ assessment กับ direct statement ผ่าน grounded COORDINATION และ CONTRAST แบบ opt-in. คง exact B1 proof และ Grant ราย Frame. Targeted replay ตรง H-187 ครบ 877 records. [Resource-only A/B, transfer และ Change Integrity](reports/TASK_022_GENERALIZED_CLAUSE_COMPOSITION.md)
+
+### H-189 — `feat/v0.1-contextual-conversation` / TASK-022 Natural Thai Generalization R1
+
+- `OPEN / NEEDS INDEPENDENT REVIEW` · ผูกคำลงท้ายและวรรคตอนของคู่ assessment กับ Act ที่มีหลักฐานจาก clause ต้นทาง. Transfer ผ่าน counted Project Graph และ Event ที่ละกรรม. Targeted replay ตรง H-188 ครบ 900 records. [ผลตรวจและแนวทาง Owner Evaluation](reports/TASK_022_NATURAL_THAI_R1.md)
+
+### H-190 — `feat/v0.1-contextual-conversation` / OWNER_HUMAN_EVALUATION_R2_HARNESS
+
+- `EVALUATION_HARNESS_READY_FOR_OWNER_REVIEW` · เพิ่มเครื่องมือ RAM แยกสี่ Track และหลักฐาน publication จาก sink จริง. Focused และ regression ที่เกี่ยวข้องผ่าน 64 methods. Human Evaluation ยังรอ Owner. [วิธีใช้และหลักฐาน](reports/OWNER_HUMAN_EVALUATION_R2_HARNESS.md)
+
+### H-191 — `feat/v0.1-contextual-conversation` / Generalized Help Request Composition R1
+
+- `GENERALIZED_HELP_REQUEST_COMPOSITION_READY_FOR_INDEPENDENT_REVIEW` · TASK-022 `OPEN`. Owner R2 พบ HELP evidence ครบแต่ไม่มี Candidate ในสามกรณี. รอบนี้ใช้ beneficiary license และหลักฐานใน clause เดียวกันเพื่อแยกคำขอ ข้อเสนอ คำถามความสามารถ และเหตุการณ์ตาม scope. เลือกนโยบายจากงานศึกษาวัจนกรรมอ้อมและการแยกการอ่านจากการวางแผนใน PyBot ที่ revision อ้างอิง. รอ Owner ประเมินการตีความและความเป็นธรรมชาติ. [สัญญาและที่มา](docs/task-022-help-request-composition-contract.md) · [ผลตรวจและข้อจำกัด](reports/TASK_022_HELP_REQUEST_COMPOSITION.md)
+
+### H-192 — `feat/v0.1-contextual-conversation` / HELP_BENEFACTIVE Claim-to-Evidence Admission Repair
+
+- TASK-022 `OPEN` · Independent Frame Role Audit พบว่า recapture Candidate ด้วย path ที่ออกจริงแต่เปลี่ยน Recipient หรือ negation target ยังได้รับ Grant. Grammar จึงส่งหลักฐานการสร้าง reading ให้ Admission ตรวจโดยผูกกับ Analysis, Snapshot และ exact edges. คงสัญญาภาษาเดิมและรอ Owner Review. [สัญญา](docs/task-022-help-request-composition-contract.md#claim-to-evidence-admission) · [ผล RED/GREEN และข้อจำกัด](reports/TASK_022_HELP_CLAIM_ADMISSION.md)
+
+### H-193 — `feat/v0.1-contextual-conversation` / TASK-022 Phase 2
+
+- TASK-022 `OPEN` · Experimental Pilot เก็บเวลาอ้างอิง แง่ลักษณะ และลำดับเหตุการณ์ด้วย exact producer evidence จาก Grammar ถึง Candidate Admission และ Planner. ยืนยัน `COMPLETED` ผ่าน Public Session และตรวจซ้ำผลแก้สี่ข้อจาก Independent Review. รอ Owner Full Suite และ Owner ตรวจรับ. [ผลตรวจและ Change Integrity](reports/TASK_022_PHASE2_TEMPORAL_SOURCE_CONTINUITY.md)
+
+### H-194 — `feat/v0.1-contextual-conversation` / TASK-022 Phase 3
+
+- TASK-022 `OPEN` · เก็บผลอ่าน clause ทั้งสองทิศใน diagnostics ของ `UNSUPPORTED` และแก้คำถามกรณี Actor กำกวมจาก admitted owners. คงสิทธิ์ของ licensed PARTIAL และรอมติ Owner เรื่อง role-free assertion. รอ Owner Full Suite และ Independent Review. [RED/GREEN, actual responses และ Change Integrity](reports/TASK_022_PHASE3_PARTIAL_UNDERSTANDING.md)
+
+### H-195 — `feat/v0.1-contextual-conversation` / TASK-022 Session Memory Foundation Discovery
+
+- TASK-022 `OPEN` · ตรวจ NameFact, Working Context และ Structured Memory ผ่าน Public Session. พบช่องว่างด้าน typed claim, entity identity และ classifier compatibility. เสนอ admission, revision และ retrieval กลางสำหรับ RAM ภายใน Session โดยคงจังหวะ commit ของ NameFact เดิม. Runtime คงเดิมและรอ Owner อนุมัติสัญญา. [Discovery, replay และ roadmap](reports/TASK_022_SESSION_MEMORY_FOUNDATION_DISCOVERY.md)
+
+### H-196 — `feat/v0.1-contextual-conversation` / TASK-022 Integrated Contextual Conversation
+
+- TASK-022 `OPEN` · เสนอ Integration Contract ที่ใช้ exact semantic proof ก่อน Memory Admission, checked referent ก่อน retrieval และ typed result เข้า Planner. Public baseline 52 turns ยืนยันขอบ classifier และ demonstrative ที่ยังขาด guard. คง Runtime และ Frozen Results และรอ Owner อนุมัติ Test-first. [สัญญาและ architecture](docs/task-022-integrated-contextual-conversation-contract.md) · [ผลตอบจริงทุก turn](reports/TASK_022_INTEGRATED_CONTEXTUAL_CONVERSATION.md)
+
+### H-197 — `feat/v0.1-contextual-conversation` / TASK-022 End-to-end Session Memory
+
+- TASK-022 `OPEN` · เชื่อมการตรวจลักษณนามและการผูกตัวอ้างก่อนอ่านเข้ากับ Pilot Session และ Dialogue Planner. เก็บ revision และหลักฐานใน RAM แบบมีเพดาน. Public replay แสดง invalid admission, การแก้จำนวนและการกลับหัวข้อที่ระบุได้. รอ Owner Verification, Independent Review และ Owner Full Suite. [ผลบทสนทนา Regression และ SHA-256](reports/TASK_022_END_TO_END_SESSION_MEMORY.md)
+
+### H-198 — `feat/v0.1-contextual-conversation` / TASK-022 Multi-topic Contextual Conversation
+
+- TASK-022 `OPEN` · Pilot Track B เชื่อมหัวข้อกับ typed slots ข้าม Turn ด้วย published Focus และ source binding. การเปิดเรื่องเดิมแบบกำกวมใช้คำถามชี้แจง ส่วน correction และ historical lookup รักษา revision lineage. รอ Owner Verification, Independent Review และ Owner Full Suite. [Runtime diff, Public replay, Regression และ Integrity](reports/TASK_022_MULTI_TOPIC_CONTEXTUAL_CONVERSATION.md)
+
+### H-199 — `feat/v0.1-contextual-conversation` / TASK-022 Track B Failure Audit
+
+- TASK-022 `OPEN` · Read-only audit เทียบ Public Session 46 Turn กับ exact lexical paths และ evidence trace. ยืนยันช่องว่าง lexical handoff, construction และ cross-turn projection แยกจากสัญญาแก้ชื่อ. Non-Git Regression ตรง H-198 ราย ID. ผลและลำดับเสนอรอ Owner และ Independent Reviewer. [Audit, trace และขอบการตรวจ](reports/TASK_022_TRACK_B_FAILURE_AUDIT.md)
+
+### H-200 — `feat/v0.1-contextual-conversation` / TASK-022 Milestone 1 Lexical Evidence
+
+- TASK-022 `OPEN` · Experimental Track B ส่งขอบคำ exact จากทรัพยากรเดิมให้ Grammar และใช้ owned ANIMAL witness สำหรับ preference THEME. ความหมายที่ผ่าน witness แสดงใน actual response. ขอบคำที่มีหลักฐานระดับ recognition มี diagnostics แยก. รอ Owner Verification, Human Evaluation และ Independent Review. [Runtime diff, before/after และ Regression](reports/TASK_022_M1_LEXICAL_EVIDENCE.md)
+
+### H-201 — `feat/v0.1-contextual-conversation` / TASK-022 Milestone 2 Semantic Sufficiency and Dialogue Continuity
+
+- TASK-022 `OPEN` · Track B ตรวจการรักษาความหมายจาก partial reading และใช้เฉพาะคำถามหรือตัวอ้างที่ส่งสำเร็จพร้อม provenance ของ Turn. ใช้ Runner เดิมเพื่อทดสอบข้อความใหม่. การประเมินโดย Owner และ Independent Review ยังรอผล. [สัญญา](docs/task-022-m2-semantic-continuity.md) · [Public runtime, regression และ integrity](reports/TASK_022_M2_SEMANTIC_CONTINUITY.md)
+
+### H-202 — `feat/v0.1-contextual-conversation` / TASK-022 Milestone 3 Everyday Conversation
+
+- **Implemented and integrated · Experimental Track B · TASK-022 OPEN** ใช้ shared evaluator ประกอบกิจกรรมและบทบาทตาม lexical licenses. Candidate Admission ผูกหลักฐานกับทางอ่านเดิม. Planner เลือกกลยุทธ์ตาม Act และ Frame ก่อน Realizer สร้างคำตอบ. รอ Owner Human Evaluation และ Independent Review. [สัญญาและ Impact Matrix](docs/task-022-m3-everyday-conversation.md) · [ผลตรวจและข้อจำกัด](reports/TASK_022_M3_EVERYDAY_CONVERSATION.md)
+
+### H-203 — `feat/v0.1-contextual-conversation` / TASK-022 R2-B Stage 1 Project Memory Authorization
+
+- **Implemented and integrated · Experimental Track B · TASK-022 OPEN** การเก็บ Project `INTENT` ต้องมี construction ที่ระบุบทบาทของโครงการจากข้อความปัจจุบันและ Focus ที่เผยแพร่จาก Turn ก่อน. Runner แสดง Reading, Write Proposal และผลหลังส่งแยกกัน. รอ Owner Human Evaluation และ Independent Review. [สัญญา](docs/task-022-r2b-project-memory-authorization.md) · [ผลตรวจ](reports/TASK_022_R2B_STAGE1_PROJECT_MEMORY_AUTHORIZATION.md)
+
+### H-204 — `feat/v0.1-contextual-conversation` / TASK-022 R2-B Stage 2 Resource-to-Semantics Transfer
+
+- **Implemented and integrated · Experimental Track B · TASK-022 OPEN** Resource Overlay ส่งผล Grammar พร้อม Path ต้นทางเข้า Candidate Admission เดิม. ผล Partial ใช้ Semantic Authorization แยกจาก Publication Grant และ Delivery Receipt. Search Domain เก็บเพดานที่ชนและทางที่ตรวจแล้ว. เส้นทางตอบรับจำกัดที่กรอบการเคลื่อนไหวซึ่ง Strategy เดิมใช้ได้และหลักฐานครบสำหรับ Claims ที่ตอบ. รอ Owner Human Evaluation และ Independent Review. [Contract, ก่อนและหลัง, Regression และ Integrity](reports/TASK_022_R2B_STAGE2_SEMANTIC_TRANSFER.md)
+
+### H-205 — `feat/v0.1-contextual-conversation` / TASK-022 WP1-B QA-01
+
+- **Standalone · TASK-022 OPEN · PENDING DOT REVIEW** Live `submit` แยก `BUSY`, `LIFECYCLE_FENCE` และ `FAULT` ข้อมูลที่ส่งกลับแยกจากแถวใน RAM ผู้ที่ได้สิทธิ์คืนสิทธิ์ครั้งเดียวโดยไม่เปิดให้เริ่มซ้ำ คง Legacy และปิด Publication Sink [ผลตรวจรายเมธอดและ SHA-256](reports/TASK_022_WP1B_QA01.json)

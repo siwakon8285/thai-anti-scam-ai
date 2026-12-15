@@ -1,0 +1,71 @@
+{
+  "pipe": "MATCH",
+  "pty_echo": "MATCH",
+  "pty_input": "MATCH",
+  "rows": [
+    {
+      "raw": "วันนี้ผมได้ลูกหมามา",
+      "matching_text": "วันนี้ผมได้ลูกหมามา",
+      "runtime_input": "NOT_EXPOSED",
+      "pilot_raw": "NOT_EXPOSED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "raw": "วันนี้ผมไมได้ลูกหมามา",
+      "matching_text": "วันนี้ผมไมได้ลูกหมามา",
+      "runtime_input": "NOT_EXPOSED",
+      "pilot_raw": "NOT_EXPOSED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "raw": "ผมได้ลูกหมามา 1ตัว",
+      "matching_text": "ผมได้ลูกหมามา 1ตัว",
+      "runtime_input": "NOT_EXPOSED",
+      "pilot_raw": "NOT_EXPOSED",
+      "response": "เข้าใจครับ ที่เล่าคือคุณได้รับลูกหมา 1 ตัว",
+      "status": "SUPPORTED"
+    },
+    {
+      "raw": "ผมได้ลลูกหมามา 1ตัว",
+      "matching_text": "ผมได้ลลูกหมามา 1ตัว",
+      "runtime_input": "NOT_EXPOSED",
+      "pilot_raw": "NOT_EXPOSED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "raw": "พรุ่งนี้ผมจะไปเที่ยว",
+      "matching_text": "พรุ่งนี้ผมจะไปเที่ยว",
+      "runtime_input": "NOT_EXPOSED",
+      "pilot_raw": "NOT_EXPOSED",
+      "response": "เข้าใจครับ พรุ่งนี้คุณจะไปเที่ยว",
+      "status": "SUPPORTED"
+    },
+    {
+      "raw": "พรุ่งนี้เผมจะไปเที่ยว",
+      "matching_text": "พรุ่งนี้เผมจะไปเที่ยว",
+      "runtime_input": "NOT_EXPOSED",
+      "pilot_raw": "NOT_EXPOSED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "raw": "บาย",
+      "matching_text": "บาย",
+      "runtime_input": "NOT_EXPOSED",
+      "pilot_raw": "NOT_EXPOSED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "raw": "ฝบาย",
+      "matching_text": "ฝบาย",
+      "runtime_input": "NOT_EXPOSED",
+      "pilot_raw": "NOT_EXPOSED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "status": "UNSUPPORTED"
+    }
+  ]
+}

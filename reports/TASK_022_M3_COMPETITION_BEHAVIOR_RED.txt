@@ -1,0 +1,18 @@
+test_competing_place_senses_keep_distinct_frames (tests.test_task_022_m3_everyday.EverydayConversationTests.test_competing_place_senses_keep_distinct_frames) ... FAIL
+
+======================================================================
+FAIL: test_competing_place_senses_keep_distinct_frames (tests.test_task_022_m3_everyday.EverydayConversationTests.test_competing_place_senses_keep_distinct_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 168, in test_competing_place_senses_keep_distinct_frames
+    self.assertEqual(analysis.status, "AMBIGUOUS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUPPORTED' != 'AMBIGUOUS'
+- SUPPORTED
++ AMBIGUOUS
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.666s
+
+FAILED (failures=1)

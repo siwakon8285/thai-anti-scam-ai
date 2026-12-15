@@ -1,0 +1,181 @@
+{
+  "meeting-alias": [
+    {
+      "input": "เจอกันครับ",
+      "reply": "หมายถึงบอกลา หรือคุยเรื่องนัดพบครับ?",
+      "strategy": "CLARIFY",
+      "origin": null,
+      "link": null
+    },
+    {
+      "input": "นัดเจอครับ",
+      "reply": "เข้าใจครับ กำลังคุยเรื่องการนัดพบ",
+      "strategy": "ACKNOWLEDGE_EVENT",
+      "origin": "t1",
+      "link": {
+        "kind": "CLARIFICATION_ANSWER",
+        "source_turn": "t1",
+        "interpretation": "MEET",
+        "source_spans": [
+          [
+            0,
+            6
+          ]
+        ],
+        "answer_spans": [
+          [
+            0,
+            10
+          ]
+        ],
+        "source_rules": [
+          "SOCIAL_MEETING"
+        ],
+        "answer_rules": [
+          "DIALOGUE_CHOICE"
+        ],
+        "question_id": "t1-q1"
+      }
+    }
+  ],
+  "stop-alias": [
+    {
+      "input": "พอละ",
+      "reply": "อยากหยุดเรื่องนี้ หรือจะจบบทสนทนาครับ?",
+      "strategy": "CLARIFY",
+      "origin": null,
+      "link": null
+    },
+    {
+      "input": "พักเรื่องนี้ครับ",
+      "reply": "ได้ครับ พักเรื่องนี้ไว้ก่อน",
+      "strategy": "STOP_TOPIC",
+      "origin": "t1",
+      "link": {
+        "kind": "CLARIFICATION_ANSWER",
+        "source_turn": "t1",
+        "interpretation": "STOP_TOPIC",
+        "source_spans": [
+          [
+            0,
+            2
+          ]
+        ],
+        "answer_spans": [
+          [
+            0,
+            16
+          ]
+        ],
+        "source_rules": [
+          "SOCIAL_STOP"
+        ],
+        "answer_rules": [
+          "DIALOGUE_CHOICE"
+        ],
+        "question_id": "t1-q1"
+      }
+    }
+  ],
+  "close-other-question": [
+    {
+      "input": "พอละ",
+      "reply": "อยากหยุดเรื่องนี้ หรือจะจบบทสนทนาครับ?",
+      "strategy": "CLARIFY",
+      "origin": null,
+      "link": null
+    },
+    {
+      "input": "จบบทสนทนาครับ",
+      "reply": "แล้วเจอกันนะครับ",
+      "strategy": "CLOSE",
+      "origin": "t1",
+      "link": {
+        "kind": "CLARIFICATION_ANSWER",
+        "source_turn": "t1",
+        "interpretation": "CLOSE",
+        "source_spans": [
+          [
+            0,
+            2
+          ]
+        ],
+        "answer_spans": [
+          [
+            0,
+            9
+          ]
+        ],
+        "source_rules": [
+          "SOCIAL_STOP"
+        ],
+        "answer_rules": [
+          "SOCIAL_CLOSE"
+        ],
+        "question_id": "t1-q1"
+      }
+    }
+  ],
+  "negated-choice": [
+    {
+      "input": "เจอกันครับ",
+      "reply": "หมายถึงบอกลา หรือคุยเรื่องนัดพบครับ?",
+      "strategy": "CLARIFY",
+      "origin": null,
+      "link": null
+    },
+    {
+      "input": "ไม่ใช่บอกลา",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "strategy": "UNSUPPORTED",
+      "origin": null,
+      "link": null
+    },
+    {
+      "input": "บอกลาครับ",
+      "reply": "แล้วเจอกันนะครับ",
+      "strategy": "CLOSE",
+      "origin": null,
+      "link": null
+    }
+  ],
+  "intervening-topic": [
+    {
+      "input": "วันนี้ผมได้ลูกแมวมา",
+      "reply": "เข้าใจครับ สิ่งที่ได้รับคือลูกแมว",
+      "strategy": "ACKNOWLEDGE_ENTITY",
+      "origin": null,
+      "link": null
+    },
+    {
+      "input": "วันนี้ฉันเหนื่อย",
+      "reply": "ฟังดูเหนื่อยนะครับ พักสักหน่อยก็ได้นะ อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?",
+      "strategy": "ACKNOWLEDGE_AFFECT",
+      "origin": null,
+      "link": null
+    },
+    {
+      "input": "น่ารักมาก",
+      "reply": "หมายถึงอะไรที่น่ารักครับ?",
+      "strategy": "CLARIFY_DESCRIPTION",
+      "origin": null,
+      "link": null
+    }
+  ],
+  "unlicensed-particle": [
+    {
+      "input": "เจอกันนะครับ",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "strategy": "UNSUPPORTED",
+      "origin": null,
+      "link": null
+    },
+    {
+      "input": "นัดเจอครับ",
+      "reply": "หมายถึงเรื่องที่กำลังคุยกันอยู่เรื่องไหนครับ?",
+      "strategy": "CLARIFY_CHOICE_CONTEXT",
+      "origin": null,
+      "link": null
+    }
+  ]
+}

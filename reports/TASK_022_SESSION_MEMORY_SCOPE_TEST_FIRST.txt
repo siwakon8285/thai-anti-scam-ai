@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_complex_or_negative_event_cannot_be_recalled_as_simple_positive_detail (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_complex_or_negative_event_cannot_be_recalled_as_simple_positive_detail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 213, in test_complex_or_negative_event_cannot_be_recalled_as_simple_positive_detail
+    self.assertFalse(turn.state.memory.facts)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (Fact(key=FactKey(owner='speaker', entity='d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35', predicate='PLAN'), origin=TurnKey(session_id='scope', generation=0, attempt=2), revision=1, temporal=None, epistemic='ASSERTED', prior_origin=None),) is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.670s
+
+FAILED (failures=1)

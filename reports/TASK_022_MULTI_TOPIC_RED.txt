@@ -1,0 +1,426 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.
+======================================================================
+FAIL: test_composition_uses_distinct_sources_without_upgrading_intentions (tests.test_task_022_multi_topic.MultiTopicTests.test_composition_uses_distinct_sources_without_upgrading_intentions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 93, in test_composition_uses_distinct_sources_without_upgrading_intentions
+    self.assertEqual({fact.origin.turn_id for fact in final.retrieved}, {"t1", "t2", "t3", "t4"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'t1'
+'t4'
+'t2'
+'t3'
+
+======================================================================
+FAIL: test_failed_publication_pending_and_session_boundaries (tests.test_task_022_multi_topic.MultiTopicTests.test_failed_publication_pending_and_session_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 144, in test_failed_publication_pending_and_session_boundaries
+    self.assertEqual(response.memory_status, "UNRESOLVED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'UNRESOLVED'
+- NO_CHANGE
++ UNRESOLVED
+
+
+======================================================================
+FAIL: test_metamorphic_word_order_register_and_actor (tests.test_task_022_multi_topic.MultiTopicTests.test_metamorphic_word_order_register_and_actor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 107, in test_metamorphic_word_order_register_and_actor
+    first = run("ฉันกำลังทำโครงการสวนชุมชน", ("ใช้กระดาษ", "อยากให้มีทางเดิน", "คิดว่าพื้นที่กว้าง"))
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 104, in run
+    self.assertEqual(answer.memory_status, "SUMMARY")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'SUMMARY'
+- NO_CHANGE
++ SUMMARY
+
+
+======================================================================
+FAIL: test_order_correction_and_historical_eviction (tests.test_task_022_multi_topic.MultiTopicTests.test_order_correction_and_historical_eviction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 125, in test_order_correction_and_historical_eviction
+    self.assertEqual(len(state.memory.superseded), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='project-continuity', raw='ผมกำลังทำ AI ภาษาไทย')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='project-continuity', raw='ใช้ Python')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='project-continuity', raw='อยากให้ทีมเอาไปพัฒนาต่อ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='project-continuity', raw='อยากให้มันติดตั้งง่ายด้วย')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='project-continuity', raw='สรุปสิ่งที่บอกไปเกี่ยวกับโครงการ AI ภาษาไทย')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'SUMMARY'
+- NO_CHANGE
++ SUMMARY
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='project-continuity', raw='แผนที่คุยกันคืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'UNKNOWN'
+- NO_CHANGE
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='multi-topic', raw='คิดว่าพื้นที่แคบ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='multi-topic', raw='เรื่องนั้นมีเป้าหมายอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'UNRESOLVED'
+- NO_CHANGE
++ UNRESOLVED
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='multi-topic', raw='กลับมาเรื่องเดิม')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'AMBIGUOUS'
+- NO_CHANGE
++ AMBIGUOUS
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='multi-topic', raw='ทางเดิน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'TOPIC'
+- NO_CHANGE
++ TOPIC
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='multi-topic', raw='เรื่องนั้นมีเป้าหมายอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='cross-turn-reference', raw='จำไว้ว่า แผนโครงการห้องสมุดคือเปิดวันเสาร์')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='cross-turn-reference', raw='จำไว้ว่า แผนโครงการสนามเด็กเล่นคือทาสีรั้ว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='cross-turn-reference', raw='ตัวแรกมีแผนอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='cross-turn-reference', raw='แผนที่คุยกันคืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='cross-turn-reference', raw='กลับมาเรื่องโครงการสนามเด็กเล่น')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'TOPIC'
+- UNKNOWN
++ TOPIC
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='cross-turn-reference', raw='มันมีแผนอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='cross-turn-reference', raw='แล้วอันนี้ล่ะ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'UNRESOLVED'
+- NO_CHANGE
++ UNRESOLVED
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='topic-switch-and-return', raw='ฉันกำลังทำโครงการแผนที่ชุมชน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='topic-switch-and-return', raw='ใช้กระดาษ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='topic-switch-and-return', raw='ใช้ Rust')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'UNRESOLVED'
+- NO_CHANGE
++ UNRESOLVED
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='topic-switch-and-return', raw='กลับมาเรื่องเดิม')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'TOPIC'
+- NO_CHANGE
++ TOPIC
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='topic-switch-and-return', raw='มันใช้อะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='topic-switch-and-return', raw='จำไว้ว่า เหตุการณ์โครงการแผนที่ชุมชนคือส่งแบบร่างแล้ว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='topic-switch-and-return', raw='กลับมาเรื่องโครงการแผนที่ชุมชน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'TOPIC'
+- UNKNOWN
++ TOPIC
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='topic-switch-and-return', raw='เรื่องนั้นมีเหตุการณ์อะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='correction-and-context-update', raw='เป้าหมายคือปลูกมะม่วง')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'CONFLICT'
+- NO_CHANGE
++ CONFLICT
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='correction-and-context-update', raw='เปลี่ยนเป้าหมายเป็นปลูกมะม่วง')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='correction-and-context-update', raw='มันมีเป้าหมายอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='correction-and-context-update', raw='เป้าหมายของเดิมก่อนแก้คืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'HISTORICAL'
+- NO_CHANGE
++ HISTORICAL
+
+
+======================================================================
+FAIL: test_public_conversations (tests.test_task_022_multi_topic.MultiTopicTests.test_public_conversations) (group='correction-and-context-update', raw='มันมีเป้าหมายอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 86, in test_public_conversations
+    self.assertEqual(result.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.730s
+
+FAILED (failures=35)

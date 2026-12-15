@@ -1,0 +1,21 @@
+{
+  "schema": "thai-word-list.1",
+  "source_id": "PYTHAINLP_WORDS_TH",
+  "revision": "0172179933e854d47be62068131fc612ca4501ec",
+  "attribution": "PyThaiNLP contributors — Thai word list (words_th.txt)",
+  "level": "L1",
+  "license": "CC0-1.0",
+  "license_url": "https://raw.githubusercontent.com/PyThaiNLP/pythainlp/0172179933e854d47be62068131fc612ca4501ec/pythainlp/corpus/corpus_license.md",
+  "license_sha256": "077daa12c58881b15a5656d8484a19a82909ec7ff223cdd3eb01b0c68103c906",
+  "source_url": "https://raw.githubusercontent.com/PyThaiNLP/pythainlp/0172179933e854d47be62068131fc612ca4501ec/pythainlp/corpus/words_th.txt",
+  "bytes": 1520294,
+  "sha256": "12bf4d04e8d59a8b235eb9e7ac59b18e5f4d56320f25e75e9c9f8f565543b481",
+  "index_sha256": "a4a4aebfdd07eac35988d7c9d479e0970c0f98eb1c244168707b12dec9ec87a3",
+  "counts": {
+    "records": 62109,
+    "empty": 0,
+    "rejected": 1143,
+    "duplicates": 1,
+    "accepted": 60965
+  }
+}

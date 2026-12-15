@@ -1,0 +1,37 @@
+--- a/experiments/thai_pilot/noun_inference.py
++++ b/experiments/thai_pilot/noun_inference.py
+@@ -74,9 +74,31 @@
+ 
+     def supports(self, frame):
+         predicate = frame.concept if self.head.entry.kind == "VERB" else frame.predicate
+-        return (self.proof.licenses(self.head, predicate, self.anchor.role, frame.scope)
+-                and any(piece is self.evidence for piece in frame.evidence)
+-                and any(piece is self.head_evidence for piece in frame.evidence))
++        evidence_ids = {id(piece) for piece in frame.evidence}
++        if (not self.proof.licenses(self.head, predicate, self.anchor.role, frame.scope)
++                or id(self.evidence) not in evidence_ids or id(self.head_evidence) not in evidence_ids):
++            return False
++        if predicate not in COUNTED_PREDICATES:
++            return True
++
++        # The counted witness licenses the inferred noun as THEME. Recover
++        # the amount from the owned lexical operands rather than trusting the
++        # redundant quantity values on the Frame and the nominal phrase.
++        phrase = frame.argument_phrase
++        if (self.anchor.role != "THEME" or phrase is None or phrase.head is not self.edge
++                or frame.object != self.edge.entry.concept):
++            return False
++        quantities = tuple(part for part in phrase.parts if part.kind == "QUANTITY")
++        if len(quantities) != 1:
++            return False
++        part, = quantities
++        if len(part.lexemes) < 2 or any(id(edge.evidence) not in evidence_ids for edge in part.lexemes):
++            return False
++        unit = part.lexemes[-1]
++        if self.anchor.label not in classifier_classes(unit):
++            return False
++        lexical = counted_part(part.lexemes[:-1], unit)
++        return lexical is not None and lexical.quantity == part.quantity == frame.quantity
+ 
+ 
+ @dataclass(frozen=True, slots=True)

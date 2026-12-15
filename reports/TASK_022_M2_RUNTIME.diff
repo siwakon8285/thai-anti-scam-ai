@@ -1,0 +1,510 @@
+--- /dev/null
++++ b/experiments/thai_pilot/continuity.jsonl
+@@ -0,0 +1,42 @@
++{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.continuity.1"}
++{"type":"source","id":"CONTINUITY_PROJECT_RESOURCE","version":"1","license":"Project-authored; project terms","origin":"Reviewed lexical classes for Track B continuity","review":"PROJECT_REVIEWED"}
++{"type":"lexeme","id":"m2.rest","canonical":"พักผ่อน","kind":"VERB","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.rest.sense","lexeme":"m2.rest","status":"GROUNDED","concept":"REST"}
++{"type":"form","surface":"พักผ่อน","sense":"m2.rest.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"m2.identity","canonical":"คือ","kind":"IDENTITY_COPULA","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.identity.sense","lexeme":"m2.identity","status":"GROUNDED","concept":"ROLE"}
++{"type":"form","surface":"คือ","sense":"m2.identity.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"m2.late","canonical":"ดึก","kind":"TIME_STATE","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.late.sense","lexeme":"m2.late","status":"GROUNDED","concept":"LATE"}
++{"type":"form","surface":"ดึก","sense":"m2.late.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"m2.tonight","canonical":"คืนนี้","kind":"TIME","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.tonight.sense","lexeme":"m2.tonight","status":"GROUNDED","concept":"PRESENT"}
++{"type":"form","surface":"คืนนี้","sense":"m2.tonight.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"m2.close","canonical":"บอกลา","kind":"CLOSE","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.close.sense","lexeme":"m2.close","status":"GROUNDED","concept":"CLOSE"}
++{"type":"form","surface":"บอกลา","sense":"m2.close.sense","register":"UNMARKED"}
++{"type":"form","surface":"จบแชต","sense":"m2.close.sense","register":"CASUAL","variant":"CHOICE_PARAPHRASE"}
++{"type":"form","surface":"จบบทสนทนา","sense":"m2.close.sense","register":"UNMARKED","variant":"CHOICE_PARAPHRASE"}
++{"type":"lexeme","id":"m2.topic","canonical":"หยุดเรื่องนี้","kind":"CHOICE_LABEL","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.topic.sense","lexeme":"m2.topic","status":"GROUNDED","concept":"STOP_TOPIC"}
++{"type":"form","surface":"หยุดเรื่องนี้","sense":"m2.topic.sense","register":"UNMARKED"}
++{"type":"form","surface":"พักเรื่องนี้","sense":"m2.topic.sense","register":"UNMARKED","variant":"CHOICE_PARAPHRASE"}
++{"type":"lexeme","id":"m2.meeting","canonical":"นัดพบ","kind":"CHOICE_LABEL","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.meeting.sense","lexeme":"m2.meeting","status":"GROUNDED","concept":"MEET"}
++{"type":"form","surface":"นัดพบ","sense":"m2.meeting.sense","register":"UNMARKED"}
++{"type":"form","surface":"นัดเจอ","sense":"m2.meeting.sense","register":"UNMARKED","variant":"CHOICE_PARAPHRASE"}
++{"type":"lexeme","id":"m2.topic-prefix","canonical":"คุยเรื่อง","kind":"CHOICE_PREFIX","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.topic-prefix.sense","lexeme":"m2.topic-prefix","status":"GROUNDED","concept":"TOPIC"}
++{"type":"form","surface":"คุยเรื่อง","sense":"m2.topic-prefix.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"m2.cute","canonical":"น่ารัก","kind":"DESCRIPTION","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.cute.sense","lexeme":"m2.cute","status":"GROUNDED","concept":"น่ารัก"}
++{"type":"form","surface":"น่ารัก","sense":"m2.cute.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"m2.playful","canonical":"ขี้เล่น","kind":"DESCRIPTION","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.playful.sense","lexeme":"m2.playful","status":"GROUNDED","concept":"ขี้เล่น"}
++{"type":"form","surface":"ขี้เล่น","sense":"m2.playful.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"m2.puppy","canonical":"ลูกหมา","kind":"NOUN","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.puppy.sense","lexeme":"m2.puppy","status":"GROUNDED","concept":"ลูกหมา","arguments":["ACQUISITION_THEME"]}
++{"type":"form","surface":"ลูกหมา","sense":"m2.puppy.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"m2.kitten","canonical":"ลูกแมว","kind":"NOUN","source":"CONTINUITY_PROJECT_RESOURCE"}
++{"type":"sense","id":"m2.kitten.sense","lexeme":"m2.kitten","status":"GROUNDED","concept":"ลูกแมว","arguments":["ACQUISITION_THEME"]}
++{"type":"form","surface":"ลูกแมว","sense":"m2.kitten.sense","register":"UNMARKED"}
+--- /dev/null
++++ b/experiments/thai_pilot/continuity.py
+@@ -0,0 +1,162 @@
++"""Evidence-backed lexical completion and adjacent dialogue links for Track B."""
++
++from dataclasses import dataclass, field, replace
++from functools import lru_cache
++from pathlib import Path
++
++from thai_ai.conversation import ConversationState, TurnKey
++
++from .knowledge import _build_snapshot, read_resource
++from .knowledge_r15 import attach_project_graph
++from .model import Analysis, SearchStage
++from .sufficiency import preserves_partial_meaning
++
++
++CHOICE_QUESTION = "pilot-interpretation-choice"
++_SOURCE = "CONTINUITY_PROJECT_RESOURCE"
++
++
++@lru_cache(maxsize=1)
++def _resource():
++    with Path(__file__).with_name("continuity.jsonl").open(encoding="utf-8") as stream:
++        return read_resource(stream)
++
++
++@lru_cache(maxsize=2)
++def _overlay(knowledge):
++    return attach_project_graph(_build_snapshot((*knowledge.resources, _resource())))
++
++
++def _selected(analysis, key):
++    if analysis is None or analysis._sources is None or analysis._sources.origin.turn is not key:
++        return ()
++    sources = analysis._sources
++    candidates = tuple(analysis.candidates[index] for index in analysis.selected_indices)
++    admitted = sources.select(candidates).admitted_owners(analysis.view)
++    return tuple(owner.candidate for owner in admitted) if len(admitted) == len(candidates) else ()
++
++
++def _exact(analysis, key):
++    if (analysis is not None and analysis.status == "SUPPORTED" and not analysis.spelling
++            and not analysis.unknown and not analysis.truncated and len(analysis.selected_indices) == 1):
++        candidates = _selected(analysis, key)
++        if candidates:
++            return candidates[0]
++    return None
++
++
++def _granted(analysis, key):
++    candidate = _exact(analysis, key)
++    if candidate is None or len(candidate.frames) != 1:
++        return None
++    frame, = candidate.frames
++    decision = analysis.plan.publication_decision
++    if (decision is not None and decision.result.status == "ACCEPTED"
++            and decision.selected_projection is frame and decision.result.witness.origin.turn is key):
++        return frame
++    return None
++
++
++def complete_reading(previous, key, knowledge, analyze):
++    if (previous.status not in ("PARTIAL", "UNSUPPORTED") or previous.truncated
++            or any(item.decision != "REJECTED" for item in previous.spelling)
++            or not any(form.surface in previous.view.nfc for form in _resource().forms)):
++        return previous
++    complete = analyze(previous.view.raw, turn=key, knowledge=_overlay(knowledge), graph_profile="E",
++                       conversation_foundation=True, preserve_lexical_evidence=True)
++    candidate = _exact(complete, key)
++    if (candidate is None or (candidate.frames and _granted(complete, key) is None)
++            or not any(edge.entry.source == _SOURCE for edge in candidate.lexical_path)
++            or not preserves_partial_meaning(previous, candidate)):
++        return previous
++    return replace(complete, recovery=(*complete.recovery,
++                   SearchStage("RESOURCE_COMPLETION", previous.status, 1, 1)))
++
++
++@dataclass(frozen=True, slots=True)
++class PriorTurn:
++    key: TurnKey
++    published_state: ConversationState = field(repr=False, compare=False)
++    analysis: Analysis = field(repr=False)
++
++
++@dataclass(frozen=True, slots=True)
++class Link:
++    kind: str
++    source_turn: str
++    interpretation: str
++    source_spans: tuple[tuple[int, int], ...]
++    answer_spans: tuple[tuple[int, int], ...]
++    source_rules: tuple[str, ...]
++    answer_rules: tuple[str, ...]
++    question_id: str | None = None
++
++
++def _option(candidate):
++    if candidate.unknown:
++        return None
++    functions = tuple(act.function for act in candidate.acts if act.function != "ACKNOWLEDGE")
++    if functions == ("STATE",) and len(candidate.frames) == 1 and candidate.frames[0].predicate == "MEET":
++        return "MEET"
++    if not candidate.frames and functions in (("CLOSE",), ("STOP_TOPIC",)):
++        return functions[0]
++    return None
++
++
++def choice_question(analysis, key):
++    if analysis.status != "AMBIGUOUS" or analysis.plan.strategy != "CLARIFY":
++        return False
++    options = tuple(_option(candidate) for candidate in _selected(analysis, key))
++    return len(options) == 2 and frozenset(options) in (
++        frozenset(("CLOSE", "MEET")), frozenset(("CLOSE", "STOP_TOPIC")))
++
++
++def _adjacent(prior, current):
++    key = prior.key
++    return (key.session_id, key.generation, key.attempt + 1) == (current.session_id, current.generation, current.attempt)
++
++
++def _raw_spans(analysis, candidate):
++    return tuple(span for act in candidate.acts
++                 if (span := analysis.view.span(*act.span).raw_span) is not None)
++
++
++def resolve_choice(prior, question, analysis, key):
++    if prior is None or question is None or not _adjacent(prior, key):
++        return None
++    answer = _exact(analysis, key)
++    if answer is None:
++        return None
++    option = _option(answer)
++    if (frame := _granted(analysis, key)) and frame.predicate == "DIALOGUE_CHOICE":
++        option = frame.concept
++    matches = tuple(candidate for candidate in _selected(prior.analysis, prior.key)
++                    if option is not None and _option(candidate) == option)
++    if len(matches) != 1:
++        return None
++    chosen, = matches
++    return (chosen, Link("CLARIFICATION_ANSWER", prior.key.turn_id, option, _raw_spans(prior.analysis, chosen),
++                         _raw_spans(analysis, answer), chosen.rules, answer.rules, question.id))
++
++
++def acquisition(analysis, key):
++    frame = _granted(analysis, key)
++    if (frame and frame.predicate == "ACQUIRE" and frame.actor == "SPEAKER" and frame.object
++            and (frame.scope, frame.polarity, frame.modality) == ("DIRECT", "POSITIVE", "ASSERTED")):
++        return frame
++    return None
++
++
++def resolve_description(prior, analysis, key):
++    if prior is None or not _adjacent(prior, key):
++        return None
++    description = _granted(analysis, key)
++    referent = acquisition(prior.analysis, prior.key)
++    if not referent or not description or description.predicate != "DESCRIPTION":
++        return None
++    prior_candidate = _exact(prior.analysis, prior.key)
++    answer = _exact(analysis, key)
++    proof = Link("ADJACENT_DESCRIPTION", prior.key.turn_id, referent.object,
++                 _raw_spans(prior.analysis, prior_candidate), _raw_spans(analysis, answer),
++                 prior_candidate.rules, answer.rules)
++    return referent, description, proof
+--- a/experiments/thai_pilot/experimental_context.py
++++ b/experiments/thai_pilot/experimental_context.py
+@@ -8,9 +8,10 @@
+ 
+ from . import _analyze_request, context_from_turn
+ from . import memory_language as language, structured_memory as memory
++from . import continuity
+ from .knowledge_r17 import copula_knowledge
+ from .model import Analysis, Frame, Plan, SearchStage
+-from .planner import _activity_question, plan_memory
++from .planner import _activity_question, plan_adjacent_description, plan_clarification_answer, plan_memory
+ 
+ 
+ _CAPABILITY_ACTOR = "r22-capability-actor"
+@@ -41,6 +42,7 @@
+     focus: Focus | None = field(default=None, repr=False)
+     count_mentions: tuple[Focus, ...] = field(default=(), repr=False)
+     topics: tuple[TopicMention, ...] = field(default=(), repr=False)
++    prior: continuity.PriorTurn | None = field(default=None, repr=False)
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -59,6 +61,7 @@
+     response_provenance: tuple[str, ...] = ()
+     retrieved: tuple[memory.Fact, ...] = field(default=(), repr=False)
+     memory_plan: "Plan | None" = field(default=None, repr=False)
++    dialogue_link: continuity.Link | None = None
+ 
+ 
+ def _snapshot(live, store):
+@@ -85,6 +88,7 @@
+     version = state.conversation.version
+     if (state.conversation is not state.bound_conversation or state.memory.scope is not state.scope
+             or state.memory.principal != _PRINCIPAL
++            or state.prior is not None and state.prior.published_state is not state.conversation
+             or (state.memory.version.session_id, state.memory.version.generation) !=
+             (version.session_id, version.generation)):
+         raise ValueError("memory_session_mismatch")
+@@ -312,10 +316,15 @@
+     memory_status = "NO_CHANGE"
+     strategy = proposal.reply.strategy or proposal.reply.route
+     provenance = ("SESSION_ROUTE",)
++    dialogue_link = None
++    publish_prior = False
+     if proposal.reply.route != "NAME" and proposal._kind == "content":
++        use_continuity = knowledge is None
+         knowledge = copula_knowledge() if knowledge is None else knowledge
+         initial = _analyze_request(text, turn=key, knowledge=knowledge, graph_profile="E", conversation_foundation=True,
+                                    preserve_lexical_evidence=True)
++        if use_continuity:
++            initial = continuity.complete_reading(initial, key, knowledge, _analyze_request)
+         response = initial.plan
+         provenance = ("PILOT_PLAN",)
+         pending = None
+@@ -347,7 +356,16 @@
+             if memory_status == "WRITE":
+                 memory_proposal = decision
+         else:
+-            if marker == _CAPABILITY_ACTOR and (answered := _capability_answer(initial)):
++            if (marker == continuity.CHOICE_QUESTION and state.prior is not None
++                    and origin == state.prior.key.turn_id
++                    and (choice := continuity.resolve_choice(state.prior, live.dialogue.pending, initial, key))):
++                chosen, dialogue_link = choice
++                response = plan_clarification_answer(dialogue_link.interpretation)
++                resolved_frames = chosen.frames
++            elif description := continuity.resolve_description(state.prior, initial, key):
++                referent, described, dialogue_link = description
++                response = plan_adjacent_description(referent, described)
++            elif marker == _CAPABILITY_ACTOR and (answered := _capability_answer(initial)):
+                 response, resolved_frames = answered
+                 used_origin = origin
+             elif response.strategy == "CLARIFY_CAPABILITY" and _plain_capability_question(initial):
+@@ -362,6 +380,15 @@
+                     if any(act.antecedent_turn_id == origin for act in bound.acts):
+                         response, used_origin = bound.plan, origin
+                         resolved_frames = bound.frames
++            if dialogue_link is not None:
++                used_origin = dialogue_link.source_turn
++                provenance += (dialogue_link.kind,)
++            elif use_continuity and continuity.choice_question(initial, key):
++                pending = continuity.CHOICE_QUESTION
++                publish_prior = True
++                provenance += ("PENDING_QUESTION",)
++            elif use_continuity and continuity.acquisition(initial, key):
++                publish_prior = True
+             reply, strategy = response.text, response.strategy
+             if strategy == "ACKNOWLEDGE_AFFECT" and initial.status == "SUPPORTED":
+                 provenance += ("PUBLISHED_FOLLOW_UP",)
+@@ -369,7 +396,8 @@
+                 reply += " อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?"
+         if used_origin:
+             provenance += ("CONTEXT_RESOLUTION",)
+-            reason = "TOPIC_" + reading.reference if topic_binding else "PUBLISHED_PENDING"
++            reason = (dialogue_link.kind if dialogue_link else
++                      "TOPIC_" + reading.reference if topic_binding else "PUBLISHED_PENDING")
+             initial = replace(initial, recovery=(*initial.recovery, SearchStage("CONTEXT", reason, 1, 1)))
+         proposal = _checked_reply(proposal, reply, strategy, pending)
+     accepted = conversation.accept_turn(live, proposal, key=key)
+@@ -387,6 +415,8 @@
+                                 memory.Receipt(memory_proposal, published.status == "PUBLISHED"))
+         store, memory_status = outcome.state, outcome.status
+     next_state = _next_session(state, published, store, reading, memory_status, key, retrieved)
++    if publish_prior and published.status == "PUBLISHED":
++        next_state = replace(next_state, prior=continuity.PriorTurn(key, published.state, initial))
+     return Turn(next_state, proposal.reply.text, key.turn_id, strategy, published.status,
+                 initial, used_origin, memory_status, reading, resolved_frames, validation, provenance,
+-                retrieved, memory_plan)
++                retrieved, memory_plan, dialogue_link)
+--- a/experiments/thai_pilot/grammar.py
++++ b/experiments/thai_pilot/grammar.py
+@@ -615,17 +615,20 @@
+         trailing = cursor.take("ASPECT") if kind == "ACQUIRE" else None
+         if trailing and _value(trailing) != "PRIOR":
+             return ()
+-        part = quantity_part(cursor, entity, knowledge)
+-        if part is None or actor == "ADDRESSEE" and not questioned:
+-            return ()
+-        if kind == "ACQUIRE" and not trailing:
+-            trailing = cursor.take("ASPECT")
+-            if trailing and _value(trailing) != "PRIOR":
++        if trailing and not cursor.rest and "ACQUISITION_THEME" in entity.entry.arguments:
++            trailing_aspect = _value(trailing)
++        else:
++            part = quantity_part(cursor, entity, knowledge)
++            if part is None or actor == "ADDRESSEE" and not questioned:
+                 return ()
+-        trailing_aspect = _value(trailing)
+-        quantity = part.quantity
+-        count_evidence = part.class_evidence
+-        argument_phrase = (argument_phrase or NominalPhrase(entity, ())).with_quantity(part)
++            if kind == "ACQUIRE" and not trailing:
++                trailing = cursor.take("ASPECT")
++                if trailing and _value(trailing) != "PRIOR":
++                    return ()
++            trailing_aspect = _value(trailing)
++            quantity = part.quantity
++            count_evidence = part.class_evidence
++            argument_phrase = (argument_phrase or NominalPhrase(entity, ())).with_quantity(part)
+     if not entity or cursor.rest:
+         if (kind == "POSSESS" and not entity and scope == "DIRECT" and actor and not (negative or questioned)):
+             remaining = cursor.rest
+@@ -978,7 +981,7 @@
+                                   requested_roles=("VALUE",) if questioned else ())
+         note = mark((evaluation,), "EVALUATIVE_PREDICATE", scope, role=scoped_actor, intensity="MARKED")
+         return (replace(reading, pragmatics=(note,)),)
+-    if (scope == "DIRECT" and not negative and not time and cursor.take("COPULA")
++    if (scope == "DIRECT" and not negative and not time and cursor.take("COPULA", "IDENTITY_COPULA")
+             and cursor.take("WH_ACTOR") and not cursor.rest):
+         return _frame_reading(tokens, "REQUEST_INFO", "COPULAR_IDENTITY",
+                               predicate="IDENTITY", concept="IDENTITY", actor=actor, modality="QUESTIONED",
+@@ -1430,6 +1433,36 @@
+     return readings
+ 
+ 
++def _continuity_statement(tokens, scope):
++    if scope != "DIRECT":
++        return ()
++    core, questioned, _ = _tail(tokens)
++    if questioned:
++        return ()
++    cursor = Cursor(core)
++    prefix = cursor.take("CHOICE_PREFIX")
++    choice = cursor.take("CHOICE_LABEL")
++    if choice and not cursor.rest:
++        return _frame_reading(tokens, "CHOOSE_INTERPRETATION", "DIALOGUE_CHOICE",
++                              predicate="DIALOGUE_CHOICE", concept=_value(choice), scope=scope)
++    if prefix or choice:
++        return ()
++    if label := cursor.take("DESCRIPTION"):
++        degree = cursor.take("DEGREE")
++        if not cursor.rest:
++            return _frame_reading(tokens, "DESCRIBE", "OPEN_DESCRIPTION",
++                                  predicate="DESCRIPTION", concept=_value(label), degree=_value(degree), scope=scope)
++        return ()
++    time = cursor.take("TIME")
++    if time and (label := cursor.take("TIME_STATE")):
++        aspect = cursor.take("ASPECT")
++        if not cursor.rest and _value(aspect) in (None, "COMPLETED"):
++            return _frame_reading(tokens, "STATE", "TIME_STATE", predicate="TIME_STATE",
++                                  concept=_value(label), object=label.entry.canonical, time=_value(time),
++                                  aspect=_value(aspect), scope=scope)
++    return ()
++
++
+ def parse(tokens, context, max_steps, knowledge, *, acquisition_desire=False, modal_scopes=False,
+           theme_alternatives=False, conversation_foundation=False, compositional=False, pragmatic=False,
+           reattach=False, clausal=False, recognize=None, clause_cache=None, analysis_origin=None,
+@@ -1459,7 +1492,8 @@
+                    conversation_foundation, compositional, pragmatic, reattach, clausal, recognize)
+ 
+     def core_readings(part, scope, cue):
+-        return ((_interaction(part, scope, knowledge) if robust else ())
++        return (_continuity_statement(part, scope)
++                or (_interaction(part, scope, knowledge) if robust else ())
+                 or (_pragmatic_clause(part, scope) if pragmatic else ())
+                 or (_dialogue_statement(part, scope, knowledge) or _guidance(part, scope, knowledge, modal_scopes)
+                  if conversation_foundation else ())
+--- a/experiments/thai_pilot/planner.py
++++ b/experiments/thai_pilot/planner.py
+@@ -837,8 +837,31 @@
+     return None
+ 
+ 
++def plan_clarification_answer(interpretation):
++    if interpretation == "MEET":
++        return Plan("ACKNOWLEDGE_EVENT", "เข้าใจครับ กำลังคุยเรื่องการนัดพบ", ("published choice",))
++    if interpretation == "STOP_TOPIC":
++        return Plan("STOP_TOPIC", "ได้ครับ พักเรื่องนี้ไว้ก่อน", ("published choice",))
++    return Plan("CLOSE", "แล้วเจอกันนะครับ", ("published choice",))
++
++
++def plan_adjacent_description(referent, description):
++    degree = {"HIGH": "มาก", "EXTREME": "มากทีเดียว", "LOW": "นิดหน่อย"}.get(description.degree, "")
++    return Plan("ACKNOWLEDGE_DESCRIPTION", f"{referent.object}{description.concept}{degree}เลยสินะครับ",
++                ("owned antecedent", "description", "degree"))
++
++
+ def _plan_frame_response(view, frames, acts, relations, *, refined, graph_responses, conversation_foundation, repaired):
+     functions = {act.function for act in acts}
++    if len(frames) == 1 and frames[0].predicate == "TIME_STATE":
++        frame, = frames
++        label = frame.object + ("แล้ว" if frame.aspect == "COMPLETED" else "")
++        return Plan("ACKNOWLEDGE_TIME_STATE", f"{label}นะครับ คุยต่อทีหลังก็ได้ครับ",
++                    ("object", "time", "aspect"))
++    if len(frames) == 1 and frames[0].predicate == "DESCRIPTION":
++        return Plan("CLARIFY_DESCRIPTION", f"หมายถึงอะไรที่{frames[0].concept}ครับ?", ("concept", "referent"))
++    if len(frames) == 1 and frames[0].predicate == "DIALOGUE_CHOICE":
++        return Plan("CLARIFY_CHOICE_CONTEXT", "หมายถึงเรื่องที่กำลังคุยกันอยู่เรื่องไหนครับ?", ("choice",))
+     if functions in ({"GREET"}, {"SOCIAL_OPEN"}):
+         return Plan("GREET", "สวัสดีครับ")
+     if functions == {"UNRESOLVED_ASSESSMENT"}:
+--- a/experiments/thai_pilot/sufficiency.py
++++ b/experiments/thai_pilot/sufficiency.py
+@@ -131,6 +131,25 @@
+     return None
+ 
+ 
++def preserves_partial_meaning(previous, complete):
++    """Require the complete reading to retain every established core interpretation."""
++    if previous.status != "PARTIAL":
++        return True
++    fields = ("predicate", "concept", "actor", "object", "quantity", "polarity", "negates",
++              "modality", "embedded_modality", "scope", "time", "aspect", "degree",
++              "ability", "requested_roles")
++
++    def semantics(item):
++        frames = tuple(tuple(getattr(frame, name) for name in fields) for frame in item.frames)
++        acts = tuple(act.function for act in item.acts
++                     if act.function not in ("PARTIAL_ARGUMENT", "PARTIAL_AFFECT"))
++        return frames, acts
++
++    established = tuple(previous.candidates[i] for i in previous.selected_indices)
++    return bool(established) and all(item.frames and semantics(item) == semantics(complete)
++                                     for item in established)
++
++
+ def assess(status, candidates, response):
+     """Describe the proven coverage without treating an available reply as a fact."""
+     if status == "ABSTAIN":
+--- a/scripts/experiments/owner_human_evaluation_r2.py
++++ b/scripts/experiments/owner_human_evaluation_r2.py
+@@ -10,6 +10,7 @@
+ import experiments.thai_pilot as pilot
+ from experiments.thai_pilot import experimental_context
+ from thai_ai import conversation, linguistic_analyzer, session
++from thai_ai.normalization import normalize_text
+ from thai_ai.result import Result
+ 
+ 
+@@ -27,7 +28,7 @@
+     "CASE", "TRACK", "SESSION", "TURN", "INPUT", "STATUS", "ACTS", "FRAMES", "ROLES",
+     "RELATIONS", "UNKNOWN", "PLAN", "RESPONSE", "CONTEXT", "PUBLICATION", "ERROR",
+     "DELIVERED", "ACCEPTANCE", "PENDING", "ROUTE", "INTENT", "ISSUES", "LEXICAL", "CANDIDATES",
+-    "MEMORY", "RESOLVED_FRAMES", "PLAN_AUTHORIZATION",
++    "MEMORY", "RESOLVED_FRAMES", "PLAN_AUTHORIZATION", "INPUT_TRACE", "DIALOGUE_LINK",
+ )
+ 
+ 
+@@ -215,10 +216,21 @@
+         if self.track == "B":
+             version = self._state.conversation.version
+             key = conversation.TurnKey(self.session_id, version.generation, self._turn)
++            matching = normalize_text(text).matching_text
++            row["INPUT_TRACE"] = {"raw": text, "runtime_input": text, "normalized": matching,
++                                  "conversation_normalized": matching,
++                                  "pilot_raw": NOT_EXPOSED, "pilot_nfc": NOT_EXPOSED}
+             turn = experimental_context.step(self._state, text, write=write, flush=sink.flush, key=key)
++            if turn.analysis is not None:
++                row["INPUT_TRACE"].update(pilot_raw=turn.analysis.view.raw, pilot_nfc=turn.analysis.view.nfc,
++                                          normalized=turn.analysis.view.nfc)
+             self._state = turn.state
+             row.update(PLAN=turn.strategy, RESPONSE=_value(turn.text), CONTEXT=_value(turn.context_origin),
+                        PUBLICATION=turn.publication, DELIVERED=_value(sink.getvalue()),
++                       DIALOGUE_LINK=fields_of(turn.dialogue_link, "kind", "source_turn", "interpretation",
++                                               "source_spans", "answer_spans", "source_rules", "answer_rules",
++                                               "question_id"),
++                       PENDING=fields_of(turn.state.conversation.dialogue.pending, "id", "shape", "predicate"),
+                        MEMORY={"op": EMPTY if turn.memory_proposal is None else turn.memory_proposal.op,
+                                "status": turn.memory_status, "validation": turn.memory_validation},
+                        RESOLVED_FRAMES=_pilot_frames(turn.resolved_frames))

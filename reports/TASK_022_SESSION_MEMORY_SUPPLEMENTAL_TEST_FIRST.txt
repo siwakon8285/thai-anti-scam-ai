@@ -1,0 +1,118 @@
+E..F.FFFFFFFF..
+======================================================================
+ERROR: test_closed_session_and_bounded_audit_history (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_closed_session_and_bounded_audit_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 159, in test_closed_session_and_bounded_audit_history
+    state = pilot.new_session("bounded", max_facts=1)
+TypeError: new_session() got an unexpected keyword argument 'max_facts'
+
+======================================================================
+FAIL: test_new_session_with_same_id_and_reset_cannot_import_fact (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_new_session_with_same_id_and_reset_cannot_import_fact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 154, in test_new_session_with_same_id_and_reset_cannot_import_fact
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_project_reentry_grounds_followup_across_distinct_projects (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_project_reentry_grounds_followup_across_distinct_projects) (input='จำไว้ว่า โปรเจกต์สวนดาดฟ้าของฉันมีเป้าหมายปลูกผัก')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 195, in test_project_reentry_grounds_followup_across_distinct_projects
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_project_reentry_grounds_followup_across_distinct_projects (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_project_reentry_grounds_followup_across_distinct_projects) (input='จำไว้ว่า เป้าหมายโปรเจกต์ทางเดินสีเขียวคือเพิ่มร่มเงา')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 195, in test_project_reentry_grounds_followup_across_distinct_projects
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_project_reentry_grounds_followup_across_distinct_projects (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_project_reentry_grounds_followup_across_distinct_projects) (input='โครงการนั้นมีเป้าหมายอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 195, in test_project_reentry_grounds_followup_across_distinct_projects
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'UNRESOLVED'
+- NO_CHANGE
++ UNRESOLVED
+
+
+======================================================================
+FAIL: test_project_reentry_grounds_followup_across_distinct_projects (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_project_reentry_grounds_followup_across_distinct_projects) (input='สวนดาดฟ้ามีเป้าหมายอะไรที่ฉันบอกไว้')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 195, in test_project_reentry_grounds_followup_across_distinct_projects
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_project_reentry_grounds_followup_across_distinct_projects (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_project_reentry_grounds_followup_across_distinct_projects) (input='โครงการนั้นมีเป้าหมายอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 195, in test_project_reentry_grounds_followup_across_distinct_projects
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_project_reentry_grounds_followup_across_distinct_projects (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_project_reentry_grounds_followup_across_distinct_projects) (input='โครงการนั้นมีเป้าหมายอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 195, in test_project_reentry_grounds_followup_across_distinct_projects
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'UNRESOLVED'
+- NO_CHANGE
++ UNRESOLVED
+
+
+======================================================================
+FAIL: test_project_reentry_grounds_followup_across_distinct_projects (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_project_reentry_grounds_followup_across_distinct_projects) (input='แล้วโปรเจกต์ทางเดินสีเขียวล่ะ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 195, in test_project_reentry_grounds_followup_across_distinct_projects
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'TOPIC'
+- NO_CHANGE
++ TOPIC
+
+
+======================================================================
+FAIL: test_project_reentry_grounds_followup_across_distinct_projects (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_project_reentry_grounds_followup_across_distinct_projects) (input='แล้วเป้าหมายล่ะ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 195, in test_project_reentry_grounds_followup_across_distinct_projects
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.780s
+
+FAILED (failures=9, errors=1)

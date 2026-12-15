@@ -1,0 +1,1563 @@
+{
+  "python": "3.14.8",
+  "baseline_snapshot": "d93bc62bafcf8698653785e299ca6659a2fd948a22734222abd02c22cc44a73c",
+  "historical_regression": {
+    "sha256": "b186469cee13546f8eab310e7dae469efc5ef264e7db2c1765064008aaa50bc4",
+    "methods": 90,
+    "matching_records": 323,
+    "new_records": 28,
+    "deltas": []
+  },
+  "ambiguity_and_authorization": {
+    "same_class_two_paths": {
+      "input": "เขามีรถรางสองคัน",
+      "status": "SUPPORTED",
+      "frames": [
+        {
+          "predicate": "POSSESS",
+          "object": "รถราง",
+          "quantity": [
+            2,
+            "คัน"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "evidence": [
+                {
+                  "concept": "รถราง",
+                  "relation": "IS_A",
+                  "target": "จักรยาน",
+                  "provenance": "independent.review"
+                },
+                {
+                  "concept": "จักรยาน",
+                  "relation": "IS_A",
+                  "target": "ยานพาหนะ",
+                  "provenance": "R15_PROJECT_GRAPH"
+                }
+              ],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    10,
+                    13
+                  ]
+                ],
+                [
+                  "คัน",
+                  "CLASSIFIER",
+                  [
+                    13,
+                    16
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": [
+        0
+      ],
+      "issues": [],
+      "unknown": [],
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีรถราง 2 คัน",
+      "published": true,
+      "candidates": [
+        {
+          "frames": [
+            {
+              "predicate": "POSSESS",
+              "object": "รถราง",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "polarity": "POSITIVE",
+              "scope": "DIRECT",
+              "parts": [
+                {
+                  "kind": "QUANTITY",
+                  "quantity": [
+                    2,
+                    "คัน"
+                  ],
+                  "evidence": [
+                    {
+                      "concept": "รถราง",
+                      "relation": "IS_A",
+                      "target": "จักรยาน",
+                      "provenance": "independent.review"
+                    },
+                    {
+                      "concept": "จักรยาน",
+                      "relation": "IS_A",
+                      "target": "ยานพาหนะ",
+                      "provenance": "R15_PROJECT_GRAPH"
+                    }
+                  ],
+                  "operands": [
+                    [
+                      "สอง",
+                      "CARDINAL_WORD",
+                      [
+                        10,
+                        13
+                      ]
+                    ],
+                    [
+                      "คัน",
+                      "CLASSIFIER",
+                      [
+                        13,
+                        16
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "noun_senses": [
+            "r15.tram.tram"
+          ]
+        }
+      ],
+      "concept_evidence": [
+        {
+          "concept": "รถราง",
+          "relation": "IS_A",
+          "target": "จักรยาน",
+          "provenance": "independent.review"
+        },
+        {
+          "concept": "จักรยาน",
+          "relation": "IS_A",
+          "target": "ยานพาหนะ",
+          "provenance": "R15_PROJECT_GRAPH"
+        }
+      ],
+      "graph_branches": {
+        "รถราง": [
+          {
+            "concept": "รถราง",
+            "relation": "IS_A",
+            "target": "จักรยาน",
+            "provenance": "independent.review"
+          },
+          {
+            "concept": "รถราง",
+            "relation": "IS_A",
+            "target": "ยานพาหนะโดยสาร",
+            "provenance": "R15_PROJECT_GRAPH"
+          }
+        ],
+        "จักรยาน": [
+          {
+            "concept": "จักรยาน",
+            "relation": "IS_A",
+            "target": "ยานพาหนะ",
+            "provenance": "R15_PROJECT_GRAPH"
+          }
+        ],
+        "ยานพาหนะโดยสาร": [
+          {
+            "concept": "ยานพาหนะโดยสาร",
+            "relation": "IS_A",
+            "target": "ยานพาหนะ",
+            "provenance": "R15_PROJECT_GRAPH"
+          }
+        ]
+      }
+    },
+    "same_class_direct_and_two_hop": {
+      "input": "เขามีรถรางสองคัน",
+      "status": "SUPPORTED",
+      "frames": [
+        {
+          "predicate": "POSSESS",
+          "object": "รถราง",
+          "quantity": [
+            2,
+            "คัน"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "evidence": [
+                {
+                  "concept": "รถราง",
+                  "relation": "IS_A",
+                  "target": "ยานพาหนะ",
+                  "provenance": null
+                }
+              ],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    10,
+                    13
+                  ]
+                ],
+                [
+                  "คัน",
+                  "CLASSIFIER",
+                  [
+                    13,
+                    16
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": [
+        0
+      ],
+      "issues": [],
+      "unknown": [],
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีรถราง 2 คัน",
+      "published": true,
+      "candidates": [
+        {
+          "frames": [
+            {
+              "predicate": "POSSESS",
+              "object": "รถราง",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "polarity": "POSITIVE",
+              "scope": "DIRECT",
+              "parts": [
+                {
+                  "kind": "QUANTITY",
+                  "quantity": [
+                    2,
+                    "คัน"
+                  ],
+                  "evidence": [
+                    {
+                      "concept": "รถราง",
+                      "relation": "IS_A",
+                      "target": "ยานพาหนะ",
+                      "provenance": null
+                    }
+                  ],
+                  "operands": [
+                    [
+                      "สอง",
+                      "CARDINAL_WORD",
+                      [
+                        10,
+                        13
+                      ]
+                    ],
+                    [
+                      "คัน",
+                      "CLASSIFIER",
+                      [
+                        13,
+                        16
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "noun_senses": [
+            "r15.tram.tram"
+          ]
+        }
+      ],
+      "concept_evidence": [
+        {
+          "concept": "รถราง",
+          "relation": "IS_A",
+          "target": "ยานพาหนะ",
+          "provenance": null
+        }
+      ]
+    },
+    "two_classes_vehicle": {
+      "input": "เขามีน้ำขิงสองคัน",
+      "status": "SUPPORTED",
+      "frames": [
+        {
+          "predicate": "POSSESS",
+          "object": "น้ำขิง",
+          "quantity": [
+            2,
+            "คัน"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "evidence": [
+                {
+                  "concept": "น้ำขิง",
+                  "relation": "IS_A",
+                  "target": "ยานพาหนะ",
+                  "provenance": null
+                }
+              ],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    11,
+                    14
+                  ]
+                ],
+                [
+                  "คัน",
+                  "CLASSIFIER",
+                  [
+                    14,
+                    17
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": [
+        0
+      ],
+      "issues": [],
+      "unknown": [],
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีน้ำขิง 2 คัน",
+      "published": true,
+      "candidates": [
+        {
+          "frames": [
+            {
+              "predicate": "POSSESS",
+              "object": "น้ำขิง",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "polarity": "POSITIVE",
+              "scope": "DIRECT",
+              "parts": [
+                {
+                  "kind": "QUANTITY",
+                  "quantity": [
+                    2,
+                    "คัน"
+                  ],
+                  "evidence": [
+                    {
+                      "concept": "น้ำขิง",
+                      "relation": "IS_A",
+                      "target": "ยานพาหนะ",
+                      "provenance": null
+                    }
+                  ],
+                  "operands": [
+                    [
+                      "สอง",
+                      "CARDINAL_WORD",
+                      [
+                        11,
+                        14
+                      ]
+                    ],
+                    [
+                      "คัน",
+                      "CLASSIFIER",
+                      [
+                        14,
+                        17
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "noun_senses": [
+            "r15.ginger_tea.drink"
+          ]
+        }
+      ],
+      "concept_evidence": [
+        {
+          "concept": "น้ำขิง",
+          "relation": "IS_A",
+          "target": "ยานพาหนะ",
+          "provenance": null
+        }
+      ]
+    },
+    "two_classes_beverage": {
+      "input": "เขามีน้ำขิงสองขวด",
+      "status": "SUPPORTED",
+      "frames": [
+        {
+          "predicate": "POSSESS",
+          "object": "น้ำขิง",
+          "quantity": [
+            2,
+            "ขวด"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "ขวด"
+              ],
+              "evidence": [
+                {
+                  "concept": "น้ำขิง",
+                  "relation": "IS_A",
+                  "target": "น้ำสมุนไพร",
+                  "provenance": "R15_PROJECT_GRAPH"
+                },
+                {
+                  "concept": "น้ำสมุนไพร",
+                  "relation": "IS_A",
+                  "target": "เครื่องดื่ม",
+                  "provenance": "R15_PROJECT_GRAPH"
+                }
+              ],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    11,
+                    14
+                  ]
+                ],
+                [
+                  "ขวด",
+                  "CLASSIFIER",
+                  [
+                    14,
+                    17
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": [
+        0
+      ],
+      "issues": [],
+      "unknown": [],
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีน้ำขิง 2 ขวด",
+      "published": true,
+      "candidates": [
+        {
+          "frames": [
+            {
+              "predicate": "POSSESS",
+              "object": "น้ำขิง",
+              "quantity": [
+                2,
+                "ขวด"
+              ],
+              "polarity": "POSITIVE",
+              "scope": "DIRECT",
+              "parts": [
+                {
+                  "kind": "QUANTITY",
+                  "quantity": [
+                    2,
+                    "ขวด"
+                  ],
+                  "evidence": [
+                    {
+                      "concept": "น้ำขิง",
+                      "relation": "IS_A",
+                      "target": "น้ำสมุนไพร",
+                      "provenance": "R15_PROJECT_GRAPH"
+                    },
+                    {
+                      "concept": "น้ำสมุนไพร",
+                      "relation": "IS_A",
+                      "target": "เครื่องดื่ม",
+                      "provenance": "R15_PROJECT_GRAPH"
+                    }
+                  ],
+                  "operands": [
+                    [
+                      "สอง",
+                      "CARDINAL_WORD",
+                      [
+                        11,
+                        14
+                      ]
+                    ],
+                    [
+                      "ขวด",
+                      "CLASSIFIER",
+                      [
+                        14,
+                        17
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "noun_senses": [
+            "r15.ginger_tea.drink"
+          ]
+        }
+      ],
+      "concept_evidence": [
+        {
+          "concept": "น้ำขิง",
+          "relation": "IS_A",
+          "target": "น้ำสมุนไพร",
+          "provenance": "R15_PROJECT_GRAPH"
+        },
+        {
+          "concept": "น้ำสมุนไพร",
+          "relation": "IS_A",
+          "target": "เครื่องดื่ม",
+          "provenance": "R15_PROJECT_GRAPH"
+        }
+      ]
+    },
+    "two_classes_wrong_unit": {
+      "input": "เขามีน้ำขิงสองเล่ม",
+      "status": "UNSUPPORTED",
+      "frames": [],
+      "selected": [],
+      "issues": [
+        "UNSUPPORTED_CONSTRUCTION"
+      ],
+      "unknown": [],
+      "strategy": "UNSUPPORTED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "published": false,
+      "candidates": [],
+      "concept_evidence": []
+    },
+    "same_surface_vehicle": {
+      "input": "เขามีปุ้มพาหนะสองคัน",
+      "status": "SUPPORTED",
+      "frames": [
+        {
+          "predicate": "POSSESS",
+          "object": "จักรยาน",
+          "quantity": [
+            2,
+            "คัน"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "evidence": [
+                {
+                  "concept": "จักรยาน",
+                  "relation": "IS_A",
+                  "target": "ยานพาหนะ",
+                  "provenance": "R15_PROJECT_GRAPH"
+                }
+              ],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    14,
+                    17
+                  ]
+                ],
+                [
+                  "คัน",
+                  "CLASSIFIER",
+                  [
+                    17,
+                    20
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": [
+        0
+      ],
+      "issues": [],
+      "unknown": [],
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีปุ้มพาหนะ 2 คัน",
+      "published": true,
+      "candidates": [
+        {
+          "frames": [
+            {
+              "predicate": "POSSESS",
+              "object": "จักรยาน",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "polarity": "POSITIVE",
+              "scope": "DIRECT",
+              "parts": [
+                {
+                  "kind": "QUANTITY",
+                  "quantity": [
+                    2,
+                    "คัน"
+                  ],
+                  "evidence": [
+                    {
+                      "concept": "จักรยาน",
+                      "relation": "IS_A",
+                      "target": "ยานพาหนะ",
+                      "provenance": "R15_PROJECT_GRAPH"
+                    }
+                  ],
+                  "operands": [
+                    [
+                      "สอง",
+                      "CARDINAL_WORD",
+                      [
+                        14,
+                        17
+                      ]
+                    ],
+                    [
+                      "คัน",
+                      "CLASSIFIER",
+                      [
+                        17,
+                        20
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "noun_senses": [
+            "independent.sense.0"
+          ]
+        }
+      ],
+      "concept_evidence": [
+        {
+          "concept": "จักรยาน",
+          "relation": "IS_A",
+          "target": "ยานพาหนะ",
+          "provenance": "R15_PROJECT_GRAPH"
+        }
+      ]
+    },
+    "same_surface_beverage": {
+      "input": "เขามีปุ้มพาหนะสองขวด",
+      "status": "SUPPORTED",
+      "frames": [
+        {
+          "predicate": "POSSESS",
+          "object": "เครื่องดื่ม",
+          "quantity": [
+            2,
+            "ขวด"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "ขวด"
+              ],
+              "evidence": [],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    14,
+                    17
+                  ]
+                ],
+                [
+                  "ขวด",
+                  "CLASSIFIER",
+                  [
+                    17,
+                    20
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": [
+        0
+      ],
+      "issues": [],
+      "unknown": [],
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีปุ้มพาหนะ 2 ขวด",
+      "published": true,
+      "candidates": [
+        {
+          "frames": [
+            {
+              "predicate": "POSSESS",
+              "object": "เครื่องดื่ม",
+              "quantity": [
+                2,
+                "ขวด"
+              ],
+              "polarity": "POSITIVE",
+              "scope": "DIRECT",
+              "parts": [
+                {
+                  "kind": "QUANTITY",
+                  "quantity": [
+                    2,
+                    "ขวด"
+                  ],
+                  "evidence": [],
+                  "operands": [
+                    [
+                      "สอง",
+                      "CARDINAL_WORD",
+                      [
+                        14,
+                        17
+                      ]
+                    ],
+                    [
+                      "ขวด",
+                      "CLASSIFIER",
+                      [
+                        17,
+                        20
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "noun_senses": [
+            "independent.sense.1"
+          ]
+        }
+      ],
+      "concept_evidence": []
+    },
+    "same_surface_two_surviving_senses": {
+      "input": "เขามีปุ้มพาหนะสองคัน",
+      "status": "AMBIGUOUS",
+      "frames": [],
+      "selected": [
+        0,
+        1
+      ],
+      "issues": [
+        "AMBIGUOUS_PARSE"
+      ],
+      "unknown": [],
+      "strategy": "CLARIFY_PHRASE",
+      "response": "วลีนี้อ่านได้หลายแบบครับ ช่วยขยายความว่าสิ่งที่กล่าวถึงคืออะไร?",
+      "published": false,
+      "candidates": [
+        {
+          "frames": [
+            {
+              "predicate": "POSSESS",
+              "object": "จักรยาน",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "polarity": "POSITIVE",
+              "scope": "DIRECT",
+              "parts": [
+                {
+                  "kind": "QUANTITY",
+                  "quantity": [
+                    2,
+                    "คัน"
+                  ],
+                  "evidence": [
+                    {
+                      "concept": "จักรยาน",
+                      "relation": "IS_A",
+                      "target": "ยานพาหนะ",
+                      "provenance": "R15_PROJECT_GRAPH"
+                    }
+                  ],
+                  "operands": [
+                    [
+                      "สอง",
+                      "CARDINAL_WORD",
+                      [
+                        14,
+                        17
+                      ]
+                    ],
+                    [
+                      "คัน",
+                      "CLASSIFIER",
+                      [
+                        17,
+                        20
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "noun_senses": [
+            "independent.sense.0"
+          ]
+        },
+        {
+          "frames": [
+            {
+              "predicate": "POSSESS",
+              "object": "รถราง",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "polarity": "POSITIVE",
+              "scope": "DIRECT",
+              "parts": [
+                {
+                  "kind": "QUANTITY",
+                  "quantity": [
+                    2,
+                    "คัน"
+                  ],
+                  "evidence": [
+                    {
+                      "concept": "รถราง",
+                      "relation": "IS_A",
+                      "target": "ยานพาหนะโดยสาร",
+                      "provenance": "R15_PROJECT_GRAPH"
+                    },
+                    {
+                      "concept": "ยานพาหนะโดยสาร",
+                      "relation": "IS_A",
+                      "target": "ยานพาหนะ",
+                      "provenance": "R15_PROJECT_GRAPH"
+                    }
+                  ],
+                  "operands": [
+                    [
+                      "สอง",
+                      "CARDINAL_WORD",
+                      [
+                        14,
+                        17
+                      ]
+                    ],
+                    [
+                      "คัน",
+                      "CLASSIFIER",
+                      [
+                        17,
+                        20
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "noun_senses": [
+            "independent.sense.1"
+          ]
+        }
+      ],
+      "concept_evidence": []
+    },
+    "unsupported_related": {
+      "input": "เขาได้โทรศัพท์มาสองคัน",
+      "status": "UNSUPPORTED",
+      "frames": [],
+      "selected": [],
+      "issues": [
+        "UNSUPPORTED_CONSTRUCTION"
+      ],
+      "unknown": [],
+      "strategy": "UNSUPPORTED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "published": false,
+      "candidates": [],
+      "concept_evidence": []
+    },
+    "unsupported_instance": {
+      "input": "เขาได้โทรศัพท์มาสองคัน",
+      "status": "UNSUPPORTED",
+      "frames": [],
+      "selected": [],
+      "issues": [
+        "UNSUPPORTED_CONSTRUCTION"
+      ],
+      "unknown": [],
+      "strategy": "UNSUPPORTED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "published": false,
+      "candidates": [],
+      "concept_evidence": []
+    },
+    "missing_unit": {
+      "input": "เขาได้โทรศัพท์มาสองเครื่อง",
+      "status": "UNSUPPORTED",
+      "frames": [],
+      "selected": [],
+      "issues": [
+        "UNKNOWN_OR_OPAQUE_SPAN"
+      ],
+      "unknown": [
+        [
+          19,
+          26
+        ]
+      ],
+      "strategy": "UNSUPPORTED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "published": false,
+      "candidates": [],
+      "concept_evidence": []
+    },
+    "wrong_unit": {
+      "input": "เขาได้จักรยานมาสองตัว",
+      "status": "UNSUPPORTED",
+      "frames": [],
+      "selected": [],
+      "issues": [
+        "UNSUPPORTED_CONSTRUCTION"
+      ],
+      "unknown": [],
+      "strategy": "UNSUPPORTED",
+      "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "published": false,
+      "candidates": [],
+      "concept_evidence": []
+    }
+  },
+  "loader_validation": {
+    "duplicate_graph": "duplicate_concept_edge",
+    "cycle_cross_store": "cyclic_concept_hierarchy",
+    "cycle_resource": "cyclic_concept_class"
+  },
+  "ownership": [
+    {
+      "input": "เขามีรถรางสองคัน",
+      "snapshot": "d93bc62bafcf8698653785e299ca6659a2fd948a22734222abd02c22cc44a73c",
+      "snapshot_bound": true,
+      "selected": [
+        0
+      ],
+      "exact_frames": true,
+      "admitted": true,
+      "exact_grants": true,
+      "project": [
+        {
+          "concept": "รถราง",
+          "relation": "IS_A",
+          "target": "ยานพาหนะโดยสาร",
+          "provenance": "R15_PROJECT_GRAPH",
+          "part": "QUANTITY",
+          "canonical": true,
+          "candidate_projects": true,
+          "analysis_projects": true,
+          "lexical_operands_bound": true
+        },
+        {
+          "concept": "ยานพาหนะโดยสาร",
+          "relation": "IS_A",
+          "target": "ยานพาหนะ",
+          "provenance": "R15_PROJECT_GRAPH",
+          "part": "QUANTITY",
+          "canonical": true,
+          "candidate_projects": true,
+          "analysis_projects": true,
+          "lexical_operands_bound": true
+        }
+      ],
+      "wordnet": [],
+      "frames": [
+        {
+          "predicate": "POSSESS",
+          "object": "รถราง",
+          "quantity": [
+            2,
+            "คัน"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "คัน"
+              ],
+              "evidence": [
+                {
+                  "concept": "รถราง",
+                  "relation": "IS_A",
+                  "target": "ยานพาหนะโดยสาร",
+                  "provenance": "R15_PROJECT_GRAPH"
+                },
+                {
+                  "concept": "ยานพาหนะโดยสาร",
+                  "relation": "IS_A",
+                  "target": "ยานพาหนะ",
+                  "provenance": "R15_PROJECT_GRAPH"
+                }
+              ],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    10,
+                    13
+                  ]
+                ],
+                [
+                  "คัน",
+                  "CLASSIFIER",
+                  [
+                    13,
+                    16
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีรถราง 2 คัน"
+    },
+    {
+      "input": "เขาได้น้ำขิงมาสองขวด",
+      "snapshot": "d93bc62bafcf8698653785e299ca6659a2fd948a22734222abd02c22cc44a73c",
+      "snapshot_bound": true,
+      "selected": [
+        0
+      ],
+      "exact_frames": true,
+      "admitted": true,
+      "exact_grants": true,
+      "project": [
+        {
+          "concept": "น้ำขิง",
+          "relation": "IS_A",
+          "target": "น้ำสมุนไพร",
+          "provenance": "R15_PROJECT_GRAPH",
+          "part": "QUANTITY",
+          "canonical": true,
+          "candidate_projects": true,
+          "analysis_projects": true,
+          "lexical_operands_bound": true
+        },
+        {
+          "concept": "น้ำสมุนไพร",
+          "relation": "IS_A",
+          "target": "เครื่องดื่ม",
+          "provenance": "R15_PROJECT_GRAPH",
+          "part": "QUANTITY",
+          "canonical": true,
+          "candidate_projects": true,
+          "analysis_projects": true,
+          "lexical_operands_bound": true
+        }
+      ],
+      "wordnet": [],
+      "frames": [
+        {
+          "predicate": "ACQUIRE",
+          "object": "น้ำขิง",
+          "quantity": [
+            2,
+            "ขวด"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "ขวด"
+              ],
+              "evidence": [
+                {
+                  "concept": "น้ำขิง",
+                  "relation": "IS_A",
+                  "target": "น้ำสมุนไพร",
+                  "provenance": "R15_PROJECT_GRAPH"
+                },
+                {
+                  "concept": "น้ำสมุนไพร",
+                  "relation": "IS_A",
+                  "target": "เครื่องดื่ม",
+                  "provenance": "R15_PROJECT_GRAPH"
+                }
+              ],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    14,
+                    17
+                  ]
+                ],
+                [
+                  "ขวด",
+                  "CLASSIFIER",
+                  [
+                    17,
+                    20
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับน้ำขิง 2 ขวด"
+    },
+    {
+      "input": "เขามีจักรยานสามคัน. เขาได้ช้างมาสองตัว",
+      "snapshot": "d93bc62bafcf8698653785e299ca6659a2fd948a22734222abd02c22cc44a73c",
+      "snapshot_bound": true,
+      "selected": [
+        0
+      ],
+      "exact_frames": true,
+      "admitted": true,
+      "exact_grants": true,
+      "project": [
+        {
+          "concept": "จักรยาน",
+          "relation": "IS_A",
+          "target": "ยานพาหนะ",
+          "provenance": "R15_PROJECT_GRAPH",
+          "part": "QUANTITY",
+          "canonical": true,
+          "candidate_projects": true,
+          "analysis_projects": true,
+          "lexical_operands_bound": true
+        }
+      ],
+      "wordnet": [
+        {
+          "surface": "ช้าง",
+          "synset": "pwn:3.0:02503517-n",
+          "predicate": "ACQUIRE",
+          "role": "THEME",
+          "provenance": [
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN"
+          ],
+          "canonical_witness": true,
+          "exact_head": true
+        }
+      ],
+      "frames": [
+        {
+          "predicate": "POSSESS",
+          "object": "จักรยาน",
+          "quantity": [
+            3,
+            "คัน"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                3,
+                "คัน"
+              ],
+              "evidence": [
+                {
+                  "concept": "จักรยาน",
+                  "relation": "IS_A",
+                  "target": "ยานพาหนะ",
+                  "provenance": "R15_PROJECT_GRAPH"
+                }
+              ],
+              "operands": [
+                [
+                  "สาม",
+                  "CARDINAL_WORD",
+                  [
+                    12,
+                    15
+                  ]
+                ],
+                [
+                  "คัน",
+                  "CLASSIFIER",
+                  [
+                    15,
+                    18
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "predicate": "ACQUIRE",
+          "object": "ช้าง",
+          "quantity": [
+            2,
+            "ตัว"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "ตัว"
+              ],
+              "evidence": [],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    32,
+                    35
+                  ]
+                ],
+                [
+                  "ตัว",
+                  "CLASSIFIER",
+                  [
+                    35,
+                    38
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีจักรยาน 3 คัน และคนที่พูดถึงได้รับช้าง 2 ตัว"
+    },
+    {
+      "input": "เขาได้ช้างมาสองตัว. เขามีจักรยานสามคัน",
+      "snapshot": "d93bc62bafcf8698653785e299ca6659a2fd948a22734222abd02c22cc44a73c",
+      "snapshot_bound": true,
+      "selected": [
+        0
+      ],
+      "exact_frames": true,
+      "admitted": true,
+      "exact_grants": true,
+      "project": [
+        {
+          "concept": "จักรยาน",
+          "relation": "IS_A",
+          "target": "ยานพาหนะ",
+          "provenance": "R15_PROJECT_GRAPH",
+          "part": "QUANTITY",
+          "canonical": true,
+          "candidate_projects": true,
+          "analysis_projects": true,
+          "lexical_operands_bound": true
+        }
+      ],
+      "wordnet": [
+        {
+          "surface": "ช้าง",
+          "synset": "pwn:3.0:02503517-n",
+          "predicate": "ACQUIRE",
+          "role": "THEME",
+          "provenance": [
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN",
+            "PRINCETON_WORDNET_3.0_DATA_NOUN"
+          ],
+          "canonical_witness": true,
+          "exact_head": true
+        }
+      ],
+      "frames": [
+        {
+          "predicate": "ACQUIRE",
+          "object": "ช้าง",
+          "quantity": [
+            2,
+            "ตัว"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                2,
+                "ตัว"
+              ],
+              "evidence": [],
+              "operands": [
+                [
+                  "สอง",
+                  "CARDINAL_WORD",
+                  [
+                    12,
+                    15
+                  ]
+                ],
+                [
+                  "ตัว",
+                  "CLASSIFIER",
+                  [
+                    15,
+                    18
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "predicate": "POSSESS",
+          "object": "จักรยาน",
+          "quantity": [
+            3,
+            "คัน"
+          ],
+          "polarity": "POSITIVE",
+          "scope": "DIRECT",
+          "parts": [
+            {
+              "kind": "QUANTITY",
+              "quantity": [
+                3,
+                "คัน"
+              ],
+              "evidence": [
+                {
+                  "concept": "จักรยาน",
+                  "relation": "IS_A",
+                  "target": "ยานพาหนะ",
+                  "provenance": "R15_PROJECT_GRAPH"
+                }
+              ],
+              "operands": [
+                [
+                  "สาม",
+                  "CARDINAL_WORD",
+                  [
+                    32,
+                    35
+                  ]
+                ],
+                [
+                  "คัน",
+                  "CLASSIFIER",
+                  [
+                    35,
+                    38
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับช้าง 2 ตัว และคนที่พูดถึงมีจักรยาน 3 คัน"
+    }
+  ],
+  "mutations": {
+    "exact_unchanged": {
+      "issue": null,
+      "admitted": true,
+      "original_still_admitted": true,
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับน้ำขิง 2 ขวด",
+      "exact_frame_grant": true,
+      "candidate_evidence_identities": [
+        true,
+        true
+      ]
+    },
+    "copied_second_hop": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "foreign_second_hop": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "truncated_path": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "reordered_hops": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "erased_path": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "missing_candidate_projection": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "copied_cardinal_lexeme": {
+      "issue": "FOREIGN_NOMINAL_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "foreign_classifier_lexeme": {
+      "issue": "FOREIGN_NOMINAL_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "wrong_part_amount": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "wrong_frame_amount": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "wrong_object": {
+      "issue": "FOREIGN_CLASSIFIER_EVIDENCE",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "extra_foreign_projection": {
+      "issue": null,
+      "admitted": true,
+      "original_still_admitted": true,
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับน้ำขิง 2 ขวด",
+      "exact_frame_grant": true,
+      "candidate_evidence_identities": [
+        true,
+        true,
+        false
+      ]
+    },
+    "no_quantity_part": {
+      "issue": null,
+      "admitted": true,
+      "original_still_admitted": true,
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับน้ำขิง",
+      "exact_frame_grant": true,
+      "candidate_evidence_identities": []
+    },
+    "no_nominal_phrase": {
+      "issue": null,
+      "admitted": true,
+      "original_still_admitted": true,
+      "strategy": "ACKNOWLEDGE_QUANTITY",
+      "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับน้ำขิง 9 ขวด",
+      "exact_frame_grant": true,
+      "candidate_evidence_identities": []
+    },
+    "foreign_analysis_owner": {
+      "issue": "FOREIGN_LEXICAL_PATH",
+      "admitted": false
+    }
+  },
+  "mixed_rejections": {
+    "A/B": {
+      "proof_value_equal": true,
+      "proof_object_equal": false,
+      "issue": "FOREIGN_GRAPH_PROOF",
+      "admitted": false,
+      "original_still_admitted": true
+    },
+    "B/A": {
+      "proof_value_equal": true,
+      "proof_object_equal": false,
+      "issue": "FOREIGN_GRAPH_PROOF",
+      "admitted": false,
+      "original_still_admitted": true
+    }
+  },
+  "foreign_snapshot_check": {
+    "same_fingerprint": true,
+    "same_edge_value": true,
+    "same_edge_object": false
+  }
+}

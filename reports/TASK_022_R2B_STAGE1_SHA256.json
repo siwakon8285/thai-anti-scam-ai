@@ -1,0 +1,33 @@
+{
+  "algorithm": "SHA-256",
+  "basis": "Runtime working tree captured before edits",
+  "runtime": {
+    "experiments/thai_pilot/experimental_context.py": {
+      "before": "8eae8820940c75fd4d4bfc09cad36abaa7e877ef162a94fda5230a4d3f07eeb5",
+      "after": "727ddde21a593a0d35f61ffc2c38d27185fe37d17cb9575173382fd43425d61a"
+    },
+    "experiments/thai_pilot/memory_language.py": {
+      "before": "82fe271b597ee213e9d747aff4143b14b08cf45bfb12a764b23b522e3c027101",
+      "after": "69ce8471567135504b72d8eedbd81e0553481ebd70a1e9ffec4a12c2ca2721d6"
+    },
+    "scripts/experiments/owner_human_evaluation_r2.py": {
+      "before": "c2499e99d4a0d089a5921d4633256127bc194618ce2590dcc767e2202e2f8339",
+      "after": "96bcc0d14be191009691b67946483b74ae7d356c19c21f56329a76b16d497808"
+    }
+  },
+  "artifacts": {
+    "DESIGN.md": "cfa9415c0a6f885db5448c14155c7fd6a93ef8830cd24ed0dc0fb177035c377a",
+    "README.md": "20c1f7ce5baacdca84f1668c984dfc9d71ea75f690c7699b3b6ac7a709ffe097",
+    "docs/task-022-r2b-project-memory-authorization.md": "5d0e0aefa7f9b1adf4cc3d3469b9069972344bec414c630bae795f57f90a22de",
+    "reports/TASK_022_R2B_STAGE1_AFTER.json": "a928ae94148a4375e7c074f47f9afc293c3abd11a57f2a52433e6c49a63991eb",
+    "reports/TASK_022_R2B_STAGE1_BEFORE.json": "9860ddf0de7ca80001488a42af9ff657e67715a192b0acee3880b1520a4101c8",
+    "reports/TASK_022_R2B_STAGE1_FOCUSED.txt": "8f9ff3d57237a8d650091797759988182fce1a68642360548f0b8fee80756d8e",
+    "reports/TASK_022_R2B_STAGE1_OWNER_RUNNER.txt": "d8b6554b3472f9e8f215a360289ae8591e289bb4ceb91dd06baa3f1538314551",
+    "reports/TASK_022_R2B_STAGE1_PROJECT_MEMORY_AUTHORIZATION.md": "3e246ab2b7ce36f55bfad1120ba361e002d3a81d5d0cbf4ba228336f3576b1cf",
+    "reports/TASK_022_R2B_STAGE1_RED.txt": "f5512b03ec1806db65a52f1d4a822d8836aa1edafc318b1c455861cb4c68409e",
+    "reports/TASK_022_R2B_STAGE1_REGRESSION_AFTER.json": "3ff2889f21ee404ae0aed3ed1c44e21db0a37ffc3078dac7d5bff4a549e98fa9",
+    "reports/TASK_022_R2B_STAGE1_REGRESSION_BEFORE.json": "3ff2889f21ee404ae0aed3ed1c44e21db0a37ffc3078dac7d5bff4a549e98fa9",
+    "reports/TASK_022_R2B_STAGE1_RUNTIME.diff": "2dce4e987151a09f1d16ee4579b87acc9fed08b6e05b2ff0ab9cd172d6688d09",
+    "tests/test_task_022_r2b_project_authorization.py": "d319cd6668b64bd34158605c3781c0d8983287e0c95f3e0417cd8a1f14ed5983"
+  }
+}

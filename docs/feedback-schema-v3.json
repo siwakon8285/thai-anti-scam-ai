@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thai Anti-Scam AI feedback v3 (TASK-022-R2 proposal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "engine", "turns", "consent"],
+  "properties": {
+    "schema_version": {"const": 3},
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "source_sha256", "commit"],
+      "properties": {
+        "version": {"const": "0.1"},
+        "source_sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]+$"},
+        "commit": {"type": "null"}
+      }
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "oneOf": [
+          {"$ref": "feedback-schema-v2.json#/$defs/turn"},
+          {"$ref": "#/$defs/contextual"}
+        ]
+      },
+      "contains": {"type": "object", "required": ["kind"], "properties": {"kind": {"const": "contextual"}}}
+    },
+    "consent": {"const": true}
+  },
+  "$defs": {
+    "code": {"type": "string", "maxLength": 64, "pattern": "^[A-Z][A-Z0-9_]*$"},
+    "summaryCodes": {
+      "type": "array", "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/code"}
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["space", "start", "end"],
+      "properties": {
+        "space": {"enum": ["RAW", "MATCHING"]},
+        "start": {"type": "integer", "minimum": 0, "maximum": 2047},
+        "end": {"type": "integer", "minimum": 1, "maximum": 2048}
+      }
+    },
+    "contextual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind", "raw_input", "actual_response", "rule_id", "feedback_category",
+        "user_intended_meaning", "user_comment", "dialogue_acts", "frame_predicates",
+        "strategy", "context_status", "context_reason", "uses_prior_context",
+        "evidence_spans", "name_outcome", "publication_status"
+      ],
+      "properties": {
+        "kind": {"const": "contextual"},
+        "raw_input": {"type": "string", "maxLength": 2048},
+        "actual_response": {"type": "string", "minLength": 1, "maxLength": 4096},
+        "rule_id": {"type": ["string", "null"], "maxLength": 64, "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "feedback_category": {"enum": ["correct", "incorrect"]},
+        "user_intended_meaning": {"type": ["string", "null"], "maxLength": 1000},
+        "user_comment": {"type": ["string", "null"], "maxLength": 1000},
+        "dialogue_acts": {"$ref": "#/$defs/summaryCodes"},
+        "frame_predicates": {"$ref": "#/$defs/summaryCodes"},
+        "strategy": {"$ref": "#/$defs/code"},
+        "context_status": {"enum": ["NONE", "RESOLVED", "AMBIGUOUS", "UNRESOLVED"]},
+        "context_reason": {"anyOf": [{"$ref": "#/$defs/code"}, {"type": "null"}]},
+        "uses_prior_context": {"type": "boolean"},
+        "evidence_spans": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/span"}},
+        "name_outcome": {"const": "KEEP"},
+        "publication_status": {"const": "PUBLISHED"}
+      },
+      "if": {"properties": {"context_status": {"const": "NONE"}}},
+      "then": {"properties": {"context_reason": {"type": "null"}, "uses_prior_context": {"const": false}}},
+      "else": {"properties": {"context_reason": {"$ref": "#/$defs/code"}}}
+    }
+  }
+}

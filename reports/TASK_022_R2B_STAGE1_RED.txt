@@ -1,0 +1,150 @@
+test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) ... 
+  test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='ผมอยากให้หมูกินเยอะๆ') ... FAIL
+  test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='ฉันอยากให้เด็กอ่านหนังสือ') ... FAIL
+  test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='อยากให้มันกินข้าว') ... FAIL
+  test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='ผมอยากให้มีเค้ก') ... FAIL
+  test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='อยากให้มันติดตั้งง่ายแต่หมูหิว') ... FAIL
+test_ellipsis_needs_compatible_project_subject (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_ellipsis_needs_compatible_project_subject) ... 
+  test_ellipsis_needs_compatible_project_subject (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_ellipsis_needs_compatible_project_subject) (text='อยากให้มีทางเดิน') ... FAIL
+  test_ellipsis_needs_compatible_project_subject (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_ellipsis_needs_compatible_project_subject) (text='อยากให้หาเล่มง่าย') ... FAIL
+test_explicit_write_and_correction_are_preserved (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_explicit_write_and_correction_are_preserved) ... ok
+test_failed_delivery_does_not_commit (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_failed_delivery_does_not_commit) ... FAIL
+test_focus_does_not_cross_session_reset_or_turn_gap (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_focus_does_not_cross_session_reset_or_turn_gap) ... FAIL
+test_licensed_continuations_keep_provenance (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_licensed_continuations_keep_provenance) ... ok
+test_public_outing_keeps_its_pilot_plan (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_public_outing_keeps_its_pilot_plan) ... ok
+test_runner_exposes_reading_and_write_proposal_separately (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_runner_exposes_reading_and_write_proposal_separately) ... ERROR
+test_unrelated_desire_in_fresh_session (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_unrelated_desire_in_fresh_session) ... FAIL
+
+======================================================================
+ERROR: test_runner_exposes_reading_and_write_proposal_separately (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_runner_exposes_reading_and_write_proposal_separately)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 119, in test_runner_exposes_reading_and_write_proposal_separately
+    self.assertEqual(row["MEMORY"]["reading"], "EMPTY")
+                     ~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'reading'
+
+======================================================================
+FAIL: test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='ผมอยากให้หมูกินเยอะๆ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 55, in test_active_project_does_not_authorize_an_independent_desire
+    self.reject(opened.state, text)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', unit=None, evidence=Evidence(nfc_span=(0, 20), raw_span=(0, 20), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='e567884ab28289a8a7cd1ff0ded6c74d28b9e6e95fce5fc6e82dcefcb317635b') is not None
+
+======================================================================
+FAIL: test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='ฉันอยากให้เด็กอ่านหนังสือ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 55, in test_active_project_does_not_authorize_an_independent_desire
+    self.reject(opened.state, text)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', unit=None, evidence=Evidence(nfc_span=(0, 25), raw_span=(0, 25), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='0154ca961419da92d9cbafbc9b0f51fdbf9f5b0073e4338ff55045133532f761') is not None
+
+======================================================================
+FAIL: test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='อยากให้มันกินข้าว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 55, in test_active_project_does_not_authorize_an_independent_desire
+    self.reject(opened.state, text)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', unit=None, evidence=Evidence(nfc_span=(0, 17), raw_span=(0, 17), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='6e3b33f71636b9368983c3949b44fb16b8411260163ddd6b474c61b637fba211') is not None
+
+======================================================================
+FAIL: test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='ผมอยากให้มีเค้ก')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 55, in test_active_project_does_not_authorize_an_independent_desire
+    self.reject(opened.state, text)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', unit=None, evidence=Evidence(nfc_span=(0, 15), raw_span=(0, 15), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='8b95bcd5f07d7c2cd386dc62cf9bc46de24705197b361d1bd299f236bc8c4362') is not None
+
+======================================================================
+FAIL: test_active_project_does_not_authorize_an_independent_desire (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_active_project_does_not_authorize_an_independent_desire) (text='อยากให้มันติดตั้งง่ายแต่หมูหิว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 55, in test_active_project_does_not_authorize_an_independent_desire
+    self.reject(opened.state, text)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', unit=None, evidence=Evidence(nfc_span=(0, 30), raw_span=(0, 30), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='a6f591e4d356f3006f26bf4869b083e33e2a31e04567ba9c4371c7986afe1af7') is not None
+
+======================================================================
+FAIL: test_ellipsis_needs_compatible_project_subject (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_ellipsis_needs_compatible_project_subject) (text='อยากให้มีทางเดิน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 95, in test_ellipsis_needs_compatible_project_subject
+    self.reject(opened.state, text)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity='27ba4cbdc954febf20d1790f2dca76135843e4877f07f8b58b97ad7cd5aca70c', unit=None, evidence=Evidence(nfc_span=(0, 16), raw_span=(0, 16), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='a70de3592fddaf44bfa8cf542a4555c1583a9dec2730c3d5ae091e0828d10ae3') is not None
+
+======================================================================
+FAIL: test_ellipsis_needs_compatible_project_subject (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_ellipsis_needs_compatible_project_subject) (text='อยากให้หาเล่มง่าย')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 95, in test_ellipsis_needs_compatible_project_subject
+    self.reject(opened.state, text)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity='27ba4cbdc954febf20d1790f2dca76135843e4877f07f8b58b97ad7cd5aca70c', unit=None, evidence=Evidence(nfc_span=(0, 17), raw_span=(0, 17), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='bd0162be48eb03161e5ee7fa254c2ecec218b76e4f37e1ce8d70016ee0dfc59c') is not None
+
+======================================================================
+FAIL: test_failed_delivery_does_not_commit (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_failed_delivery_does_not_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 105, in test_failed_delivery_does_not_commit
+    self.reject(missed.state, PROJECT_INTENT)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity=None, unit=None, evidence=Evidence(nfc_span=(0, 25), raw_span=(0, 25), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='3210da02a4b32c88b4968b21b0e4d4311215e810dc4fddae8ea288478d75d852') is not None
+
+======================================================================
+FAIL: test_focus_does_not_cross_session_reset_or_turn_gap (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_focus_does_not_cross_session_reset_or_turn_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 110, in test_focus_does_not_cross_session_reset_or_turn_gap
+    self.reject(state, PROJECT_INTENT)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity=None, unit=None, evidence=Evidence(nfc_span=(0, 25), raw_span=(0, 25), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='3210da02a4b32c88b4968b21b0e4d4311215e810dc4fddae8ea288478d75d852') is not None
+
+======================================================================
+FAIL: test_unrelated_desire_in_fresh_session (tests.test_task_022_r2b_project_authorization.ProjectAuthorizationTests.test_unrelated_desire_in_fresh_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 47, in test_unrelated_desire_in_fresh_session
+    self.reject(state, DESIRE)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_project_authorization.py", line 36, in reject
+    self.assertIsNone(turn.memory_proposal)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Reading(op='SET', predicate='INTENT', entity=None, unit=None, evidence=Evidence(nfc_span=(0, 20), raw_span=(0, 20), mapping='EXACT'), selector=(), pointer=False, prior=None, reason=None, reference='ACTIVE', historical=False, member='e567884ab28289a8a7cd1ff0ded6c74d28b9e6e95fce5fc6e82dcefcb317635b') is not None
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.756s
+
+FAILED (failures=10, errors=1)

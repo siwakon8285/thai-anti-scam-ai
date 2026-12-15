@@ -1,0 +1,10 @@
+{
+  "experiments/thai_pilot/__init__.py": "04ca845625886234388cee1668aba2d8191f46088e616b9545cd737cb9ff2a50",
+  "experiments/thai_pilot/model.py": "c743d8c4a1cbfc010aabf5e853fe14972bf22de682b3ae25a932656c4b3d0543",
+  "experiments/thai_pilot/planner.py": "38a0fd484b21955461239698ba1b6ce291713b7a60e201808828234d5516f51d",
+  "experiments/thai_pilot/sufficiency.py": "4bbb6e03249b4d172ba09434f4ecd35be4d7e25096e23a5160a7aeb5bda75dc6",
+  "experiments/thai_pilot/lexicon.py": "4b9a76d65b2216cd6768d2f9742a44512747e5197298986c89a718a284d02c52",
+  "experiments/thai_pilot/source_binding.py": "a5ca83afd2213aa1dc2805b5eca600f486f4d08912f74912a5421bab46922130",
+  "scripts/experiments/owner_human_evaluation_r2.py": "96bcc0d14be191009691b67946483b74ae7d356c19c21f56329a76b16d497808",
+  "experiments/thai_pilot/interactive.py": "0012cf702af828cc33c62f311003d2cd413ff9f8112f8255f1ab42e0724a7683"
+}

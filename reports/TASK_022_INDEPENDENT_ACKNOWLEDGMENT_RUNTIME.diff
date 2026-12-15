@@ -1,0 +1,254 @@
+--- before/experiments/thai_pilot/__init__.py
++++ after/experiments/thai_pilot/__init__.py
+@@ -111,7 +111,7 @@
+ 
+ def _result(text, status, lexemes=(), candidates=(), frames=(), acts=(), issues=(), unknown=(), relations=(),
+             spelling=(), selected_indices=(), *, refined_plan=False, graph_responses=False,
+-            conversation_foundation=False, clause_cache=None, origin=None, sources=None, assessment_focus=None,
++            conversation_foundation=False, acknowledge_independent=False, clause_cache=None, origin=None, sources=None, assessment_focus=None,
+             projection_owner=None):
+     valid_indices = (type(selected_indices) is tuple
+                      and all(type(index) is int and 0 <= index < len(candidates) for index in selected_indices)
+@@ -182,6 +182,7 @@
+         response = plan(text, status, offered, inspection_frames, acts, unknown, relations,
+                         spelling=any(p.decision == "COMPETING" for p in spelling), refined=refined_plan,
+                         graph_responses=graph_responses, conversation_foundation=conversation_foundation,
++                        acknowledge_independent=acknowledge_independent,
+                         repaired=any(p.decision == "ACCEPTED" for p in spelling), _selection=selection)
+     else:
+         response = Plan("ABSTAIN", "ผมยังยืนยันทางอ่านของข้อความนี้ไม่ได้ครับ")
+@@ -334,17 +335,17 @@
+ 
+ def analyze(text, *, context=None, budget=Budget(), knowledge=None, external_vocabulary=True,
+             external_semantics=True, profile=None, response_refinements=None, graph_profile=None,
+-            conversation_foundation=None, compositional=None, joint_recovery=None):
++            conversation_foundation=None, compositional=None, joint_recovery=None, acknowledge_independent=None):
+     return _analyze_request(text, context=context, budget=budget, knowledge=knowledge,
+                             external_vocabulary=external_vocabulary, external_semantics=external_semantics,
+                             profile=profile, response_refinements=response_refinements, graph_profile=graph_profile,
+                             conversation_foundation=conversation_foundation, compositional=compositional,
+-                            joint_recovery=joint_recovery)
++                            joint_recovery=joint_recovery, acknowledge_independent=acknowledge_independent)
+ 
+ 
+ def _analyze_request(text, *, turn=None, context=None, budget=Budget(), knowledge=None, external_vocabulary=True,
+                      external_semantics=True, profile=None, response_refinements=None, graph_profile=None,
+-                     conversation_foundation=None, compositional=None, joint_recovery=None):
++                     conversation_foundation=None, compositional=None, joint_recovery=None, acknowledge_independent=None):
+     if type(external_vocabulary) is not bool:
+         raise TypeError("invalid_external_vocabulary")
+     if type(external_semantics) is not bool:
+@@ -383,6 +384,10 @@
+             knowledge = grounded_knowledge(graph=profile in ("C", "E"))
+         else:
+             knowledge = semantic_knowledge() if external_semantics else pilot_knowledge()
++    if acknowledge_independent is None:
++        acknowledge_independent = joint and profile == "E" and knowledge is copula_knowledge()
++    elif type(acknowledge_independent) is not bool:
++        raise TypeError("invalid_acknowledge_independent")
+     if type(budget) is not Budget:
+         raise TypeError("invalid_budget")
+     search = NounSearch(bundled_noun_graph(), budget.max_graph_steps) if external_semantics and mode != "A" else None
+@@ -392,7 +397,7 @@
+                       theme_alternatives=external_semantics and mode in ("D", "E"),
+                       graph_responses=external_semantics and mode == "E" and response_refinements is not False,
+                       foundation=foundation, compositional=composed, joint=joint, external_vocabulary=external_vocabulary,
+-                      turn=turn)
++                      acknowledge_independent=acknowledge_independent, turn=turn)
+     if result.status == "ABSTAIN" or not result.view.nfc:
+         return result
+     if external_vocabulary:
+@@ -557,7 +562,7 @@
+ 
+ def _analyze(text, *, context, budget, knowledge, expanded_readings, refinements, refined_plan,
+              graph_search, theme_alternatives, graph_responses, foundation, compositional, joint, external_vocabulary,
+-             turn):
++             turn, acknowledge_independent=False):
+     if context is not None and type(context) is not ContextCue:
+         raise TypeError("invalid_context_cue")
+     if type(budget) is not Budget:
+@@ -571,7 +576,8 @@
+     origin = begin_analysis(source, turn, knowledge, progress=progress,
+                             noun_graph=graph_search.graph if graph_search is not None else None)
+     finish = partial(_result, refined_plan=refined_plan, graph_responses=graph_responses,
+-                     conversation_foundation=foundation, clause_cache=clause_cache, origin=origin)
++                     conversation_foundation=foundation, acknowledge_independent=acknowledge_independent,
++                     clause_cache=clause_cache, origin=origin)
+     lexemes = ()
+     spelling = ()
+     stages = []
+--- before/experiments/thai_pilot/planner.py
++++ after/experiments/thai_pilot/planner.py
+@@ -369,10 +369,10 @@
+     return "ACKNOWLEDGE_SCOPED" if frame.polarity == "NEGATIVE" else "ACKNOWLEDGE_ENTITY"
+ 
+ 
+-def _publish_assessment(view, selection, admission, verdict, admissions):
++def _assessment_grant(view, selection, admission):
+     proof, report = admission.proof, admission.report
+     if proof is None or report is None:
+-        return _assessment_abstention(admissions, verdict)
++        return None
+     owner, frame = proof.owner, proof.frame
+     invocation = owner_invocation(owner)
+     envelope = report.provenance.witness
+@@ -388,8 +388,16 @@
+             or report.C.status != "ACCEPTED" or report.C.witness.view is not view
+             or not boundary_matches
+             or report.R.dependency.status not in ("ACCEPTED", "NOT_APPLICABLE")):
++        return None
++    return PublicationGrant(owner, frame, selection.origin, proof.paths)
++
++
++def _publish_assessment(view, selection, admission, verdict, admissions):
++    if admission.proof is None or admission.report is None:
++        return _assessment_abstention(admissions, verdict)
++    if (grant := _assessment_grant(view, selection, admission)) is None:
+         return _assessment_abstention(admissions, verdict, reason="SELECTION_CHANGED")
+-    grant = PublicationGrant(owner, frame, selection.origin, proof.paths)
++    frame = grant.frame
+     reports = tuple(item.report for item in admissions if item.report is not None)
+     decision = PublicationDecision(verdict, frame, _ASSESSMENT_DEPENDENCIES, reports, Check.accepted(grant))
+     return Plan(_assessment_strategy(frame), "เข้าใจครับ " + assessment_clause(grant.frame), grant.basis,
+@@ -404,7 +412,7 @@
+     return _publish_assessment(view, selection, admission, verdict, (admission,))
+ 
+ 
+-def _plan_supported_assessments(view, selection, frames, acts, relations):
++def _plan_supported_assessments(view, selection, frames, acts, relations, *, acknowledge_independent):
+     projected = tuple(frame for frame in frames if frame.assessment is not None)
+     required = ((selection.assessment_focus,) if selection.assessment_focus is not None else tuple(
+         frame for owner in selection.owners for frame in owner.candidate.frames if frame.assessment is not None
+@@ -422,8 +430,98 @@
+     if any(not any(frame is offered for offered in projected) for frame in required):
+         return _assessment_abstention((*admissions, AssessmentAdmission("MISSING_ASSESSMENT")), "SUPPORTED")
+     if len(frames) != 1:
++        if acknowledge_independent and owner is not None:
++            candidate = owner.candidate
++            if (_period_boundary(view, selection, owner) is not None
++                    and all(len(offered) == len(owned) and all(a is b for a, b in zip(offered, owned))
++                            for offered, owned in ((frames, candidate.frames), (acts, candidate.acts),
++                                                   (relations, candidate.relations)))):
++                pairs = tuple((owner, frame) for frame in frames)
++                if reply := _acknowledge_independent(view, selection, pairs, admissions, "SUPPORTED"):
++                    return reply
+         return _assessment_abstention(admissions, "SUPPORTED", reason="UNSAFE_FRAME_COMPOSITION")
+     return _publish_assessment(view, selection, admissions[0], "SUPPORTED", admissions)
++
++
++def _period_boundary(view, selection, owner):
++    candidate = owner.candidate
++    if (selection.publication_issue(view, owner) or candidate.unknown or candidate.references
++            or len(candidate.frames) != 2 or len(candidate.acts) != 2 or len(candidate.relations) != 1):
++        return None
++    relation, = candidate.relations
++    if (relation.kind, relation.qualifier, relation.source, relation.target) != ("COORDINATION", None, 0, 1):
++        return None
++    cue = relation.evidence
++    if not any(edge.evidence is cue and edge.entry.kind == "PUNCTUATION" and edge.surface == "."
++               and edge.entry.status == "GROUNDED" and edge.transform is None
++               for edge in candidate.lexical_path):
++        return None
++    left, right = candidate.acts
++    start, end = cue.nfc_span
++    if not left.span[0] < start <= left.span[1] <= end <= right.span[0]:
++        return None
++    for frame, act in zip(candidate.frames, candidate.acts, strict=True):
++        pieces = tuple(piece for piece in frame.evidence if piece is not cue)
++        if (act.function not in ("STATE", "SHARE") or act.antecedent_turn_id is not None
++                or (frame.scope, frame.modality) != ("DIRECT", "ASSERTED") or not pieces
++                or not all(act.span[0] <= a < b <= act.span[1] for a, b in (p.nfc_span for p in pieces))):
++            return None
++    return cue
++
++
++def _acknowledge_independent(view, selection, pairs, admissions, verdict):
++    grants = []
++    for owner, frame in pairs:
++        if frame.assessment is not None:
++            admission = next((item for item in admissions if item.proof is not None
++                              and item.proof.owner is owner and item.proof.frame is frame), None)
++            if admission is None or (grant := _assessment_grant(view, selection, admission)) is None:
++                return None
++        elif (frame.predicate in ("CLASSIFY", "IDENTIFY")
++              or frame.predicate == "ATTRIBUTE" and frame.concept == "ROLE" and frame.object
++              or frame.predicate == "ACQUIRE" and frame.object and frame.quantity is not None):
++            if selection.publication_issue(view, owner) or not any(frame is item for item in owner.candidate.frames):
++                return None
++            grant = PublicationGrant(owner, frame, selection.origin, ("candidate admission", "exact frame projection"))
++        else:
++            return None
++        grants.append(grant)
++
++    clauses = []
++    for grant in grants:
++        frame = grant.frame
++        if frame.assessment is not None:
++            clauses.append(assessment_clause(frame))
++        else:
++            clause = (nominal_clause(view, frame, "เป็น") if frame.concept == "ROLE"
++                      else _reported_clause(view, frame))
++            clauses.append("ที่บอกคือ" + clause)
++    strategy = "ACKNOWLEDGE_INDEPENDENT"
++    if verdict == "AMBIGUOUS":
++        strategy = "CLARIFY_INDEPENDENT"
++        clauses.append("ส่วนที่ยังอ่านได้หลายแบบ ช่วยขยายความอีกนิดได้ไหมครับ?")
++    projection = tuple(grant.frame for grant in grants)
++    basis = tuple(dict.fromkeys(item for grant in grants for item in grant.basis))
++    witness = grants[0] if len(grants) == 1 else tuple(grants)
++    decision = PublicationDecision(verdict, projection[0] if len(projection) == 1 else projection, basis,
++                                   tuple(item.report for item in admissions), Check.accepted(witness))
++    return Plan(strategy, "เข้าใจครับ " + ". ".join(clauses), basis, _assessments=admissions, _publication=decision)
++
++
++def _plan_ambiguous_independent(view, selection, admissions):
++    first, *peers = selection.owners
++    cue = _period_boundary(view, selection, first)
++    if cue is None or any(_period_boundary(view, selection, owner) is not cue for owner in peers):
++        return None
++    shared = []
++    for index, frame in enumerate(first.candidate.frames):
++        if all(frame == peer.candidate.frames[index]
++               and all(a is b for a, b in zip(frame.evidence, peer.candidate.frames[index].evidence))
++               for peer in peers):
++            shared.append(frame)
++    if len(shared) != 1:
++        return None
++    return _acknowledge_independent(view, selection, ((first, shared[0]),), admissions, "AMBIGUOUS")
+ 
+ 
+ def _plan_independent_assessment(view, selection, readings, frames, acts, relations, unknown):
+@@ -549,7 +647,8 @@
+ 
+ 
+ def plan(view, status, candidates, frames, acts, unknown, relations=(), *, spelling=False, refined=False,
+-         graph_responses=False, conversation_foundation=False, repaired=False, _selection=None):
++         graph_responses=False, conversation_foundation=False, repaired=False, acknowledge_independent=False,
++         _selection=None):
+     if status == "ABSTAIN" or _selection is not None and search_is_incomplete(_selection.origin):
+         return Plan("ABSTAIN", "ข้อความนี้มีทางอ่านมากเกินกว่าจะสรุปได้ ลองแบ่งเป็นช่วงสั้น ๆ ได้ไหมครับ?")
+     if status == "UNSUPPORTED":
+@@ -575,7 +674,8 @@
+         return _assessment_abstention((AssessmentAdmission("CANDIDATE_NOT_ADMITTED"),))
+     if status == "SUPPORTED":
+         if _selection is not None:
+-            if response := _plan_supported_assessments(view, _selection, frames, acts, relations):
++            if response := _plan_supported_assessments(view, _selection, frames, acts, relations,
++                                                       acknowledge_independent=acknowledge_independent):
+                 return response
+         elif len(frames) == 1 and (slots := assessment_shape(frames[0])):
+             # Frozen S1 uses a neutral view for typed previews. No source authority is attached.
+@@ -631,9 +731,11 @@
+             admissions = tuple(admit_assessment(view, _selection, AssessmentProposal(
+                 owner, frame, owner.candidate.acts, owner.candidate.relations,
+             )) for owner in _selection.owners for frame in owner.candidate.frames if frame.assessment is not None)
++            if any(admission.proof is None for admission in admissions):
++                return _assessment_abstention(admissions)
++            if acknowledge_independent and (reply := _plan_ambiguous_independent(view, _selection, admissions)):
++                return reply
+             if admissions:
+-                if any(admission.proof is None for admission in admissions):
+-                    return _assessment_abstention(admissions)
+                 return Plan("CLARIFY_PHRASE", "ข้อความนี้อ่านได้หลายแบบครับ ช่วยขยายความส่วนที่กำลังประเมินได้ไหมครับ?",
+                             _assessments=admissions)
+         meanings = {frame.predicate for candidate in candidates for frame in candidate.frames}

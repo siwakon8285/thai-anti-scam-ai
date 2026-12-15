@@ -1,0 +1,43 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.r21"}
+{"type":"source","id":"R21_PRAGMATIC_RESOURCE","version":"R21","license":"Project-authored; project terms","origin":"Reviewed Thai pragmatic forms for typed Pilot constructions","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"r21.ku","canonical":"กู","kind":"PERSON","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.ku.0","lexeme":"r21.ku","status":"GROUNDED","definition":"สรรพนามบุรุษที่หนึ่งใน register หยาบหรือสนิท","concept":"SPEAKER"}
+{"type":"form","surface":"กู","sense":"r21.ku.0","register":"VULGAR"}
+{"type":"lexeme","id":"r21.mueng","canonical":"มึง","kind":"PERSON","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.mueng.0","lexeme":"r21.mueng","status":"GROUNDED","definition":"สรรพนามบุรุษที่สองใน register หยาบหรือสนิท","concept":"ADDRESSEE"}
+{"type":"form","surface":"มึง","sense":"r21.mueng.0","register":"VULGAR"}
+{"type":"lexeme","id":"r21.kae","canonical":"แก","kind":"PERSON","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.kae.0","lexeme":"r21.kae","status":"GROUNDED","definition":"ใช้เรียกคู่สนทนาในภาษากันเอง","concept":"ADDRESSEE"}
+{"type":"form","surface":"แก","sense":"r21.kae.0","register":"FAMILIAR"}
+{"type":"sense","id":"r21.kae.1","lexeme":"r21.kae","status":"GROUNDED","definition":"ใช้กล่าวถึงบุคคลอื่น","concept":"THIRD_PARTY"}
+{"type":"form","surface":"แก","sense":"r21.kae.1","register":"FAMILIAR"}
+{"type":"lexeme","id":"r21.ai","canonical":"ไอ้","kind":"ADDRESS_PREFIX","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.ai.0","lexeme":"r21.ai","status":"GROUNDED","definition":"คำนำเรียกในภาษากันเองหรือดูหมิ่นตามบริบท","concept":"MARKED_ADDRESS"}
+{"type":"form","surface":"ไอ้","sense":"r21.ai.0","register":"VULGAR"}
+{"type":"lexeme","id":"r21.nga","canonical":"โง่","kind":"EVALUATIVE","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.nga.0","lexeme":"r21.nga","status":"GROUNDED","definition":"ประเมินด้านความสามารถในทางลบ","concept":"NEGATIVE_EVALUATION"}
+{"type":"form","surface":"โง่","sense":"r21.nga.0","register":"CASUAL"}
+{"type":"lexeme","id":"r21.ba","canonical":"บ้า","kind":"EVALUATIVE","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.ba.0","lexeme":"r21.ba","status":"GROUNDED","definition":"คำประเมินหรือกล่าวผู้ถูกอ้างถึงในภาษาพูด","concept":"NEGATIVE_EVALUATION"}
+{"type":"form","surface":"บ้า","sense":"r21.ba.0","register":"CASUAL"}
+{"type":"lexeme","id":"r21.ha","canonical":"ห่า","kind":"TABOO_TERM","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.ha.0","lexeme":"r21.ha","status":"GROUNDED","definition":"คำหยาบหรือส่วนในวลีเรียก","concept":"MARKED_EXPRESSION"}
+{"type":"form","surface":"ห่า","sense":"r21.ha.0","register":"VULGAR"}
+{"type":"lexeme","id":"r21.sat","canonical":"สัส","kind":"TABOO_TERM","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.sat.0","lexeme":"r21.sat","status":"GROUNDED","definition":"รูปแปรคำหยาบในภาษาพิมพ์ ใช้ลอยหรือประกอบคำเรียก","concept":"MARKED_EXPRESSION"}
+{"type":"form","surface":"สัส","sense":"r21.sat.0","register":"VULGAR"}
+{"type":"lexeme","id":"r21.khuai","canonical":"ควย","kind":"TABOO_TERM","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.khuai.0","lexeme":"r21.khuai","status":"GROUNDED","definition":"คำหยาบซึ่งอาจเป็นคำลอย คำเรียก หรือมีความหมายตรง","concept":"MARKED_EXPRESSION"}
+{"type":"form","surface":"ควย","sense":"r21.khuai.0","register":"VULGAR"}
+{"type":"lexeme","id":"r21.literal","canonical":"ควย","kind":"NOUN","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.literal.0","lexeme":"r21.literal","status":"LEXICAL_ONLY","definition":"คำหยาบที่มีการใช้เรียกอวัยวะตามความหมายตรง"}
+{"type":"form","surface":"ควย","sense":"r21.literal.0","register":"VULGAR"}
+{"type":"lexeme","id":"r21.literalha","canonical":"ห่า","kind":"NOUN","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.literalha.0","lexeme":"r21.literalha","status":"LEXICAL_ONLY","definition":"การใช้ตามความหมายตรงเกี่ยวกับโรคระบาด"}
+{"type":"form","surface":"ห่า","sense":"r21.literalha.0","register":"UNMARKED"}
+{"type":"lexeme","id":"r21.khot","canonical":"โคตร","kind":"INTENSIFIER","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.khot.0","lexeme":"r21.khot","status":"GROUNDED","definition":"คำขยายระดับสูงในตำแหน่งหน้าคำบอกความรู้สึก","concept":"EXTREME"}
+{"type":"form","surface":"โคตร","sense":"r21.khot.0","register":"VULGAR"}
+{"type":"lexeme","id":"r21.ancestry","canonical":"โคตร","kind":"NOUN","source":"R21_PRAGMATIC_RESOURCE"}
+{"type":"sense","id":"r21.ancestry.0","lexeme":"r21.ancestry","status":"LEXICAL_ONLY","definition":"ความหมายตรงด้านสายตระกูล"}
+{"type":"form","surface":"โคตร","sense":"r21.ancestry.0","register":"UNMARKED"}

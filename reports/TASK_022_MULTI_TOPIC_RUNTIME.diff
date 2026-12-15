@@ -1,0 +1,613 @@
+--- a/experiments/thai_pilot/experimental_context.py
++++ b/experiments/thai_pilot/experimental_context.py
+@@ -15,6 +15,7 @@
+ 
+ _CAPABILITY_ACTOR = "r22-capability-actor"
+ _PRINCIPAL = "speaker"
++_SUMMARY_LIMIT = 8
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -22,6 +23,13 @@
+     key: memory.FactKey
+     revision: int
+     turn: conversation.TurnKey
++
++
++@dataclass(frozen=True, slots=True)
++class TopicMention:
++    entity: str
++    label: str = field(repr=False)
++    source: memory.Source
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -32,6 +40,7 @@
+     bound_conversation: conversation.ConversationState = field(repr=False, compare=False)
+     focus: Focus | None = field(default=None, repr=False)
+     count_mentions: tuple[Focus, ...] = field(default=(), repr=False)
++    topics: tuple[TopicMention, ...] = field(default=(), repr=False)
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -129,6 +138,55 @@
+             and frame.embedded_modality is None)
+ 
+ 
++def _project_facts(store, entity=None):
++    return tuple(fact for fact in store.facts if fact.key.predicate in memory.PROJECT_SLOTS
++                 and (entity is None or fact.key.entity == entity) and language.owned_fact(store, fact))
++
++
++def _active_project(state):
++    focus = state.focus
++    if focus is None or focus.key.predicate not in memory.PROJECT_SLOTS:
++        return None
++    return next((fact for fact in _project_facts(state.memory, focus.key.entity)
++                 if fact.key == focus.key and fact.revision == focus.revision), None)
++
++
++def _bind_project(state, reading):
++    """Resolve only reference expressions licensed by the current construction."""
++    if reading.reference is None or reading.entity is not None:
++        return reading, None, None, ()
++    active = _active_project(state)
++    reference = reading.reference
++    if reference == "UNSPECIFIED":
++        return reading, None, "UNRESOLVED", ()
++    if reference in ("ACTIVE", "RETURN") and active is not None:
++        entity, label, turn = active.key.entity, active.subject, state.focus.turn
++    elif reference == "ACTIVE":
++        return reading, None, "UNRESOLVED", ()
++    else:
++        entities = {fact.key.entity for fact in _project_facts(state.memory)}
++        version = state.memory.version
++        eligible = tuple(topic for topic in state.topics if topic.entity in entities
++                         and (topic.source.turn.session_id, topic.source.turn.generation) ==
++                         (version.session_id, version.generation))
++        if reference == "RETURN":
++            if len(eligible) != 1:
++                return (reading, None, "AMBIGUOUS" if eligible else "UNRESOLVED",
++                        tuple(topic.label for topic in eligible[:4]))
++            chosen, = eligible
++        elif reference in ("FIRST", "SECOND"):
++            if len(eligible) < 2:
++                return reading, None, "UNRESOLVED", ()
++            chosen = eligible[0 if reference == "FIRST" else 1]
++        else:
++            return reading, None, "UNRESOLVED", ()
++        entity, label, turn = chosen.entity, chosen.label, chosen.source.turn
++    value = replace(reading.value, object=label) if isinstance(reading.value, memory.SemanticValue) else reading.value
++    source = replace(reading.source, antecedent=turn) if reading.source else None
++    bound = replace(reading, entity=entity, label=label, value=value, source=source)
++    return bound, turn, None, ()
++
++
+ def _memory_decision(state, reading, key):
+     store = state.memory
+     op, predicate = reading.op, reading.predicate
+@@ -141,8 +199,16 @@
+         context_turn = state.focus.turn
+     else:
+         context_turn = None
++    if op in ("TOPIC", "SUMMARY"):
++        matching = _project_facts(store, reading.entity)
++        if not matching:
++            return "UNKNOWN", (), None, context_turn
++        if op == "SUMMARY":
++            return "SUMMARY", matching[:_SUMMARY_LIMIT], None, context_turn
++        anchor = next((fact for fact in matching if fact.key.predicate == "PROJECT"), matching[0])
++        return "TOPIC", (anchor,), None, context_turn
+     matching = language.matching_facts(store, reading)
+-    if op in ("READ", "TOPIC"):
++    if op == "READ":
+         if reading.entity is None and predicate == "ATTRIBUTE":
+             return ("AMBIGUOUS" if len(matching) > 1 else "UNRESOLVED"), (), None, None
+         if reading.entity is None and predicate == "QUANTITY":
+@@ -157,7 +223,11 @@
+         if len(matching) != 1:
+             return ("AMBIGUOUS" if matching else "UNKNOWN"), (), None, context_turn
+         fact, = matching
+-        status = "TOPIC" if op == "TOPIC" else "OPEN" if fact.epistemic == "OPEN" else "FOUND"
++        if reading.historical:
++            prior = next((item for item in store.superseded if item.origin == fact.prior_origin
++                          and item.key == fact.key and language.owned_fact(store, item)), None)
++            return ("HISTORICAL", (prior,), None, context_turn) if prior else ("UNKNOWN", (), None, context_turn)
++        status = "OPEN" if fact.epistemic == "OPEN" else "FOUND"
+         return status, matching, None, context_turn
+     if op == "SIMULATE" and not matching:
+         return "UNKNOWN", (), None, None
+@@ -168,7 +238,7 @@
+                                           matching[0].revision != state.focus.revision):
+             return "NO_CHANGE", (), None, context_turn
+     fact = matching[0] if matching else None
+-    fact_key = fact.key if fact else memory.FactKey(store.principal, reading.entity, predicate)
++    fact_key = fact.key if fact else memory.FactKey(store.principal, reading.entity, predicate, reading.member)
+     command = memory.Command(key, op, fact_key, reading.value,
+                              mode="HYPOTHETICAL" if op == "SIMULATE" else "ASSERTED",
+                              prior_revision=fact.revision if fact and op in ("CORRECT", "SIMULATE") else None,
+@@ -176,16 +246,42 @@
+                              evidence=reading.source, subject=reading.label)
+     proposal = memory.prepare(store, command)
+     used = matching if proposal.preview.status == "SIMULATED" else ()
++    if (proposal.preview.status == "NO_CHANGE" and op == "SET" and fact is not None
++            and reading.source.construction.startswith("DISCOURSE_") and fact.value == reading.value):
++        if predicate == "PROJECT":
++            return "TOPIC", (fact,), None, context_turn
++        used = (fact,)
+     return proposal.preview.status, used, proposal, context_turn
+ 
+ 
+ def _next_session(state, published, store, reading, status, key, facts):
+-    next_state = _snapshot(published.state, store)
++    next_state = replace(_snapshot(published.state, store), topics=state.topics)
+     if reading is None or published.status != "PUBLISHED":
+         return next_state
+     if status in ("FOUND", "OPEN", "TOPIC"):
+         fact, = facts
+         next_state = replace(next_state, focus=Focus(fact.key, fact.revision, key))
++    if status in ("SUMMARY", "HISTORICAL"):
++        # A historical answer cannot turn a superseded fact into the active focus.
++        selected = facts[0]
++        active = next(fact for fact in store.facts if fact.key == selected.key)
++        next_state = replace(next_state, focus=Focus(active.key, active.revision, key))
++    if status == "NO_CHANGE" and facts and reading.predicate in memory.PROJECT_SLOTS:
++        fact, = facts
++        next_state = replace(next_state, focus=Focus(fact.key, fact.revision, key))
++    if status == "UNKNOWN" and reading.entity and reading.predicate in memory.PROJECT_SLOTS:
++        if anchors := _project_facts(store, reading.entity):
++            anchor = anchors[0]
++            next_state = replace(next_state, focus=Focus(anchor.key, anchor.revision, key))
++    if status == "WRITE" and reading.predicate in memory.PROJECT_SLOTS:
++        fact = next(fact for fact in store.facts if fact.origin is key)
++        if all(topic.entity != fact.key.entity for topic in state.topics):
++            mention = TopicMention(fact.key.entity, fact.subject, fact.evidence)
++            next_state = replace(next_state, topics=(*state.topics, mention)[-store.max_facts:])
++        if fact.epistemic == "DISCOURSE" or reading.op == "CORRECT":
++            next_state = replace(next_state, focus=Focus(fact.key, fact.revision, key))
++    if status == "CONFLICT" and (active := _active_project(state)) and active.key.entity == reading.entity:
++        next_state = replace(next_state, focus=state.focus)
+     if reading.predicate == "QUANTITY" and status in ("WRITE", "FOUND", "SIMULATED"):
+         fact = facts[0] if facts else next(item for item in store.facts if item.origin is key)
+         focus = Focus(fact.key, fact.revision, key)
+@@ -222,20 +318,30 @@
+         response = initial.plan
+         provenance = ("PILOT_PLAN",)
+         pending = None
++        topic_binding = None
+         marker, origin = _published_pending(live, projected)
+         if initial.status != "ABSTAIN":
+             reading = language.read(initial, knowledge, key, _analyze_request)
+             if reading is None:
+-                reading = language.from_pending(marker, initial.view, knowledge)
++                reading = language.from_pending(marker, initial.view, knowledge, key)
++                if (reading is not None and reading.predicate in memory.PROJECT_SLOTS
++                        and not _project_facts(state.memory, reading.entity)):
++                    reading = None
+                 if reading is not None:
+                     used_origin = origin
+         if reading is not None:
+             provenance = ("MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN")
+-            memory_status, retrieved, decision, binding = _memory_decision(state, reading, key)
++            reading, topic_binding, unresolved, choices = _bind_project(state, reading)
++            if unresolved:
++                memory_status, decision, binding = unresolved, None, None
++            else:
++                memory_status, retrieved, decision, binding = _memory_decision(state, reading, key)
++            binding = topic_binding or binding
+             if binding is not None:
+                 used_origin = binding.turn_id
+             memory_plan, pending = plan_memory(reading, memory_status, retrieved,
+-                                               decision.preview.value if decision else None, used_origin)
++                                               decision.preview.value if decision else None, used_origin,
++                                               choices=choices)
+             reply, strategy = memory_plan.text, memory_plan.strategy
+             if memory_status == "WRITE":
+                 memory_proposal = decision
+@@ -262,7 +368,8 @@
+                 reply += " อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?"
+         if used_origin:
+             provenance += ("CONTEXT_RESOLUTION",)
+-            initial = replace(initial, recovery=(*initial.recovery, SearchStage("CONTEXT", "PUBLISHED_PENDING", 1, 1)))
++            reason = "TOPIC_" + reading.reference if topic_binding else "PUBLISHED_PENDING"
++            initial = replace(initial, recovery=(*initial.recovery, SearchStage("CONTEXT", reason, 1, 1)))
+         proposal = _checked_reply(proposal, reply, strategy, pending)
+     accepted = conversation.accept_turn(live, proposal, key=key)
+     if accepted.ticket is None:
+--- a/experiments/thai_pilot/memory_language.py
++++ b/experiments/thai_pilot/memory_language.py
+@@ -21,13 +21,39 @@
+ _AMOUNT = r"(?P<amount>[0-9๐-๙]{1,10})"
+ _COLOR = rf"(?P<color>{'|'.join(_COLORS)})"
+ _REMEMBER = re.compile(r"(?P<cue>จำไว้ว่า|(?:ฉัน|ผม|ดิฉัน)ฝากจำว่า)\s*(?P<body>.+)")
+-_PROJECT_SLOTS = {"เป้าหมาย": "GOAL", "ข้อสรุป": "DECISION", "คำถาม": "QUESTION"}
++_PROJECT_SLOTS = {"เป้าหมาย": "GOAL", "ข้อสรุป": "DECISION", "คำถาม": "QUESTION",
++                  "แผน": "PROJECT_PLAN", "เหตุการณ์": "PROJECT_EVENT", "ความเห็น": "OPINION",
++                  "วิธีทำ": "METHOD"}
++_PROJECT_MODALITY = {"QUESTION": "OPEN", "PROJECT_PLAN": "INTENDED", "INTENT": "DESIRED", "OPINION": "OPINED"}
+ _UNBOUND_PROJECT = frozenset(("นี้", "นั้น", "เดิม", "อื่น", "เดียวกัน", "ที่ว่า"))
+ _UNASSERTED_DETAIL = re.compile(r"^(?:ถ้า|อาจ|บางที|คงจะ|น่าจะ|ยังไม่แน่ใจ)|(?:ใช่ไหม|หรือเปล่า|หรือไม่)$")
+-_PROJECT_KIND = r"(?:โครงการ|โปรเจกต์)"
++_PROJECT_KIND = r"(?:โครงการ|โปรเจกต์|โปรเจ็กต์|โปรเจค)"
+ _PROJECT_NAME = r"(?P<project>[ก-๙a-zA-Z0-9 ]{1,40}?)"
+-_PROJECT = rf"(?P<slot>{'|'.join(_PROJECT_SLOTS)})\s*{_PROJECT_KIND}\s*{_PROJECT_NAME}"
++_SLOT = rf"(?P<slot>{'|'.join(_PROJECT_SLOTS)})"
++_PROJECT = rf"{_SLOT}\s*{_PROJECT_KIND}\s*{_PROJECT_NAME}"
+ _DETAIL = r"(?P<detail>[ก-๙a-zA-Z0-9 ]{1,80})"
++_PROJECT_INTRO = re.compile(
++    rf"{_SELF}\s*(?P<cue>กำลังทำ|ทำอยู่เรื่อง)\s*(?:{_PROJECT_KIND}\s*{_PROJECT_NAME}|\s+(?P<title>[A-Za-z][ก-๙a-zA-Z0-9 ]{{1,39}}))")
++_REFERENCE = rf"(?P<ref>{_PROJECT_KIND}แรก|{_PROJECT_KIND}ที่สอง|ตัวแรก|ตัวที่สอง|{_PROJECT_KIND}นั้น|เรื่องนั้น|อันนั้น|มัน)"
++_PROJECT_SLOT_QUERY = re.compile(rf"{_REFERENCE}\s*มี\s*{_SLOT}\s*อะไร[?]?")
++_PROJECT_SLOT_FOLLOWUP = re.compile(rf"แล้ว\s*{_SLOT}\s*ล่ะ[?]?")
++_PROJECT_HISTORY = re.compile(rf"{_SLOT}\s*(?:ของเดิม\s*)?ก่อนแก้\s*(?:คือ)?อะไร[?]?")
++_PROJECT_SUMMARY = re.compile(rf"สรุป\s*สิ่งที่บอกไป(?:\s*เกี่ยวกับ\s*{_PROJECT_KIND}\s*{_PROJECT_NAME})?[?]?")
++_PROJECT_RETURN = re.compile(r"กลับมา\s*(?:เรื่องเดิม|เรื่องที่คุยกัน)[?]?")
++_PROJECT_METHOD_QUERY = re.compile(rf"(?:{_REFERENCE}\s*|แล้ว\s*)?ใช้\s*อะไร[?]?")
++_PROJECT_IMPLICIT_QUERY = re.compile(rf"{_SLOT}\s*(?:คือ)?อะไร[?]?")
++_PROJECT_PLAN_QUERY = re.compile(r"แผนที่(?:เรา)?คุยกัน(?:คืออะไร|ล่ะ)[?]?")
++_PROJECT_UNSPECIFIED = re.compile(r"แล้ว\s*(?:อันนี้|เรื่องนี้)\s*ล่ะ[?]?")
++_PROJECT_DETAIL = tuple((op, predicate, re.compile(pattern)) for op, predicate, pattern in (
++    ("SET", None, rf"(?:{_SELF}\s*)?{_SLOT}\s*คือ\s*{_DETAIL}"),
++    ("CORRECT", None, rf"(?:{_SELF}\s*)?(?P<cue>เปลี่ยน|แก้)\s*{_SLOT}\s*เป็น\s*{_DETAIL}"),
++    ("SET", "METHOD", rf"(?:{_SELF}\s*)?(?P<cue>ใช้)\s*(?P<detail>[a-zA-Z0-9ก-๙]+(?:\s+\d+)?)"),
++    ("SET", "INTENT", rf"(?:{_SELF}\s*)?(?P<cue>อยากให้)\s*(?:มัน\s*)?(?P<detail>[ก-๙a-zA-Z0-9 ]{{1,80}}?)(?:\s*ด้วย)?"),
++    ("SET", "OPINION", rf"(?:{_SELF}\s*)?(?P<cue>คิดว่า)\s*{_DETAIL}"),
++))
++_DETAIL_QUESTION_OR_CHOICE = re.compile(r"หรือ|\sแต่\s|(?:ไหม|มั้ย|อะไร|ใคร|ที่ไหน|เมื่อไหร่)(?:นะ|ดี)?$")
++_METHOD_WITHOUT_OBJECT = frozenset(("ได้", "ไม่ได้", "อยู่", "ได้แล้ว", "ไปแล้ว", "อันนั้น", "มัน", "ตัวเดิม"))
++_FUTURE_EVENT = re.compile(r"^(?:จะ|กำลังจะ|ตั้งใจจะ|พรุ่งนี้|วันหน้า)")
+ _PATTERNS = tuple((op, predicate, re.compile(pattern)) for op, predicate, pattern in (
+     ("SET", "QUANTITY", rf"(?P<cue>จำไว้ว่า)\s*{_SELF}มี\s*{_NOUN}\s*{_AMOUNT}\s*{_UNIT}"),
+     ("SET", "ATTRIBUTE", rf"(?P<cue>จำไว้ว่า)\s*{_NOUN}\s*ของ{_SELF}\s*สี{_COLOR}"),
+@@ -46,8 +72,8 @@
+ _PROJECT_CORRECT = re.compile(rf"(?P<cue>แก้)\s*{_PROJECT}\s*เป็น\s*{_DETAIL}")
+ _PROJECT_READ = re.compile(rf"{_PROJECT}\s*ที่(?:ฉัน)?ฝากจำไว้คืออะไร[?]?")
+ _PROJECT_OWNED_READ = re.compile(rf"{_PROJECT_NAME}\s*มี(?P<slot>เป้าหมาย)อะไรที่(?:ฉัน|ผม|ดิฉัน)บอกไว้[?]?")
+-_PROJECT_TOPIC = re.compile(rf"(?:แล้ว|กลับมาเรื่อง)\s*{_PROJECT_KIND}\s*{_PROJECT_NAME}(?:ล่ะ)?[?]?")
+-_PROJECT_POINTER = re.compile(rf"(?:{_PROJECT_KIND}นั้นมี(?P<slot>เป้าหมาย)อะไร|แล้วเป้าหมายล่ะ)[?]?")
++_PROJECT_TOPIC = re.compile(
++    rf"(?:แล้ว\s*{_PROJECT_KIND}|กลับมา\s*เรื่อง(?:\s*{_PROJECT_KIND})?)\s*{_PROJECT_NAME}(?:ล่ะ)?[?]?")
+ _PLAN_READ = re.compile(r"แผน(?P<verb>[^\s]+?)ที่(?:ฉัน)?ฝากจำไว้คืออะไร[?]?")
+ _EVENT_READ = re.compile(r"เรื่องที่ฝากจำไว้[ ,]*(?P<body>[^\s].*?)\??")
+ _SELF_READ = re.compile(rf"{_SELF}ฝากจำว่า(?:(?:ฉัน|ผม|ดิฉัน)เป็น(?P<role>อะไร)|(?P<negative>ไม่)?ชอบอะไร)(?:นะ)?[?]?")
+@@ -68,10 +94,17 @@
+     pointer: bool = False
+     prior: memory.Quantity | None = None
+     reason: str | None = None
++    reference: str | None = None
++    historical: bool = False
++    member: str | None = None
+ 
+ 
+ def _identity(*parts):
+     return sha256("\0".join(parts).encode()).hexdigest()
++
++
++def _label(text):
++    return " ".join(text.split())
+ 
+ 
+ def entity_id(noun, knowledge):
+@@ -213,27 +246,77 @@
+     return Reading("SET", predicate, _identity(*identity), None, value, view.span(*match.span()), source)
+ 
+ 
++def _project_command(view, knowledge, key, match, op, predicate, *, contextual=False, reference=None,
++                     historical=False):
++    fields = match.groupdict()
++    project = _label(fields.get("project") or fields.get("title") or "")
++    if project in _UNBOUND_PROJECT:
++        return None
++    detail = project if predicate == "PROJECT" and op == "SET" else _label(fields.get("detail") or "")
++    if op in ("SET", "CORRECT"):
++        if predicate == "METHOD" and detail in _METHOD_WITHOUT_OBJECT:
++            return None
++        if predicate == "PROJECT_EVENT" and _FUTURE_EVENT.match(detail):
++            return None
++        if (not detail or predicate != "QUESTION" and
++                (_UNASSERTED_DETAIL.search(detail) or _DETAIL_QUESTION_OR_CHOICE.search(detail))):
++            return None
++    value = None
++    if detail:
++        value = memory.SemanticValue(detail, "SPEAKER", predicate, project or None,
++                                     modality=_PROJECT_MODALITY.get(predicate, "ASSERTED"))
++    construction = f"{op}_{predicate}"
++    if contextual:
++        construction = "DISCOURSE_" + construction
++    source = _source(view, knowledge, key, construction,
++                     (match.span(), *(match.span(name) for name, label in fields.items() if label)))
++    member = _identity(detail) if predicate == "INTENT" and detail else None
++    return Reading(op, predicate, _identity(project) if project else None, None, value, view.span(*match.span()),
++                   source, project or None, reference=reference, historical=historical, member=member)
++
++
++def _reference(match):
++    mention = match.groupdict().get("ref") or ""
++    if mention.endswith("แรก"):
++        return "FIRST"
++    if mention.endswith("ที่สอง"):
++        return "SECOND"
++    return "ACTIVE"
++
++
++def _project_continuation(view, knowledge, key):
++    text = view.nfc
++    if match := _PROJECT_INTRO.fullmatch(text):
++        return _project_command(view, knowledge, key, match, "SET", "PROJECT", contextual=True)
++    if match := _PROJECT_SUMMARY.fullmatch(text):
++        return _project_command(view, knowledge, key, match, "SUMMARY", "PROJECT", reference="ACTIVE")
++    if match := _PROJECT_UNSPECIFIED.fullmatch(text):
++        return _project_command(view, knowledge, key, match, "READ", "PROJECT", reference="UNSPECIFIED")
++    for pattern, default in ((_PROJECT_SLOT_QUERY, None), (_PROJECT_SLOT_FOLLOWUP, None),
++                             (_PROJECT_IMPLICIT_QUERY, None), (_PROJECT_HISTORY, None),
++                             (_PROJECT_METHOD_QUERY, "METHOD"), (_PROJECT_PLAN_QUERY, "PROJECT_PLAN")):
++        if match := pattern.fullmatch(text):
++            predicate = default or _PROJECT_SLOTS[match["slot"]]
++            return _project_command(view, knowledge, key, match, "READ", predicate, reference=_reference(match),
++                                    historical=pattern is _PROJECT_HISTORY)
++    for op, default, pattern in _PROJECT_DETAIL:
++        if match := pattern.fullmatch(text):
++            predicate = default or _PROJECT_SLOTS[match["slot"]]
++            return _project_command(view, knowledge, key, match, op, predicate, contextual=True,
++                                    reference="ACTIVE")
++    return None
++
++
+ def _semantic_reading(analysis, knowledge, key, analyze):
+     view = analysis.view
+     raw = view.nfc
++    if match := _PROJECT_RETURN.fullmatch(raw):
++        return _project_command(view, knowledge, key, match, "TOPIC", "PROJECT", reference="RETURN")
+     for op, pattern in (("SET", _PROJECT_WRITE), ("SET", _PROJECT_HAVE_GOAL), ("CORRECT", _PROJECT_CORRECT),
+                         ("READ", _PROJECT_READ), ("READ", _PROJECT_OWNED_READ), ("TOPIC", _PROJECT_TOPIC)):
+         if match := pattern.fullmatch(raw):
+-            project = match["project"].strip()
+-            predicate = _PROJECT_SLOTS[match.groupdict().get("slot", "เป้าหมาย")]
+-            detail = match.groupdict().get("detail", "").strip()
+-            if not project or project in _UNBOUND_PROJECT:
+-                return None
+-            if op in ("SET", "CORRECT") and (not detail or
+-                                             predicate != "QUESTION" and _UNASSERTED_DETAIL.search(detail)):
+-                return None
+-            value = memory.SemanticValue(detail, "SPEAKER", predicate, project,
+-                                         modality="OPEN" if predicate == "QUESTION" else "ASSERTED") if detail else None
+-            source = _source(view, knowledge, key, op + "_" + predicate,
+-                             (match.span(name) for name in match.groupdict()))
+-            return Reading(op, predicate, _identity(project), None, value, view.span(*match.span()), source, project)
+-    if match := _PROJECT_POINTER.fullmatch(raw):
+-        return Reading("READ", "GOAL", None, None, None, view.span(*match.span()), pointer=True)
++            predicate = "PROJECT" if op == "TOPIC" else _PROJECT_SLOTS[match.groupdict().get("slot", "เป้าหมาย")]
++            return _project_command(view, knowledge, key, match, op, predicate)
+     if match := _SELF_READ.fullmatch(raw):
+         predicate = "ROLE" if match["role"] else "PREFERENCE"
+         selector = () if match["role"] else (("polarity", "NEGATIVE" if match["negative"] else "POSITIVE"),)
+@@ -255,7 +338,7 @@
+                                    selector=(("concept", frame.concept), ("temporal_label", anchor)))
+     if match := _REMEMBER.fullmatch(raw):
+         return _frame_write(analysis, knowledge, key, match, analyze)
+-    return None
++    return _project_continuation(view, knowledge, key)
+ 
+ 
+ def read(analysis, knowledge, key, analyze):
+@@ -272,7 +355,15 @@
+     return "r22-memory-" + (reading.unit if reading.predicate == "QUANTITY" else "attribute")
+ 
+ 
+-def from_pending(tag, view, knowledge):
++def from_pending(tag, view, knowledge, key):
++    if tag and tag.startswith("pilot-topic-"):
++        _, _, op, predicate, selection = tag.split("-", 4)
++        project = _label(view.nfc)
++        if (op in ("TOPIC", "READ", "SUMMARY") and predicate in memory.PROJECT_SLOTS
++                and project not in _UNBOUND_PROJECT and re.fullmatch(r"[ก-๙a-zA-Z0-9 ]{1,40}", project)):
++            source = _source(view, knowledge, key, "PENDING_PROJECT", ((0, len(view.nfc)),))
++            return Reading(op, predicate, _identity(project), None, None, view.span(0, len(view.nfc)),
++                           source, project, historical=selection == "PAST")
+     prefix = "r22-memory-"
+     if not tag or not tag.startswith(prefix):
+         return None
+@@ -288,11 +379,15 @@
+ 
+ def matching_facts(store, reading):
+     keys = set(memory.resolve(store, owner=store.principal, predicate=reading.predicate, entity=reading.entity))
+-    session = store.version.session_id, store.version.generation
+-    return tuple(fact for fact in store.facts if fact.key in keys and fact.evidence is not None
+-                 and fact.evidence.turn == fact.origin and (fact.origin.session_id, fact.origin.generation) == session
++    return tuple(fact for fact in store.facts if fact.key in keys and owned_fact(store, fact)
++                 and (reading.member is None or fact.key.member == reading.member)
+                  and (reading.unit is None or type(fact.value) is memory.Quantity and fact.value.unit == reading.unit)
+                  and all(getattr(fact.value, role, None) == value for role, value in reading.selector))
++
++
++def owned_fact(store, fact):
++    return (fact.key.owner == store.principal and fact.evidence is not None and fact.evidence.turn == fact.origin
++            and (fact.origin.session_id, fact.origin.generation) == (store.version.session_id, store.version.generation))
+ 
+ 
+ def value_text(value):
+--- a/experiments/thai_pilot/planner.py
++++ b/experiments/thai_pilot/planner.py
+@@ -1089,9 +1089,28 @@
+                 ("actor", "time", "aspect", "polarity", "modality", "degree", "quantity", "relations", *temporal_paths))
+ 
+ 
+-def plan_memory(reading, status, facts, computed_value, antecedent):
++_PROJECT_LABELS = {"PROJECT_PLAN": "แผน", "PROJECT_EVENT": "เหตุการณ์", "METHOD": "วิธีทำ",
++                   "GOAL": "เป้าหมาย", "OPINION": "ความเห็น", "DECISION": "ข้อสรุป", "QUESTION": "คำถาม"}
++
++
++def _project_summary(reading, facts):
++    prefixes = {"GOAL": "เป้าหมายคือ", "DECISION": "ข้อสรุปคือ", "QUESTION": "คำถามที่ยังเปิดคือ",
++                "METHOD": "ใช้ ", "INTENT": "อยากให้", "OPINION": "มองว่า",
++                "PROJECT_PLAN": "วางแผนไว้ว่า", "PROJECT_EVENT": "เล่าว่า"}
++    grouped = {}
++    for fact in facts:
++        if fact.key.predicate in prefixes:
++            grouped.setdefault(fact.key.predicate, []).append(fact.value.label)
++    clauses = [prefixes[predicate] + " และ".join(labels) for predicate, labels in grouped.items()]
++    if not clauses:
++        return f"คุณบอกว่ากำลังทำโครงการ{reading.label}ครับ ยังไม่ได้เล่ารายละเอียดเพิ่ม"
++    return f"โครงการ {reading.label} คุณบอกว่า" + " และ".join(clauses) + "ครับ"
++
++
++def plan_memory(reading, status, facts, computed_value, antecedent, *, choices=()):
+     """Plan from a checked binding or admission outcome, without access to the Store."""
+     from .memory_language import pending_tag, value_text
++    from .structured_memory import PROJECT_SLOTS
+ 
+     op, predicate = reading.op, reading.predicate
+     basis = (status, f"{op}:{predicate}",
+@@ -1100,11 +1119,39 @@
+         basis += (reading.reason,)
+     if antecedent:
+         basis += ("antecedent:" + antecedent,)
++        if reading.reference:
++            basis += ("reference:" + reading.reference,)
+     source = facts[0].origin.turn_id if len(facts) == 1 else None
+ 
+     if status == "TOPIC":
+-        text = f"ได้ครับ อยากคุยเรื่องไหนของโครงการ{reading.label}ต่อครับ?"
++        text = f"กลับมาเรื่อง{reading.label}แล้ว อยากคุยส่วนไหนต่อครับ?"
+         return Plan("MEMORY_TOPIC", text, basis, answer_source=source), None
++    if status == "SUMMARY":
++        return Plan("MEMORY_SUMMARY", _project_summary(reading, facts), basis), None
++    if status == "HISTORICAL":
++        slot = _PROJECT_LABELS[predicate]
++        text = f"{slot}ก่อนแก้คือ{value_text(facts[0].value)}ครับ"
++        return Plan("MEMORY_HISTORY", text, basis, answer_source=source), None
++    if predicate in PROJECT_SLOTS and status in ("UNRESOLVED", "AMBIGUOUS"):
++        tag = None
++        if reading.reference == "UNSPECIFIED":
++            text = "อยากถามต่อเรื่องไหนหรือส่วนไหนครับ?"
++        elif choices:
++            text = "หมายถึงโครงการ" + " หรือ ".join(choices) + "ครับ?"
++        else:
++            text = "หมายถึงโครงการไหนครับ?"
++        if op in ("READ", "TOPIC", "SUMMARY") and reading.reference != "UNSPECIFIED":
++            tag = f"pilot-topic-{op}-{predicate}-{'PAST' if reading.historical else 'ACTIVE'}"
++        return Plan("CLARIFY_MEMORY_REFERENT", text, basis), tag
++    if predicate in PROJECT_SLOTS and status == "UNKNOWN":
++        if reading.historical:
++            text = "ยังไม่มีรายละเอียดก่อนแก้ที่เรียกดูได้ครับ"
++        elif op in ("TOPIC", "SUMMARY"):
++            text = f"ในแชตนี้ยังไม่มีข้อมูลโครงการ{reading.label}ครับ"
++        else:
++            slot = _PROJECT_LABELS.get(predicate, "เรื่องนี้")
++            text = f"คุณยังไม่ได้บอก{slot}ของโครงการนี้ครับ"
++        return Plan("MEMORY_READ", text, basis), None
+     if op in ("READ", "TOPIC"):
+         if status in ("UNRESOLVED", "AMBIGUOUS"):
+             if predicate in ("QUANTITY", "ATTRIBUTE"):
+@@ -1133,6 +1180,10 @@
+             text = f"คุณบอกไว้ว่า{modal}{text}{value.temporal_label or ''}ครับ"
+         elif predicate in ("PREFERENCE", "ROLE"):
+             text = "คุณบอกไว้ว่า" + text + "ครับ"
++        elif predicate == "PROJECT_EVENT":
++            text = "คุณเล่าไว้ว่า" + text + "ครับ"
++        elif predicate in _PROJECT_LABELS:
++            text = f"{_PROJECT_LABELS[predicate]}ที่บอกไว้คือ{text}ครับ"
+         else:
+             text = f"ที่ฝากให้จำไว้คือ {text}ครับ"
+         return Plan("MEMORY_READ", text, basis, answer_availability=status, answer_source=source), None
+@@ -1141,8 +1192,18 @@
+                 if status == "SIMULATED" else "ไม่มีจำนวนที่ใช้คำนวณให้ได้ครับ")
+         return Plan("MEMORY_SIMULATE", text, basis, answer_source=source), None
+     if status == "WRITE":
+-        text = ("แก้เป็น " + value_text(reading.value) + "แล้วครับ" if op == "CORRECT"
+-                else "จำไว้ให้แล้วครับ")
++        if op == "CORRECT" and predicate in _PROJECT_LABELS:
++            text = f"แก้{_PROJECT_LABELS[predicate]}เป็น{value_text(reading.value)}แล้วครับ"
++        elif op == "CORRECT":
++            text = "แก้เป็น " + value_text(reading.value) + "แล้วครับ"
++        elif reading.source and reading.source.construction.startswith("DISCOURSE_"):
++            if predicate == "PROJECT":
++                text = f"คุยเรื่อง {reading.label} ต่อได้เลยครับ"
++            else:
++                lead = {"METHOD": "ใช้ ", "INTENT": "อยากให้", "OPINION": "คุณมองว่า"}.get(predicate, "")
++                text = f"เข้าใจครับ {lead}{value_text(reading.value)}"
++        else:
++            text = "จำไว้ให้แล้วครับ"
+     elif status == "INVALID_CLAIM":
+         text = ("ลักษณนามนี้ใช้กับสิ่งที่ระบุไม่ได้ครับ ใช้ลักษณนามอะไรดีครับ?"
+                 if reading.reason == "CLASSIFIER_COMPATIBILITY" else "ขอข้อมูลที่จะให้จำอีกครั้งได้ไหมครับ?")
+--- a/experiments/thai_pilot/structured_memory.py
++++ b/experiments/thai_pilot/structured_memory.py
+@@ -9,8 +9,9 @@
+ 
+ from .orthography import Evidence
+ 
+-_KEYS = frozenset(("QUANTITY", "POSSESSION", "ATTRIBUTE", "RELATION", "PREFERENCE", "EVENT", "PLAN",
+-                   "ROLE", "GOAL", "DECISION", "QUESTION"))
++PROJECT_SLOTS = frozenset(("PROJECT", "GOAL", "DECISION", "QUESTION", "METHOD", "INTENT",
++                           "OPINION", "PROJECT_PLAN", "PROJECT_EVENT"))
++_KEYS = PROJECT_SLOTS | {"QUANTITY", "POSSESSION", "ATTRIBUTE", "RELATION", "PREFERENCE", "EVENT", "PLAN", "ROLE"}
+ _MUTATIONS = frozenset(("INCREASE", "DECREASE", "CORRECT", "CONFIRM", "RETRACT"))
+ _COUNT_OPERATIONS = frozenset(("INCREASE", "DECREASE"))
+ _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,63}")
+@@ -31,9 +32,11 @@
+     owner: str
+     entity: str
+     predicate: str
++    member: str | None = None
+ 
+     def __post_init__(self):
+-        if not _identifier(self.owner) or not _identifier(self.entity) or self.predicate not in _KEYS:
++        if (not _identifier(self.owner) or not _identifier(self.entity) or self.predicate not in _KEYS
++                or self.member is not None and (self.predicate != "INTENT" or not _identifier(self.member))):
+             raise ValueError("invalid_fact_key")
+ 
+ 
+@@ -68,6 +71,7 @@
+     construction: str
+     spans: tuple[Evidence, ...]
+     lexical_ids: tuple[str, ...] = ()
++    antecedent: TurnKey | None = None
+ 
+ 
+ type Value = Quantity | SemanticValue | str
+@@ -165,7 +169,7 @@
+         return (_label(value.label) and value.actor == "SPEAKER" and _label(value.concept)
+                 and (value.object is None or _label(value.object))
+                 and value.polarity in ("POSITIVE", "NEGATIVE")
+-                and value.modality in ("ASSERTED", "PREFERRED", "INTENDED", "OPEN"))
++                and value.modality in ("ASSERTED", "PREFERRED", "INTENDED", "OPEN", "DESIRED", "OPINED"))
+     return _label(value)
+ 
+ 
+@@ -175,6 +179,8 @@
+     if value is not None:
+         if type(value) is SemanticValue and value.modality == "OPEN":
+             epistemic = "OPEN"
++        elif command.evidence is not None and command.evidence.construction.startswith("DISCOURSE_"):
++            epistemic = "DISCOURSE"
+         temporal = command.temporal if command.temporal is not None else previous.temporal if previous else None
+         subject = command.subject or (previous.subject if previous else None)
+         facts = (*facts, Fact(command.key, value, command.turn, revision, temporal, epistemic,
+@@ -201,6 +207,10 @@
+     if (command.key.owner != state.principal or command.subject is not None and not _label(command.subject)
+             or command.evidence is not None and command.evidence.turn != command.turn):
+         return Outcome("NO_CHANGE", state)
++    if command.evidence is not None and (antecedent := command.evidence.antecedent) is not None:
++        if ((antecedent.session_id, antecedent.generation) != (command.turn.session_id, command.turn.generation)
++                or antecedent.attempt >= command.turn.attempt):
++            return Outcome("NO_CHANGE", state)
+     previous = next((fact for fact in state.facts if fact.key == command.key), None)
+     if command.op == "READ":
+         return Outcome("FOUND", state, previous.value) if previous else Outcome("UNKNOWN", state)
+--- a/scripts/experiments/owner_human_evaluation_r2.py
++++ b/scripts/experiments/owner_human_evaluation_r2.py
+@@ -211,6 +211,13 @@
+                        MEMORY={"op": EMPTY if turn.memory_proposal is None else turn.memory_proposal.op,
+                                "status": turn.memory_status, "validation": turn.memory_validation},
+                        RESOLVED_FRAMES=_pilot_frames(turn.resolved_frames))
++            if turn.memory_plan is not None:
++                row["MEMORY"]["basis"] = turn.memory_plan.basis
++                row["MEMORY"]["sources"] = [
++                    {"slot": fact.key.predicate, "source_turn": fact.origin.turn_id,
++                     "revision": fact.revision, "status": fact.epistemic}
++                    for fact in turn.retrieved
++                ]
+             _pilot_result(row, turn.analysis)
+             return
+ 

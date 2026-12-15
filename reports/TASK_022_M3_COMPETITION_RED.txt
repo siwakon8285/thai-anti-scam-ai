@@ -1,0 +1,25 @@
+test_competing_place_senses_keep_distinct_frames (tests.test_task_022_m3_everyday.EverydayConversationTests.test_competing_place_senses_keep_distinct_frames) ... ERROR
+test_path_limit_cannot_authorize_well_wish (tests.test_task_022_m3_everyday.EverydayConversationTests.test_path_limit_cannot_authorize_well_wish) ... ok
+
+======================================================================
+ERROR: test_competing_place_senses_keep_distinct_frames (tests.test_task_022_m3_everyday.EverydayConversationTests.test_competing_place_senses_keep_distinct_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 166, in test_competing_place_senses_keep_distinct_frames
+    knowledge = everyday_knowledge(read_resource(StringIO(data)))
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/experiments/thai_pilot/knowledge_r17.py", line 170, in everyday_knowledge
+    return attach_project_graph(_build_snapshot(resources))
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/experiments/thai_pilot/knowledge.py", line 523, in _build_snapshot
+    entries = _bindings(resources, base)
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/experiments/thai_pilot/knowledge.py", line 374, in _bindings
+    _unique(word_keys, (word.canonical, word.kind), word.id, "conflicting_lexeme")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/experiments/thai_pilot/knowledge.py", line 267, in _unique
+    raise ValueError(reason)
+ValueError: conflicting_lexeme
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.440s
+
+FAILED (errors=1)

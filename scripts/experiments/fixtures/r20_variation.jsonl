@@ -1,0 +1,15 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"experiment.r20"}
+{"type":"source","id":"R20_LOCAL_EXPERIMENT","version":"R20","license":"Project-authored; project terms","origin":"Public colloquial particle transfer and synthetic ambiguity controls","review":"SYNTHETIC"}
+{"type":"form","surface":"ค๊าบ","sense":"s.081","register":"CASUAL","variant":"POLITENESS_VARIANT","source":"R20_LOCAL_EXPERIMENT"}
+{"type":"lexeme","id":"r20.local.a","canonical":"ชาแทว","kind":"NOUN","source":"R20_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"r20.local.a.sense","lexeme":"r20.local.a","status":"GROUNDED","concept":"น้ำชา","definition":"รูปสมมติสำหรับกลไก semantic equivalence"}
+{"type":"form","surface":"ชาแทว","sense":"r20.local.a.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"r20.local.b","canonical":"ชาแทน","kind":"NOUN","source":"R20_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"r20.local.b.sense","lexeme":"r20.local.b","status":"GROUNDED","concept":"น้ำชา","definition":"รูปสมมติอีกคำที่ใช้แนวคิดเดียวกัน"}
+{"type":"form","surface":"ชาแทน","sense":"r20.local.b.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"r20.local.c","canonical":"ชาทูม","kind":"NOUN","source":"R20_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"r20.local.c.sense","lexeme":"r20.local.c","status":"GROUNDED","concept":"ชาเย็น","definition":"รูปสมมติสำหรับชาเย็น"}
+{"type":"form","surface":"ชาทูม","sense":"r20.local.c.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"r20.local.d","canonical":"ชาทูน","kind":"NOUN","source":"R20_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"r20.local.d.sense","lexeme":"r20.local.d","status":"GROUNDED","concept":"น้ำชา","definition":"รูปสมมติสำหรับน้ำชา"}
+{"type":"form","surface":"ชาทูน","sense":"r20.local.d.sense","register":"UNMARKED"}

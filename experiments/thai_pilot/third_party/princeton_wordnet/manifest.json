@@ -1,0 +1,24 @@
+{
+  "schema": "pwn-noun-taxonomy.1",
+  "release": "3.0",
+  "source": "PRINCETON_WORDNET_3.0_DATA_NOUN",
+  "archive_url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz",
+  "archive_bytes": 11537239,
+  "archive_sha256": "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52",
+  "license": "Princeton WordNet 3.0 license",
+  "notice": "LICENSE",
+  "artifacts": {
+    "data.noun": {
+      "member": "dict/data.noun",
+      "bytes": 15300280,
+      "sha256": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc"
+    },
+    "LICENSE": {
+      "member": "LICENSE",
+      "bytes": 1625,
+      "sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f"
+    }
+  },
+  "index_sha256": "1999384d0edb95464a4c2ef9c5791ce0416b0e456d025eb178e719939baa3a45",
+  "derived_index": "In-memory packed original noun semantic pointers. Accompany redistribution with LICENSE."
+}

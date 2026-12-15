@@ -1,0 +1,138 @@
+{
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T01_fallback_uses_only_verified_question_span": {
+    "baseline_observed": [
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T01_safe_partial_outing": {
+    "baseline_observed": [
+      "FAIL"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T02_removed_unknown_is_source_gap": {
+    "baseline_observed": [
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T03_grounded_destination_is_complete": {
+    "baseline_observed": [
+      "PASS"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T04_bare_boundary_has_no_authority": {
+    "baseline_observed": [
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T05_graph_theme_is_preserved": {
+    "baseline_observed": [
+      "PASS"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T06_search_order_does_not_change_claims": {
+    "baseline_observed": [
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T07_foreign_boundary_edge_is_rejected": {
+    "baseline_observed": [
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T08_cutoff_preserves_admission_without_grant": {
+    "baseline_observed": [
+      "ERROR",
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T09_negation_scope_contrast": {
+    "baseline_observed": [
+      "PASS"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T10_run_partial_has_no_actor_or_attachment": {
+    "baseline_observed": [
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T11_failed_delivery_does_not_acquire_authority": {
+    "baseline_observed": [
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T12_missing_required_claim_cannot_authorize_reply": {
+    "baseline_observed": [
+      "ERROR"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T13_A_genuine_competing_location_owners": {
+    "baseline_observed": [
+      "PASS"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  },
+  "tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T13_N_forged_scope_is_rejected": {
+    "baseline_observed": [
+      "PASS"
+    ],
+    "target": "PASS",
+    "after_observed": [
+      "PASS"
+    ]
+  }
+}

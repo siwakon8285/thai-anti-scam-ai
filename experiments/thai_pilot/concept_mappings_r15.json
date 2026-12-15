@@ -1,0 +1,15 @@
+{
+  "schema": "thai-concept-mapping.1",
+  "version": "project.r15",
+  "source": "OMW_THA_NICT",
+  "wordnet_version": "3.0",
+  "review": "PROJECT_REVIEWED",
+  "mappings": [
+    {
+      "lemma": "โทรศัพท์",
+      "offset": "04401088-n",
+      "sense": "r15.phone.device",
+      "kind": "EXACT"
+    }
+  ]
+}

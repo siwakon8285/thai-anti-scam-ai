@@ -1,0 +1,250 @@
+[
+  {
+    "case": "T01",
+    "input": "ผมจะไปเที่ยวห้าง",
+    "analysis": "PARTIAL",
+    "authorization": {
+      "kind": "SAFE_PARTIAL_RESPONSE",
+      "claims": [
+        "actor",
+        "concept",
+        "object",
+        "time",
+        "direction",
+        "polarity",
+        "modality",
+        "aspect"
+      ],
+      "question_span": null
+    },
+    "response": "เข้าใจครับ คุณจะไปเที่ยว",
+    "delivered": "เข้าใจครับ คุณจะไปเที่ยว",
+    "memory": "NO_CHANGE",
+    "publication": [
+      {
+        "event": "record_publication",
+        "receipt": {
+          "ticket_id": {
+            "session_id": "T01",
+            "generation": 0,
+            "turn_id": "t1",
+            "sequence": 1,
+            "reply_digest": "964b30ded6908c4061f1ba7b6772612ad90841eefc16f85d962e0d5e9a7d6407"
+          },
+          "outcome": "PUBLISHED"
+        }
+      },
+      {
+        "event": "deliver_reply",
+        "ticket": {
+          "session_id": "T01",
+          "generation": 0,
+          "turn_id": "t1",
+          "sequence": 1,
+          "reply_digest": "964b30ded6908c4061f1ba7b6772612ad90841eefc16f85d962e0d5e9a7d6407"
+        },
+        "delivery_status": "PUBLISHED"
+      }
+    ]
+  },
+  {
+    "case": "T11",
+    "input": "ผมจะไปเที่ยวห้าง",
+    "analysis": "PARTIAL",
+    "authorization": {
+      "kind": "SAFE_PARTIAL_RESPONSE",
+      "claims": [
+        "actor",
+        "concept",
+        "object",
+        "time",
+        "direction",
+        "polarity",
+        "modality",
+        "aspect"
+      ],
+      "question_span": null
+    },
+    "response": "เข้าใจครับ คุณจะไปเที่ยว",
+    "delivered": "",
+    "memory": "NO_CHANGE",
+    "publication": [
+      {
+        "event": "deliver_reply",
+        "ticket": {
+          "session_id": "T11",
+          "generation": 0,
+          "turn_id": "t1",
+          "sequence": 1,
+          "reply_digest": "964b30ded6908c4061f1ba7b6772612ad90841eefc16f85d962e0d5e9a7d6407"
+        },
+        "delivery_status": "PUBLICATION_UNCONFIRMED"
+      }
+    ]
+  },
+  {
+    "case": "T10",
+    "input": "วิ่งมาเป็นฝูง",
+    "analysis": "PARTIAL",
+    "authorization": {
+      "kind": "NO_SEMANTIC_GRANT",
+      "claims": [],
+      "question_span": null
+    },
+    "response": "ผมยังยืนยันทางอ่านของข้อความนี้ไม่ได้ครับ",
+    "delivered": "ผมยังยืนยันทางอ่านของข้อความนี้ไม่ได้ครับ",
+    "memory": "NO_CHANGE",
+    "publication": [
+      {
+        "event": "record_publication",
+        "receipt": {
+          "ticket_id": {
+            "session_id": "T10",
+            "generation": 0,
+            "turn_id": "t1",
+            "sequence": 1,
+            "reply_digest": "7eb49ac9f8a61947d6915a272812863ff30e8669bbb3428fb7c33e58aee18cff"
+          },
+          "outcome": "PUBLISHED"
+        }
+      },
+      {
+        "event": "deliver_reply",
+        "ticket": {
+          "session_id": "T10",
+          "generation": 0,
+          "turn_id": "t1",
+          "sequence": 1,
+          "reply_digest": "7eb49ac9f8a61947d6915a272812863ff30e8669bbb3428fb7c33e58aee18cff"
+        },
+        "delivery_status": "PUBLISHED"
+      }
+    ]
+  },
+  {
+    "case": "TRANSFER_WALK",
+    "input": "ผมจะไปเดินเล่นห้าง",
+    "analysis": "PARTIAL",
+    "authorization": {
+      "kind": "SAFE_PARTIAL_RESPONSE",
+      "claims": [
+        "actor",
+        "concept",
+        "object",
+        "time",
+        "direction",
+        "polarity",
+        "modality",
+        "aspect"
+      ],
+      "question_span": null
+    },
+    "response": "เข้าใจครับ คุณจะไปเดินเล่น",
+    "delivered": "เข้าใจครับ คุณจะไปเดินเล่น",
+    "memory": "NO_CHANGE",
+    "publication": [
+      {
+        "event": "record_publication",
+        "receipt": {
+          "ticket_id": {
+            "session_id": "TRANSFER_WALK",
+            "generation": 0,
+            "turn_id": "t1",
+            "sequence": 1,
+            "reply_digest": "cd0a21b8437dc7e9e508d2c3ce4d8517fe8f81ebddc19a94029f9323835af0d1"
+          },
+          "outcome": "PUBLISHED"
+        }
+      },
+      {
+        "event": "deliver_reply",
+        "ticket": {
+          "session_id": "TRANSFER_WALK",
+          "generation": 0,
+          "turn_id": "t1",
+          "sequence": 1,
+          "reply_digest": "cd0a21b8437dc7e9e508d2c3ce4d8517fe8f81ebddc19a94029f9323835af0d1"
+        },
+        "delivery_status": "PUBLISHED"
+      }
+    ]
+  },
+  {
+    "case": "NEGATIVE",
+    "input": "ผมจะไปเที่ยวห้างไม่ได้",
+    "analysis": "UNSUPPORTED",
+    "authorization": {
+      "kind": "NO_SEMANTIC_GRANT",
+      "claims": [],
+      "question_span": null
+    },
+    "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+    "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+    "memory": "NO_CHANGE",
+    "publication": [
+      {
+        "event": "record_publication",
+        "receipt": {
+          "ticket_id": {
+            "session_id": "NEGATIVE",
+            "generation": 0,
+            "turn_id": "t1",
+            "sequence": 1,
+            "reply_digest": "36c7f2b8fb7f1a2933f030e9f4fda711bd6a89a07c2bf08700d686d7f511b219"
+          },
+          "outcome": "PUBLISHED"
+        }
+      },
+      {
+        "event": "deliver_reply",
+        "ticket": {
+          "session_id": "NEGATIVE",
+          "generation": 0,
+          "turn_id": "t1",
+          "sequence": 1,
+          "reply_digest": "36c7f2b8fb7f1a2933f030e9f4fda711bd6a89a07c2bf08700d686d7f511b219"
+        },
+        "delivery_status": "PUBLISHED"
+      }
+    ]
+  },
+  {
+    "case": "QUESTION",
+    "input": "ผมจะไปเที่ยวห้างไหม",
+    "analysis": "UNSUPPORTED",
+    "authorization": {
+      "kind": "NO_SEMANTIC_GRANT",
+      "claims": [],
+      "question_span": null
+    },
+    "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+    "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+    "memory": "NO_CHANGE",
+    "publication": [
+      {
+        "event": "record_publication",
+        "receipt": {
+          "ticket_id": {
+            "session_id": "QUESTION",
+            "generation": 0,
+            "turn_id": "t1",
+            "sequence": 1,
+            "reply_digest": "36c7f2b8fb7f1a2933f030e9f4fda711bd6a89a07c2bf08700d686d7f511b219"
+          },
+          "outcome": "PUBLISHED"
+        }
+      },
+      {
+        "event": "deliver_reply",
+        "ticket": {
+          "session_id": "QUESTION",
+          "generation": 0,
+          "turn_id": "t1",
+          "sequence": 1,
+          "reply_digest": "36c7f2b8fb7f1a2933f030e9f4fda711bd6a89a07c2bf08700d686d7f511b219"
+        },
+        "delivery_status": "PUBLISHED"
+      }
+    ]
+  }
+]

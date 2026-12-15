@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_valid_resource_proof_cannot_authorize_a_different_speaker (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_valid_resource_proof_cannot_authorize_a_different_speaker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 124, in test_valid_resource_proof_cannot_authorize_a_different_speaker
+    self.assertEqual(turn.analysis.frames, ())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (Frame(predicate='PREFER', concept='PREFER[581 chars]ne),) != ()
+
+First tuple contains 1 additional elements.
+First extra element 0:
+Frame(predicate='PREFER', concept='PREFERENCE', actor='ADDRESSEE', object='หมา', time=None, aspect=None, polarity='POSITIVE', modality='PREFERRED', degree=None, negates=None, scope='DIRECT', requested_role=None, evidence=(Evidence(nfc_span=(0, 2), raw_span=(0, 2), mapping='EXACT'), Evidence(nfc_span=(2, 5), raw_span=(2, 5), mapping='EXACT'), Evidence(nfc_span=(5, 8), raw_span=(5, 8), mapping='EXACT')), direction=None, register='UNMARKED', expressive=False, ability=False, requested_roles=(), outcome=None, embedded_modality=None, recipient_label=None, event=None, quantity=None, question_range=None, argument_phrase=None)
+
+Diff is 890 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.661s
+
+FAILED (failures=1)

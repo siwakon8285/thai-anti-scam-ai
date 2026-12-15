@@ -1,0 +1,10 @@
+{
+  "schema": "thai-pilot-answer-examples.1",
+  "version": "project.r17",
+  "source": "PROJECT_REVIEWED_STARTER_OPTIONS",
+  "records": [
+    {"goal": "REQUEST_ADVICE", "concept": "EAT", "role": "THEME", "scope": "DIRECT", "options": ["ข้าวต้ม", "ข้าวไข่เจียว"]},
+    {"goal": "REQUEST_ADVICE", "concept": "DRINK", "role": "THEME", "scope": "DIRECT", "options": ["น้ำเปล่า", "ชาไม่หวาน"]},
+    {"goal": "REQUEST_ADVICE", "concept": "DO", "role": "THEME", "scope": "DIRECT", "options": ["เดินเล่น", "ฟังเพลงที่ชอบ"]}
+  ]
+}

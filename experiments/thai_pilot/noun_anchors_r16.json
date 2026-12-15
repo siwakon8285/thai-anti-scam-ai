@@ -1,0 +1,17 @@
+{
+  "schema": "thai-pwn-noun-anchors.1",
+  "release": "3.0",
+  "review": "PROJECT_REVIEWED",
+  "notice": "third_party/princeton_wordnet/LICENSE",
+  "anchors": [
+    {"label": "FOOD", "synset": "pwn:3.0:07555863-n", "source_lemma": "solid_food", "concept": "อาหาร", "predicate": "EAT", "role": "THEME", "competing_domain": "NUTRIENT_DOMAIN"},
+    {"label": "DRINK", "synset": "pwn:3.0:07881800-n", "source_lemma": "beverage", "concept": "เครื่องดื่ม", "predicate": "DRINK", "role": "THEME", "competing_domain": "NUTRIENT_DOMAIN"},
+    {"label": "DEVICE", "synset": "pwn:3.0:03183080-n", "source_lemma": "device", "concept": "อุปกรณ์", "predicate": "USE", "role": "THEME"},
+    {"label": "FACILITY", "synset": "pwn:3.0:03315023-n", "source_lemma": "facility", "concept": "สถานที่", "predicate": "MOVE", "role": "DESTINATION"},
+    {"label": "NUTRIENT_DOMAIN", "synset": "pwn:3.0:00021265-n", "source_lemma": "nutrient"},
+    {"label": "ANIMAL", "synset": "pwn:3.0:00015388-n", "source_lemma": "animal"},
+    {"label": "PLANT", "synset": "pwn:3.0:00017222-n", "source_lemma": "plant"},
+    {"label": "PERSON", "synset": "pwn:3.0:00007846-n", "source_lemma": "person"},
+    {"label": "VEHICLE", "synset": "pwn:3.0:04524313-n", "source_lemma": "vehicle"}
+  ]
+}

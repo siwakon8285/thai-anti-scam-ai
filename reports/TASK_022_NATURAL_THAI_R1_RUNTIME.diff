@@ -1,0 +1,51 @@
+--- before/experiments/thai_pilot/grammar.py
++++ after/experiments/thai_pilot/grammar.py
+@@ -1209,6 +1209,33 @@
+                           and bool(candidate.graph_inferences)))))
+ 
+ 
++def _linked_statement(candidate, tokens):
++    """Include evidence-bearing final markers in the asserted endpoint's span."""
++    if not _direct_statement(candidate, allow_event=True):
++        return None
++    core, questioned, _ = _tail(tokens)
++    tail = tokens[len(core):]
++    if questioned or any(_kind(edge) == "PARTICLE" and edge.entry.canonical == "คะ" for edge in tail):
++        return None
++    act, = candidate.acts
++    span = _span(tokens)
++    if act.span == span:
++        return candidate
++    frame, = candidate.frames
++    if not tail or not core or act.span != _span(core):
++        return None
++    if any(
++        edge.entry.status != "GROUNDED" or edge.inference is not None
++        or edge.transform in ("SPELLING_EDIT", "RESEGMENTED_EDIT")
++        or not any(piece is edge.evidence for piece in frame.evidence)
++        or not (_kind(edge) == "PARTICLE" and edge.entry.concept == "FINAL" and edge.entry.sense_id
++                or _kind(edge) == "PUNCTUATION" and edge.surface in (",", ".", "!"))
++        for edge in tail
++    ):
++        return None
++    return replace(candidate, acts=(replace(act, span=span),))
++
++
+ def _licensed_argument_fragment(candidate):
+     return (candidate.unknown and candidate.references and not candidate.frames
+             and tuple(act.function for act in candidate.acts) == ("PARTIAL_ARGUMENT",))
+@@ -1280,8 +1307,12 @@
+             for right in following:
+                 spend()
+                 if assess_pair and any(frame.assessment is not None for frame in (*left.frames, *right.frames)):
+-                    if (_direct_statement(left, allow_event=explicit_pair)
+-                            and _direct_statement(right, allow_event=explicit_pair)):
++                    if explicit_pair:
++                        first = _linked_statement(left, parts[0])
++                        second = _linked_statement(right, part)
++                        if first is not None and second is not None:
++                            combined.append(_combine(first, second, kind, cue))
++                    elif _direct_statement(left) and _direct_statement(right):
+                         combined.append(_combine(left, right, kind, cue))
+                     elif clausal and period:
+                         fragment, statement = (left, right) if left.unknown else (right, left)

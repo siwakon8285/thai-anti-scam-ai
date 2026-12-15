@@ -1,0 +1,461 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEEEEE
+======================================================================
+ERROR: test_semantic_slots_preserve_source_scope (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_semantic_slots_preserve_source_scope) (input='ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 159, in test_semantic_slots_preserve_source_scope
+    fact, = turn.retrieved
+            ^^^^^^^^^^^^^^
+AttributeError: 'Turn' object has no attribute 'retrieved'
+
+======================================================================
+ERROR: test_semantic_slots_preserve_source_scope (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_semantic_slots_preserve_source_scope) (input='ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 159, in test_semantic_slots_preserve_source_scope
+    fact, = turn.retrieved
+            ^^^^^^^^^^^^^^
+AttributeError: 'Turn' object has no attribute 'retrieved'
+
+======================================================================
+ERROR: test_semantic_slots_preserve_source_scope (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_semantic_slots_preserve_source_scope) (input='ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 159, in test_semantic_slots_preserve_source_scope
+    fact, = turn.retrieved
+            ^^^^^^^^^^^^^^
+AttributeError: 'Turn' object has no attribute 'retrieved'
+
+======================================================================
+ERROR: test_semantic_slots_preserve_source_scope (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_semantic_slots_preserve_source_scope) (input='ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 159, in test_semantic_slots_preserve_source_scope
+    fact, = turn.retrieved
+            ^^^^^^^^^^^^^^
+AttributeError: 'Turn' object has no attribute 'retrieved'
+
+======================================================================
+ERROR: test_semantic_slots_preserve_source_scope (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_semantic_slots_preserve_source_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 163, in test_semantic_slots_preserve_source_scope
+    self.assertEqual(opened.retrieved[0].value.modality, "OPEN")
+                     ^^^^^^^^^^^^^^^^
+AttributeError: 'Turn' object has no attribute 'retrieved'
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='counts', input='จำไว้ว่า ดิฉันมีสมุด 7 ตัว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'WRITE' != 'INVALID_CLAIM'
+- WRITE
++ INVALID_CLAIM
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='counts', input='ดิฉันมีสมุดกี่ตัว?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FOUND' != 'UNKNOWN'
+- FOUND
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='counts', input='จำไว้ว่า ดิฉันมีสมุด 7 เล่ม')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CONFLICT' != 'WRITE'
+- CONFLICT
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='counts', input='ดิฉันมีสมุดกี่เล่ม?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'FOUND'
+- UNKNOWN
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='counts', input='เดิมมี 7 เล่ม แต่ตอนนี้เหลือ 9 เล่ม')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='counts', input='ดิฉันมีสมุดกี่เล่ม?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'FOUND'
+- UNKNOWN
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='counts', input='ดิฉันมีสมุดกี่เล่ม?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'FOUND'
+- UNKNOWN
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='counts', input='ดิฉันมีสมุดกี่เล่ม?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'FOUND'
+- UNKNOWN
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='references', input='อันนั้นสีอะไร?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FOUND' != 'UNRESOLVED'
+- FOUND
++ UNRESOLVED
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='references', input='สมุด')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='references', input='ชิ้นนั้นสีอะไร?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'UNRESOLVED'
+- NO_CHANGE
++ UNRESOLVED
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='classifier_transfer', input='จำไว้ว่า ฉันมีจักรยาน 2 เล่ม')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'WRITE' != 'INVALID_CLAIM'
+- WRITE
++ INVALID_CLAIM
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='classifier_transfer', input='จำไว้ว่า ฉันมีจักรยาน ๒ คัน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CONFLICT' != 'WRITE'
+- CONFLICT
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='classifier_transfer', input='ฉันมีจักรยานกี่คัน?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'FOUND'
+- UNKNOWN
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='classifier_transfer', input='แก้จำนวนจักรยานของฉันเป็น 6 ตัว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'INVALID_CLAIM'
+- NO_CHANGE
++ INVALID_CLAIM
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='classifier_transfer', input='ฉันมีจักรยานกี่คัน?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'FOUND'
+- UNKNOWN
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='จำไว้ว่า ฉันเป็นครู')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='จำไว้ว่า ฉันชอบน้ำชา')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='จำไว้ว่า ฉันไม่ชอบข้าว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='จำไว้ว่า วันหน้าฉันจะเขียน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='จำไว้ว่า เมื่อเช้าฉันดื่มน้ำแล้ว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='จำไว้ว่า เป้าหมายโครงการสวนดาดฟ้าคือปลูกผัก')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='จำไว้ว่า ข้อสรุปโครงการสวนดาดฟ้าคือเริ่มเดือนหน้า')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='จำไว้ว่า คำถามโครงการสวนดาดฟ้าคือใครดูแล')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'WRITE'
+- NO_CHANGE
++ WRITE
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='ฉันฝากจำว่าฉันเป็นอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='ฉันฝากจำว่าชอบอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='ฉันฝากจำว่าไม่ชอบอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='แผนเขียนที่ฉันฝากจำไว้คืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='เรื่องที่ฝากจำไว้ เมื่อเช้าฉันดื่มอะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='เป้าหมายโครงการสวนดาดฟ้าที่ฝากจำไว้คืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='ข้อสรุปโครงการสวนดาดฟ้าที่ฝากจำไว้คืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'FOUND'
+- NO_CHANGE
++ FOUND
+
+
+======================================================================
+FAIL: test_conversation_matrix (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_conversation_matrix) (conversation='semantic', input='คำถามโครงการสวนดาดฟ้าที่ฝากจำไว้คืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 114, in test_conversation_matrix
+    self.assertEqual(turn.memory_status, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NO_CHANGE' != 'OPEN'
+- NO_CHANGE
++ OPEN
+
+
+======================================================================
+FAIL: test_correction_tracks_revisions_and_leaves_invalid_input_out (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_correction_tracks_revisions_and_leaves_invalid_input_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 121, in test_correction_tracks_revisions_and_leaves_invalid_input_out
+    self.assertFalse(rejected.state.memory.facts)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (Fact(key=FactKey(owner='speaker', entity='ef99238f5a3c48e9b6a7bb930fe1492b6e3b62669efb532848ca6b73472bb9c5', predicate='QUANTITY'), origin=TurnKey(session_id='memory-counts', generation=0, attempt=1), revision=1, temporal=None, epistemic='ASSERTED', prior_origin=None),) is not false
+
+======================================================================
+FAIL: test_new_session_with_same_id_and_reset_cannot_import_fact (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_new_session_with_same_id_and_reset_cannot_import_fact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 149, in test_new_session_with_same_id_and_reset_cannot_import_fact
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reference_has_own_origin_and_never_crosses_topic (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_reference_has_own_origin_and_never_crosses_topic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 133, in test_reference_has_own_origin_and_never_crosses_topic
+    self.assertEqual(clarified.context_origin, "t2")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 't2'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.756s
+
+FAILED (failures=35, errors=5)

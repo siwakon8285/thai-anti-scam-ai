@@ -6,9 +6,11 @@ import sys
 from uuid import uuid4
 
 from terminal_feedback import (
-    ENGINE_VERSION, MAX_INPUT_POINTS, MAX_RESPONSE_POINTS, MAX_TURNS, FeedbackTurn, collect_feedback,
+    ENGINE_VERSION, MAX_INPUT_POINTS, MAX_RESPONSE_POINTS, MAX_TURNS, ContextualFeedbackTurn, FeedbackTurn,
+    collect_feedback, contextual_summary,
 )
-from thai_ai import engine, session as session_api
+from thai_ai import conversation, engine, session as session_api
+from thai_ai._linguistic_types import Binding, Origin, records
 from thai_ai.result import Result
 
 
@@ -27,6 +29,12 @@ _SLANT_BANNER = r"""
 _SLANT_BANNER_WIDTH = max(map(len, _SLANT_BANNER.splitlines()))
 
 
+def show_banner(display, columns, title):
+    if columns >= _SLANT_BANNER_WIDTH:
+        display(_SLANT_BANNER, "")
+    display(title, "bold")
+
+
 def command_options(before_cursor, after_cursor):
     if after_cursor or not before_cursor.startswith("/"):
         return ()
@@ -35,9 +43,7 @@ def command_options(before_cursor, after_cursor):
 
 
 def banner(display, columns):
-    if columns >= _SLANT_BANNER_WIDTH:
-        display(_SLANT_BANNER, "")
-    display(f"  THAI-ANTI-SCAM-AI  |  V{ENGINE_VERSION}", "bold")
+    show_banner(display, columns, f"  THAI-ANTI-SCAM-AI  |  V{ENGINE_VERSION}")
     print()
     print("  พิมพ์ข้อความแล้วกด Enter เพื่อสนทนา")
     print("  /reset  ล้างความจำและประวัติในรอบแชต แล้ววาดหน้าจอสนทนาใหม่")
@@ -122,115 +128,184 @@ def _show_debug(display, turn):
     display(f"{heading} {' | '.join(details)}", "ansibrightblack")
 
 
-def _chat_loop(console, display, chat_prompt, feedback_directory, recent):
-    session_id = uuid4().hex
-    state = session_api.new_session(session_id=session_id)
+def _show_contextual_debug(display, turn, reply):
+    summary = turn.summary
+    resolution = reply.resolution
+    variants = f"Response Strategy: {reply.strategy} | Variant: {reply.variant_id}"
+    display(f"[Contextual | Rule ID: {reply.rule_id}] {variants} | State outcome: {reply.name_outcome} "
+            f"| Publication: PUBLISHED | generation: {turn.generation} | revision: {turn.revision} "
+            f"| sequence: {turn.sequence} | Resource: {reply.analysis.resource_id}", "ansibrightblack")
+    display("Dialogue Acts: " + ", ".join(summary["dialogue_acts"]), "ansibrightblack")
+    for item in reply.analysis.candidates:
+        display(f"Candidate: {item.rule_id} {item.disposition} {item.reason}", "ansibrightblack")
+        if item.id in reply.analysis.selected:
+            for frame in item.interpretation.frames:
+                roles = ", ".join(f"{arg.role}={','.join(target.role or target.kind for target in arg.value.targets)}"
+                                  if isinstance(arg.value, Binding) else arg.role for arg in frame.arguments)
+                display(f"Semantic Frame: {frame.predicate} {frame.mode} {frame.polarity} {frame.source} ({roles})",
+                        "ansibrightblack")
+    display(f"Context Resolution: {summary['context_status']} {summary['context_reason']}", "ansibrightblack")
+    if resolution and resolution.antecedent_turn_id:
+        origins = tuple(dict.fromkeys(item for item in records(reply.analysis) if type(item) is Origin))
+        for origin in origins:
+            age = reply.analysis.context_stamp.index - origin.index
+            display(f"Context Provenance: {origin.source} {origin.turn_id} age={age}", "ansibrightblack")
+    for span in summary["evidence_spans"]:
+        display(f"Evidence Span: {span['space']} [{span['start']},{span['end']})", "ansibrightblack")
+
+
+def _publish_contextual(display, accepted):
+    def write(text):
+        display("thai-anti-scam-ai: ", "bold ansicyan", end="")
+        line = text + "\n"
+        return len(text) if sys.stdout.write(line) == len(line) else 0
+
+    return conversation.deliver_reply(accepted.state, accepted.ticket, write=write, flush=sys.stdout.flush)
+
+
+def _chat_loop(console, display, chat_prompt, feedback_directory, recent, *, contextual, state):
+    session_id = state.version.session_id
     turn_number = 0
     debug = False
     trace = False
 
-    banner(display, console.output.get_size().columns)
+    try:
+        banner(display, console.output.get_size().columns)
 
-    while True:
-        message = console.prompt(chat_prompt)
-        command = message.strip().lower() if type(message) is str else None
+        while True:
+            message = console.prompt(chat_prompt)
+            command = message.strip().lower() if type(message) is str else None
 
-        if command == "/exit":
-            print("\nขอบคุณที่ทดลองใช้งานครับ")
-            return 0
+            if command == "/exit":
+                print("\nขอบคุณที่ทดลองใช้งานครับ")
+                return 0
 
-        if command == "/reset":
-            base = state.version
-            candidate = session_api.reset_session(state, session_id=session_id)
-            expected = session_api.SessionVersion(session_id, base.generation + 1, 0)
-            if (
-                state.version != base or type(candidate) is not session_api.SessionState
-                or not _version_matches(candidate.version, expected) or candidate.name_fact is not None
-            ):
-                display("ล้างความจำไม่สำเร็จครับ", "ansired")
+            if command == "/reset":
+                if contextual:
+                    state = conversation.reset_conversation(state)
+                else:
+                    base = state.version
+                    candidate = session_api.reset_session(state, session_id=session_id)
+                    expected = session_api.SessionVersion(session_id, base.generation + 1, 0)
+                    if (
+                        state.version != base or type(candidate) is not session_api.SessionState
+                        or not _version_matches(candidate.version, expected) or candidate.name_fact is not None
+                    ):
+                        display("ล้างความจำไม่สำเร็จครับ", "ansired")
+                        continue
+                    state = candidate
+                recent.clear()
+                console.default_buffer.reset()
+                console.output.erase_screen()
+                console.output.cursor_goto(0, 0)
+                console.output.flush()
+                banner(display, console.output.get_size().columns)
+                print("ล้างความจำและประวัติในรอบแชตแล้วครับ")
                 continue
-            state = candidate
-            recent.clear()
-            console.default_buffer.reset()
-            console.output.erase_screen()
-            console.output.cursor_goto(0, 0)
-            console.output.flush()
-            banner(display, console.output.get_size().columns)
-            print("ล้างความจำและประวัติในรอบแชตแล้วครับ")
-            continue
 
-        if command == "/debug":
-            debug = not debug
-            status = "ON" if debug else "OFF"
-            print(f"\n[DEBUG: {status}]\n")
-            continue
+            if command == "/debug":
+                debug = not debug
+                status = "ON" if debug else "OFF"
+                print(f"\n[DEBUG: {status}]\n")
+                continue
 
-        if command == "/trace":
-            trace = not trace
-            print(f"\n[TRACE: {'ON' if trace else 'OFF'}]")
-            if trace:
-                print(f"[TRACE] Python: {sys.version.split()[0]} ({ascii(sys.executable)})")
-                print(f"[TRACE] thai_ai.engine: {ascii(engine.__file__)}")
+            if command == "/trace":
+                trace = not trace
+                print(f"\n[TRACE: {'ON' if trace else 'OFF'}]")
+                if trace:
+                    print(f"[TRACE] Python: {sys.version.split()[0]} ({ascii(sys.executable)})")
+                    print(f"[TRACE] thai_ai.engine: {ascii(engine.__file__)}")
+                    if contextual:
+                        print(f"[TRACE] thai_ai.conversation: {ascii(conversation.__file__)}")
+                print()
+                continue
+
+            if command == "/help":
+                print(f"\nคำสั่ง: {' '.join(COMMANDS)}\n")
+                print("/reset ล้างความจำและประวัติในรอบแชต /report ส่งออกเมื่อยืนยันเท่านั้น\n")
+                continue
+
+            if command == "/report":
+                collect_feedback(console.prompt, recent, feedback_directory)
+                continue
+
+            if trace and type(message) is str:
+                points = " ".join(f"U+{ord(char):04X}" for char in message)
+                print(f"[TRACE] Raw Input: {ascii(message)}")
+                print(f"[TRACE] Code points: {points or '(empty)'}")
+                print(f"[TRACE] Code point count: {len(message)}")
+
+            turn_number += 1
+            turn_id = f"t{turn_number}"
+            try:
+                if contextual:
+                    key = conversation.TurnKey(session_id, state.version.generation, turn_number)
+                    proposal = conversation.prepare_turn(message, state, key=key)
+                    accepted = conversation.accept_turn(state, proposal, key=key)
+                    next_state = accepted.state if accepted.status == "ACCEPTED" else None
+                else:
+                    proposal = session_api.transition(message, state, session_id=session_id, turn_id=turn_id)
+                    next_state = _checked_next_state(proposal, state, turn_id)
+            except (session_api.InvalidSessionMetadataError, session_api.InvalidSessionStateError):
+                raise
+            except session_api.SessionProcessingError:
+                display("ประมวลผลข้อความไม่สำเร็จครับ ลองส่งใหม่ได้เลย", "ansired")
+                continue
+            except (TypeError, ValueError) as error:
+                display(f"Input Error: {ascii(str(error))}\n", "ansired")
+                continue
+
+            if next_state is None:
+                display("STALE_TRANSITION", "ansired")
+                continue
+
+            # One in-flight Turn in this loop. No terminal I/O between the version
+            # check and the commit, and no retry if publication later fails.
+            state = next_state
+            if contextual:
+                publication = _publish_contextual(display, accepted)
+                state = publication.state
+                if publication.status != "PUBLISHED":
+                    raise OSError("publication_unconfirmed")
+                reply = accepted.ticket.reply
+                version = state.version
+                turn = (ContextualFeedbackTurn(message, reply.text, reply.rule_id, reply.strategy,
+                                               contextual_summary(reply), version.generation, version.revision,
+                                               version.sequence)
+                        if reply.route == "CONTEXTUAL" else
+                        FeedbackTurn(message, reply.session_result, version.generation, version.revision))
+            else:
+                turn = FeedbackTurn(message, proposal.result, state.version.generation, state.version.revision)
+                display("thai-anti-scam-ai: ", "bold ansicyan", end="")
+                print(turn.response)
+
+            if len(message) <= MAX_INPUT_POINTS and len(turn.response) <= MAX_RESPONSE_POINTS:
+                recent.append(turn)
+            else:
+                print("ข้อความหรือคำตอบเกินขอบเขตสำหรับ /report")
+
+            if debug:
+                if isinstance(turn, ContextualFeedbackTurn):
+                    _show_contextual_debug(display, turn, reply)
+                else:
+                    _show_debug(display, turn)
+
             print()
-            continue
-
-        if command == "/help":
-            print(f"\nคำสั่ง: {' '.join(COMMANDS)}\n")
-            print("/reset ล้างความจำและประวัติในรอบแชต /report ส่งออกเมื่อยืนยันเท่านั้น\n")
-            continue
-
-        if command == "/report":
-            collect_feedback(console.prompt, recent, feedback_directory)
-            continue
-
-        if trace and type(message) is str:
-            points = " ".join(f"U+{ord(char):04X}" for char in message)
-            print(f"[TRACE] Raw Input: {ascii(message)}")
-            print(f"[TRACE] Code points: {points or '(empty)'}")
-            print(f"[TRACE] Code point count: {len(message)}")
-
-        turn_number += 1
-        turn_id = f"t{turn_number}"
-        try:
-            proposal = session_api.transition(message, state, session_id=session_id, turn_id=turn_id)
-            next_state = _checked_next_state(proposal, state, turn_id)
-        except (session_api.InvalidSessionMetadataError, session_api.InvalidSessionStateError):
-            raise
-        except session_api.SessionProcessingError:
-            display("ประมวลผลข้อความไม่สำเร็จครับ ลองส่งใหม่ได้เลย", "ansired")
-            continue
-        except (TypeError, ValueError) as error:
-            display(f"Input Error: {ascii(str(error))}\n", "ansired")
-            continue
-
-        if next_state is None:
-            display("STALE_TRANSITION", "ansired")
-            continue
-
-        # One in-flight Turn in this loop. No terminal I/O between the version
-        # check and the commit, and no retry if publication later fails.
-        state = next_state
-        turn = FeedbackTurn(message, proposal.result, state.version.generation, state.version.revision)
-        display("thai-anti-scam-ai: ", "bold ansicyan", end="")
-        print(turn.response)
-
-        if len(message) <= MAX_INPUT_POINTS and len(turn.response) <= MAX_RESPONSE_POINTS:
-            recent.append(turn)
-        else:
-            print("ข้อความหรือคำตอบเกินขอบเขตสำหรับ /report")
-
-        if debug:
-            _show_debug(display, turn)
-
-        print()
+    finally:
+        if contextual:
+            conversation.close_conversation(state)
 
 
-def chat(session, display, *, chat_prompt="คุณ: ", feedback_directory=FEEDBACK_DIRECTORY, recent=None):
+def chat(session, display, *, chat_prompt="คุณ: ", feedback_directory=FEEDBACK_DIRECTORY, recent=None,
+         contextual=True):
     if recent is None:
         recent = deque(maxlen=MAX_TURNS)
     recent.clear()
+    api = conversation.new_conversation if contextual else session_api.new_session
+    state = api(session_id=uuid4().hex)
     try:
-        return _chat_loop(session, display, chat_prompt, feedback_directory, recent)
+        return _chat_loop(session, display, chat_prompt, feedback_directory, recent,
+                          contextual=contextual, state=state)
     except (EOFError, KeyboardInterrupt):
         print("\n\nออกจาก thai-anti-scam-ai")
         return 0

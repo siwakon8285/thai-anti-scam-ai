@@ -1,0 +1,15 @@
+test_pilot_command_uses_default_multi_turn_profile (tests.test_task_022_m3_everyday.EverydayConversationTests.test_pilot_command_uses_default_multi_turn_profile) ... FAIL
+
+======================================================================
+FAIL: test_pilot_command_uses_default_multi_turn_profile (tests.test_task_022_m3_everyday.EverydayConversationTests.test_pilot_command_uses_default_multi_turn_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 188, in test_pilot_command_uses_default_multi_turn_profile
+    self.assertIn("ขอให้สนุกกับการไปเดินเล่นที่สวนกับแม่นะครับ", process.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ขอให้สนุกกับการไปเดินเล่นที่สวนกับแม่นะครับ' not found in '  THAI-ANTI-SCAM-AI  |  EXPERIMENTAL thai-pilot.r32.1\n  EXPERIMENTAL multi-turn · บริบทและความจำอยู่ใน RAM · /reset เพื่อล้าง\nคุณ: thai-anti-scam-ai: ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?\nคุณ: '
+
+----------------------------------------------------------------------
+Ran 1 test in 0.883s
+
+FAILED (failures=1)

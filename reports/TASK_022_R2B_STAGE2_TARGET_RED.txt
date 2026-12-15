@@ -1,0 +1,137 @@
+test_T01_fallback_uses_only_verified_question_span (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T01_fallback_uses_only_verified_question_span) ... ERROR
+test_T01_safe_partial_outing (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T01_safe_partial_outing) ... FAIL
+test_T02_removed_unknown_is_source_gap (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T02_removed_unknown_is_source_gap) ... ERROR
+test_T03_grounded_destination_is_complete (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T03_grounded_destination_is_complete) ... ok
+test_T04_bare_boundary_has_no_authority (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T04_bare_boundary_has_no_authority) ... ERROR
+test_T05_graph_theme_is_preserved (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T05_graph_theme_is_preserved) ... ok
+test_T06_search_order_does_not_change_claims (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T06_search_order_does_not_change_claims) ... ERROR
+test_T07_foreign_boundary_edge_is_rejected (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T07_foreign_boundary_edge_is_rejected) ... ERROR
+test_T08_cutoff_preserves_admission_without_grant (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T08_cutoff_preserves_admission_without_grant) ... 
+  test_T08_cutoff_preserves_admission_without_grant (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T08_cutoff_preserves_admission_without_grant) (retain_reading=False) ... ERROR
+  test_T08_cutoff_preserves_admission_without_grant (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T08_cutoff_preserves_admission_without_grant) (retain_reading=True) ... ERROR
+test_T09_negation_scope_contrast (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T09_negation_scope_contrast) ... ok
+test_T10_run_partial_has_no_actor_or_attachment (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T10_run_partial_has_no_actor_or_attachment) ... ERROR
+test_T11_failed_delivery_does_not_acquire_authority (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T11_failed_delivery_does_not_acquire_authority) ... ERROR
+test_T12_missing_required_claim_cannot_authorize_reply (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T12_missing_required_claim_cannot_authorize_reply) ... ERROR
+test_T13_A_genuine_competing_location_owners (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T13_A_genuine_competing_location_owners) ... ok
+test_T13_N_forged_scope_is_rejected (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T13_N_forged_scope_is_rejected) ... ok
+
+======================================================================
+ERROR: test_T01_fallback_uses_only_verified_question_span (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T01_fallback_uses_only_verified_question_span)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 54, in test_T01_fallback_uses_only_verified_question_span
+    with patch.object(engine, "safe_partial_claims", return_value=()):
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1510, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1480, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'experiments.thai_pilot' from '/Users/siwakornbundi/Project/thai-anti-scam-ai/experiments/thai_pilot/__init__.py'> does not have the attribute 'safe_partial_claims'
+
+======================================================================
+ERROR: test_T02_removed_unknown_is_source_gap (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T02_removed_unknown_is_source_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 63, in test_T02_removed_unknown_is_source_gap
+    original = selected(analysis)
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 27, in selected
+    return analysis.candidates[analysis.selected_indices[0]]
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: tuple index out of range
+
+======================================================================
+ERROR: test_T04_bare_boundary_has_no_authority (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T04_bare_boundary_has_no_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 76, in test_T04_bare_boundary_has_no_authority
+    self.assertEqual(turn.analysis.search_domain.status, "COMPLETE_WITHOUT_READING")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Analysis' object has no attribute 'search_domain'
+
+======================================================================
+ERROR: test_T06_search_order_does_not_change_claims (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T06_search_order_does_not_change_claims)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 92, in test_T06_search_order_does_not_change_claims
+    self.assertEqual(reversed_turn.analysis.plan.semantic_authorization.claims,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Plan' object has no attribute 'semantic_authorization'
+
+======================================================================
+ERROR: test_T07_foreign_boundary_edge_is_rejected (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T07_foreign_boundary_edge_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 99, in test_T07_foreign_boundary_edge_is_rejected
+    candidate = selected(analysis)
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 27, in selected
+    return analysis.candidates[analysis.selected_indices[0]]
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: tuple index out of range
+
+======================================================================
+ERROR: test_T08_cutoff_preserves_admission_without_grant (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T08_cutoff_preserves_admission_without_grant) (retain_reading=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 118, in test_T08_cutoff_preserves_admission_without_grant
+    domain = analysis.search_domain
+             ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Analysis' object has no attribute 'search_domain'
+
+======================================================================
+ERROR: test_T08_cutoff_preserves_admission_without_grant (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T08_cutoff_preserves_admission_without_grant) (retain_reading=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 118, in test_T08_cutoff_preserves_admission_without_grant
+    domain = analysis.search_domain
+             ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Analysis' object has no attribute 'search_domain'
+
+======================================================================
+ERROR: test_T10_run_partial_has_no_actor_or_attachment (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T10_run_partial_has_no_actor_or_attachment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 136, in test_T10_run_partial_has_no_actor_or_attachment
+    record, = [item for item in analysis._sources.diagnostic_registrations
+    ^^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_T11_failed_delivery_does_not_acquire_authority (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T11_failed_delivery_does_not_acquire_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 149, in test_T11_failed_delivery_does_not_acquire_authority
+    self.assertEqual(turn.analysis.plan.semantic_authorization.kind, "SAFE_PARTIAL_RESPONSE")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Plan' object has no attribute 'semantic_authorization'
+
+======================================================================
+ERROR: test_T12_missing_required_claim_cannot_authorize_reply (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T12_missing_required_claim_cannot_authorize_reply)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 155, in test_T12_missing_required_claim_cannot_authorize_reply
+    candidate = selected(analysis)
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 27, in selected
+    return analysis.candidates[analysis.selected_indices[0]]
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: tuple index out of range
+
+======================================================================
+FAIL: test_T01_safe_partial_outing (tests.test_task_022_r2b_semantic_transfer.SemanticTransferTests.test_T01_safe_partial_outing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_r2b_semantic_transfer.py", line 34, in test_T01_safe_partial_outing
+    self.assertEqual(result.status, "PARTIAL")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'PARTIAL'
+- UNSUPPORTED
++ PARTIAL
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.692s
+
+FAILED (failures=1, errors=10)

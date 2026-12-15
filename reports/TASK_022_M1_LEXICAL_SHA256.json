@@ -1,0 +1,54 @@
+{
+  "protected_paths_compared": 218,
+  "unchanged_protected_paths": 210,
+  "changed_runtime": {
+    "experiments/thai_pilot/__init__.py": {
+      "before": "af8c74d9f1b03aaeac3e55d9fc4ac16abb297d3547d63f3b07aa23383f9a413f",
+      "after": "04ca845625886234388cee1668aba2d8191f46088e616b9545cd737cb9ff2a50"
+    },
+    "experiments/thai_pilot/experimental_context.py": {
+      "before": "6d075893b1433b4284420b54e1dc28c14ee0e58e10674b8d9089c2dbb4332198",
+      "after": "325254b064b85ef74ece3ffd3a2c70cd6d7c1775a3ba81caeb3ac2e5972a3c68"
+    },
+    "experiments/thai_pilot/grammar.py": {
+      "before": "a291e2acd43cc270be365c7859ead95d7efc9e9b5e001300989d2eb84d68a57f",
+      "after": "36795e8aae562cb01b340bb0b7c11020cd26105368098f3bfa105378f32f208b"
+    },
+    "experiments/thai_pilot/lexicon.py": {
+      "before": "df4c4b2fc0d2b9c06591564ed1fe843023b088460c1f54530068a97f67cd705c",
+      "after": "4b9a76d65b2216cd6768d2f9742a44512747e5197298986c89a718a284d02c52"
+    },
+    "experiments/thai_pilot/model.py": {
+      "before": "a43fbbfd9e6a663c69c39974fb862faf754a3a17a7aeeefab1cab453eccd2414",
+      "after": "78ab67acde99e1745d3d9aedcc2e725cc190af7af96e5cfddcda245c889a8946"
+    },
+    "experiments/thai_pilot/noun_inference.py": {
+      "before": "9bab6c3b12e427241f6c05b0665957b22fd3c6603e3347c804c5e200d5991e7d",
+      "after": "aa9fd77ff783a88ea00ab46582da4094f93c75841e4072b2e946d7007facd0ae"
+    },
+    "experiments/thai_pilot/source_binding.py": {
+      "before": "3c436c632d579098952ea94f730113ba7857c25971de6eaa8109d8ac3a6a4edd",
+      "after": "659a5c161df4452478d08cb8739156ceeb886d5c57a8155ccd0f17c4a1fea005"
+    },
+    "scripts/experiments/owner_human_evaluation_r2.py": {
+      "before": "3049d1bdc7a7f0a6066731475fb467a1f97f9c04ee4b1f840fdeaf95e851674b",
+      "after": "b78b428c6aac49728f60f7f8d79b232c2a0a9f6d7c8eb5d64994a0d2383305a5"
+    }
+  },
+  "documentation_and_new_oracle": {
+    "README.md": "6d7a5ecb89784fd6b0f5f61210d4b2a72f07c7b5d172e912c12ad74432945c2f",
+    "DESIGN.md": "813021e6deaaedc783c1dd14249c9e8fae4f062f8b8c93d02de44cdede982615",
+    "docs/task-022-lexical-evidence-milestone1.md": "71b60f1f2db54ef66cfa0f15c2c4288210e3706f3498a0310322d33a798c1d61",
+    "tests/test_task_022_lexical_evidence.py": "b148a7dda643831ed930ca8ae79775ab94af0c03d09a57f35968f4807235232c"
+  },
+  "evidence": {
+    "reports/TASK_022_M1_LEXICAL_AFTER.json": "da7d497b51b696c496b9cbb91edcc2ac3b4e74aea37f5d8ddb9ec3074f248f0d",
+    "reports/TASK_022_M1_LEXICAL_AUTHORITY_RED.txt": "30aeb0837b3503586ac486aecc93efbe5f1af08a61b1e410da4be2b3d82f4adb",
+    "reports/TASK_022_M1_LEXICAL_BEFORE.json": "c5f6957b3b36a6933ef2649dcbe87590ee931737dac79183e1c87af8da0d4cf3",
+    "reports/TASK_022_M1_LEXICAL_RED.txt": "f21f17d417ebc38ff5f217cdb6c578592cd589ea8981045ff79ad04d54f915af",
+    "reports/TASK_022_M1_LEXICAL_RED_INITIAL.txt": "13a1eaf84cfbdbbdc59a942f8f633746ab556d7d6ba0f4a2422b05b0d11e86fd",
+    "reports/TASK_022_M1_LEXICAL_REGRESSION.json": "dc9991dabf5fae93434779d1580eccfbfd71d461b193074875147d2b650d339e",
+    "reports/TASK_022_M1_LEXICAL_REGRESSION_INTERMEDIATE.json": "bc768eba2c1326c88af4a5222e3919ebdb65455fdf031c66975c417844be70b4",
+    "reports/TASK_022_M1_LEXICAL_RUNTIME.diff": "7175822750c5941d15ce505d8728b8920cd8ce57a1a5fb620f496f683608e6bb"
+  }
+}

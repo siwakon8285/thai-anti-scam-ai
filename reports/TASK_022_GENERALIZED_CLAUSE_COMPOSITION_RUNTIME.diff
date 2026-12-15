@@ -1,0 +1,398 @@
+--- before/experiments/thai_pilot/__init__.py
++++ after/experiments/thai_pilot/__init__.py
+@@ -111,7 +111,8 @@
+ 
+ def _result(text, status, lexemes=(), candidates=(), frames=(), acts=(), issues=(), unknown=(), relations=(),
+             spelling=(), selected_indices=(), *, refined_plan=False, graph_responses=False,
+-            conversation_foundation=False, acknowledge_independent=False, clause_cache=None, origin=None, sources=None, assessment_focus=None,
++            conversation_foundation=False, acknowledge_independent=False, compose_connectives=False,
++            clause_cache=None, origin=None, sources=None, assessment_focus=None,
+             projection_owner=None):
+     valid_indices = (type(selected_indices) is tuple
+                      and all(type(index) is int and 0 <= index < len(candidates) for index in selected_indices)
+@@ -182,7 +183,7 @@
+         response = plan(text, status, offered, inspection_frames, acts, unknown, relations,
+                         spelling=any(p.decision == "COMPETING" for p in spelling), refined=refined_plan,
+                         graph_responses=graph_responses, conversation_foundation=conversation_foundation,
+-                        acknowledge_independent=acknowledge_independent,
++                        acknowledge_independent=acknowledge_independent, compose_connectives=compose_connectives,
+                         repaired=any(p.decision == "ACCEPTED" for p in spelling), _selection=selection)
+     else:
+         response = Plan("ABSTAIN", "ผมยังยืนยันทางอ่านของข้อความนี้ไม่ได้ครับ")
+@@ -252,7 +253,7 @@
+ 
+ 
+ def _recover(originals, origin, budget, lexemes, knowledge, expanded_readings, refinements, foundation, compositional, joint, pragmatic,
+-             rejections, *, progress, role_spans=()):
++             rejections, *, progress, role_spans=(), compose_connectives=False):
+     source = origin.view
+     grounded_spans = {(edge.start, edge.end) for edge in lexemes
+                       if edge.entry.status == "GROUNDED" and edge.entry.sense_id}
+@@ -277,7 +278,8 @@
+                 # A spelling hypothesis does not authorize binding a previous turn.
+                 for candidate in parse(path, None, budget.max_composition_steps, knowledge,
+                                        acquisition_desire=expanded_readings, modal_scopes=refinements,
+-                                       conversation_foundation=foundation, compositional=compositional, pragmatic=pragmatic):
++                                       conversation_foundation=foundation, compositional=compositional, pragmatic=pragmatic,
++                                       compose_connectives=compose_connectives):
+                     owner = _registered_reading(origin, candidate, path, rejections)
+                     if owner is None or owner.candidate.unknown:
+                         continue
+@@ -335,17 +337,20 @@
+ 
+ def analyze(text, *, context=None, budget=Budget(), knowledge=None, external_vocabulary=True,
+             external_semantics=True, profile=None, response_refinements=None, graph_profile=None,
+-            conversation_foundation=None, compositional=None, joint_recovery=None, acknowledge_independent=None):
++            conversation_foundation=None, compositional=None, joint_recovery=None, acknowledge_independent=None,
++            compose_connectives=False):
+     return _analyze_request(text, context=context, budget=budget, knowledge=knowledge,
+                             external_vocabulary=external_vocabulary, external_semantics=external_semantics,
+                             profile=profile, response_refinements=response_refinements, graph_profile=graph_profile,
+                             conversation_foundation=conversation_foundation, compositional=compositional,
+-                            joint_recovery=joint_recovery, acknowledge_independent=acknowledge_independent)
++                            joint_recovery=joint_recovery, acknowledge_independent=acknowledge_independent,
++                            compose_connectives=compose_connectives)
+ 
+ 
+ def _analyze_request(text, *, turn=None, context=None, budget=Budget(), knowledge=None, external_vocabulary=True,
+                      external_semantics=True, profile=None, response_refinements=None, graph_profile=None,
+-                     conversation_foundation=None, compositional=None, joint_recovery=None, acknowledge_independent=None):
++                     conversation_foundation=None, compositional=None, joint_recovery=None, acknowledge_independent=None,
++                     compose_connectives=False):
+     if type(external_vocabulary) is not bool:
+         raise TypeError("invalid_external_vocabulary")
+     if type(external_semantics) is not bool:
+@@ -362,6 +367,8 @@
+         raise TypeError("invalid_compositional")
+     if joint_recovery is not None and type(joint_recovery) is not bool:
+         raise TypeError("invalid_joint_recovery")
++    if type(compose_connectives) is not bool:
++        raise TypeError("invalid_compose_connectives")
+     foundation = external_semantics and (
+         profile is None and graph_profile is None and knowledge is None
+         if conversation_foundation is None else conversation_foundation
+@@ -397,7 +404,7 @@
+                       theme_alternatives=external_semantics and mode in ("D", "E"),
+                       graph_responses=external_semantics and mode == "E" and response_refinements is not False,
+                       foundation=foundation, compositional=composed, joint=joint, external_vocabulary=external_vocabulary,
+-                      acknowledge_independent=acknowledge_independent, turn=turn)
++                      acknowledge_independent=acknowledge_independent, compose_connectives=compose_connectives, turn=turn)
+     if result.status == "ABSTAIN" or not result.view.nfc:
+         return result
+     if external_vocabulary:
+@@ -490,7 +497,7 @@
+ 
+ 
+ def _graph_readings(origin, paths_by_start, lexemes, knowledge, budget, search, rejections, *, refinements, compositional,
+-                    pragmatic, foundation, clause_cache, progress):
++                    pragmatic, foundation, clause_cache, progress, compose_connectives=False):
+     source = origin.view
+     discovered = {}
+     remaining_edges = budget.max_edges - len(lexemes)
+@@ -518,7 +525,7 @@
+     clausal = compositional and bool(knowledge.semantic_concept("PURPOSE"))
+     options = dict(acquisition_desire=True, modal_scopes=refinements,
+                    conversation_foundation=foundation, compositional=compositional, pragmatic=pragmatic,
+-                   clause_cache=clause_cache, analysis_origin=origin)
++                   clause_cache=clause_cache, analysis_origin=origin, compose_connectives=compose_connectives)
+ 
+     def registered_paths(path, *, clausal=False):
+         return tuple(owner
+@@ -562,7 +569,7 @@
+ 
+ def _analyze(text, *, context, budget, knowledge, expanded_readings, refinements, refined_plan,
+              graph_search, theme_alternatives, graph_responses, foundation, compositional, joint, external_vocabulary,
+-             turn, acknowledge_independent=False):
++             turn, acknowledge_independent=False, compose_connectives=False):
+     if context is not None and type(context) is not ContextCue:
+         raise TypeError("invalid_context_cue")
+     if type(budget) is not Budget:
+@@ -577,7 +584,7 @@
+                             noun_graph=graph_search.graph if graph_search is not None else None)
+     finish = partial(_result, refined_plan=refined_plan, graph_responses=graph_responses,
+                      conversation_foundation=foundation, acknowledge_independent=acknowledge_independent,
+-                     clause_cache=clause_cache, origin=origin)
++                     clause_cache=clause_cache, origin=origin, compose_connectives=compose_connectives)
+     lexemes = ()
+     spelling = ()
+     stages = []
+@@ -615,7 +622,7 @@
+                          theme_alternatives=theme_alternatives, conversation_foundation=foundation,
+                          compositional=compositional, pragmatic=pragmatic,
+                          recognize=recognizes_surface if external_vocabulary else None, clause_cache=clause_cache,
+-                         analysis_origin=origin)
++                         analysis_origin=origin, compose_connectives=compose_connectives)
+     try:
+         graph, lexemes = build_lattice(source, budget.max_edges, knowledge)
+     except CapacityLimit as limit:
+@@ -712,7 +719,7 @@
+             recovered, spelling, attempts = _recover(
+                 incomplete_paths, origin, budget, lexemes, knowledge,
+                 expanded_readings, refinements, foundation, compositional, joint, pragmatic, rejections,
+-                progress=progress, role_spans=sorted(role_spans))
++                progress=progress, role_spans=sorted(role_spans), compose_connectives=compose_connectives)
+             _merge_readings(alternatives, recovered)
+             if len(alternatives) > budget.max_paths:
+                 raise CapacityLimit
+@@ -729,7 +736,7 @@
+             extra, observations, graph_partials = _graph_readings(
+                 origin, graph, lexemes, knowledge, budget, graph_search, rejections, refinements=refinements,
+                 compositional=compositional, pragmatic=pragmatic, foundation=foundation,
+-                clause_cache=clause_cache, progress=progress)
++                clause_cache=clause_cache, progress=progress, compose_connectives=compose_connectives)
+             _merge_readings(alternatives, extra)
+             if len(alternatives) + len(graph_partials) > budget.max_paths:
+                 raise CapacityLimit
+--- before/experiments/thai_pilot/grammar.py
++++ after/experiments/thai_pilot/grammar.py
+@@ -1196,15 +1196,17 @@
+     return True
+ 
+ 
+-def _direct_statement(candidate):
++def _direct_statement(candidate, *, allow_event=False):
+     if candidate.unknown or candidate.references or len(candidate.frames) != 1 or len(candidate.acts) != 1:
+         return False
+     frame, = candidate.frames
+     act, = candidate.acts
+     return (frame.scope == "DIRECT" and frame.modality == "ASSERTED"
+             and (act.function == "STATE"
+-                 or (act.function == "SHARE" and frame.predicate == "ACQUIRE" and frame.quantity is not None
+-                     and bool(candidate.graph_inferences))))
++                 or (act.function == "SHARE"
++                     and (allow_event and frame.predicate in ("ACQUIRE", "DO_ACTIVITY", "EAT", "MOVE")
++                          or frame.predicate == "ACQUIRE" and frame.quantity is not None
++                          and bool(candidate.graph_inferences)))))
+ 
+ 
+ def _licensed_argument_fragment(candidate):
+@@ -1239,7 +1241,7 @@
+                     "CONTRAST", cue, qualifier="SHARED_ACTOR")
+ 
+ 
+-def _sequence(tokens, spend, simple, *, clausal=False, assessment=False):
++def _sequence(tokens, spend, simple, *, clausal=False, assessment=False, compose_connectives=False):
+     """Compose explicit links between licensed clauses, without guessing implicit ones."""
+     parts, links = [], []
+     start = 0
+@@ -1257,11 +1259,12 @@
+         return ()
+     parts.append(tokens[start:])
+ 
+-    # Only a pair joined by a licensed coordination cue can extend the
+-    # standalone assessment grammar. Its endpoints must still prove their roles.
++    # Both endpoints must still prove their own direct statements.
+     kind, cue = links[0]
+     period = _kind(cue) == "PUNCTUATION" and cue.surface == "."
+-    assess_pair = (assessment and len(links) == 1 and kind == "COORDINATION"
++    explicit_pair = (compose_connectives and _kind(cue) == "LINK" and cue.transform is None
++                     and kind in ("COORDINATION", "CONTRAST"))
++    assess_pair = (assessment and len(links) == 1 and (kind == "COORDINATION" or explicit_pair)
+                    and cue.entry.status == "GROUNDED"
+                    and (period or _kind(cue) == "LINK" and bool(cue.entry.sense_id))
+                    and cue.inference is None and cue.transform not in ("SPELLING_EDIT", "RESEGMENTED_EDIT"))
+@@ -1277,7 +1280,8 @@
+             for right in following:
+                 spend()
+                 if assess_pair and any(frame.assessment is not None for frame in (*left.frames, *right.frames)):
+-                    if _direct_statement(left) and _direct_statement(right):
++                    if (_direct_statement(left, allow_event=explicit_pair)
++                            and _direct_statement(right, allow_event=explicit_pair)):
+                         combined.append(_combine(left, right, kind, cue))
+                     elif clausal and period:
+                         fragment, statement = (left, right) if left.unknown else (right, left)
+@@ -1324,7 +1328,8 @@
+ 
+ def parse(tokens, context, max_steps, knowledge, *, acquisition_desire=False, modal_scopes=False,
+           theme_alternatives=False, conversation_foundation=False, compositional=False, pragmatic=False,
+-          reattach=False, clausal=False, recognize=None, clause_cache=None, analysis_origin=None):
++          reattach=False, clausal=False, recognize=None, clause_cache=None, analysis_origin=None,
++          compose_connectives=False):
+     """Compose bounded, evidence-linked clauses over one lexical path."""
+     tokens = tuple(token for token in tokens if _kind(token) != "SPACE")
+     if not tokens:
+@@ -1417,7 +1422,8 @@
+                     or (_argument_fragment(part, knowledge, hierarchical, recognize, theme=True)
+                         if has_period and hierarchical else ()))
+ 
+-        explicit = _sequence(tokens, spend, local, clausal=True, assessment=assessment)
++        explicit = _sequence(tokens, spend, local, clausal=True, assessment=assessment,
++                             compose_connectives=compose_connectives)
+         if explicit or any(_kind(t) == "LINK" and _value(t) != "TEMPORAL" for t in tokens):
+             return explicit
+         implicit = tuple(_implicit_elaboration(tokens, spend, simple, knowledge, hierarchical, recognize))
+@@ -1428,6 +1434,6 @@
+ 
+     return (evaluate_clause(tokens, "DIRECT", context, assessment=assessment)
+             or (_reason_fragment(tokens, simple) if conversation_foundation else ())
+-            or _sequence(tokens, spend, simple, assessment=assessment)
++            or _sequence(tokens, spend, simple, assessment=assessment, compose_connectives=compose_connectives)
+             or (tuple(_affect_elaboration(tokens, spend, simple))
+                 if robust and not knowledge.semantic_concept("PURPOSE") else ()))
+--- before/experiments/thai_pilot/planner.py
++++ after/experiments/thai_pilot/planner.py
+@@ -412,7 +412,8 @@
+     return _publish_assessment(view, selection, admission, verdict, (admission,))
+ 
+ 
+-def _plan_supported_assessments(view, selection, frames, acts, relations, *, acknowledge_independent):
++def _plan_supported_assessments(view, selection, frames, acts, relations, *,
++                                acknowledge_independent, compose_connectives):
+     projected = tuple(frame for frame in frames if frame.assessment is not None)
+     required = ((selection.assessment_focus,) if selection.assessment_focus is not None else tuple(
+         frame for owner in selection.owners for frame in owner.candidate.frames if frame.assessment is not None
+@@ -430,35 +431,46 @@
+     if any(not any(frame is offered for offered in projected) for frame in required):
+         return _assessment_abstention((*admissions, AssessmentAdmission("MISSING_ASSESSMENT")), "SUPPORTED")
+     if len(frames) != 1:
+-        if acknowledge_independent and owner is not None:
++        if owner is not None:
+             candidate = owner.candidate
+-            if (_period_boundary(view, selection, owner) is not None
++            boundary = _statement_boundary(view, selection, owner, acknowledge_independent, compose_connectives)
++            if (boundary is not None
+                     and all(len(offered) == len(owned) and all(a is b for a, b in zip(offered, owned))
+                             for offered, owned in ((frames, candidate.frames), (acts, candidate.acts),
+                                                    (relations, candidate.relations)))):
+                 pairs = tuple((owner, frame) for frame in frames)
+-                if reply := _acknowledge_independent(view, selection, pairs, admissions, "SUPPORTED"):
++                link = boundary.entry.concept if boundary.entry.kind == "LINK" else None
++                if reply := _acknowledge_independent(view, selection, pairs, admissions, "SUPPORTED", link=link):
+                     return reply
+         return _assessment_abstention(admissions, "SUPPORTED", reason="UNSAFE_FRAME_COMPOSITION")
+     return _publish_assessment(view, selection, admissions[0], "SUPPORTED", admissions)
+ 
+ 
+-def _period_boundary(view, selection, owner):
++def _statement_boundary(view, selection, owner, acknowledge_independent, compose_connectives):
+     candidate = owner.candidate
+     if (selection.publication_issue(view, owner) or candidate.unknown or candidate.references
+             or len(candidate.frames) != 2 or len(candidate.acts) != 2 or len(candidate.relations) != 1):
+         return None
+     relation, = candidate.relations
+-    if (relation.kind, relation.qualifier, relation.source, relation.target) != ("COORDINATION", None, 0, 1):
++    if (relation.qualifier, relation.source, relation.target) != (None, 0, 1):
+         return None
+     cue = relation.evidence
+-    if not any(edge.evidence is cue and edge.entry.kind == "PUNCTUATION" and edge.surface == "."
+-               and edge.entry.status == "GROUNDED" and edge.transform is None
+-               for edge in candidate.lexical_path):
+-        return None
++    boundary = next((edge for edge in candidate.lexical_path if edge.evidence is cue
++                     and edge.entry.status == "GROUNDED" and edge.transform is None), None)
++    if boundary is None:
++        return None
++    start, end = cue.nfc_span
+     left, right = candidate.acts
+-    start, end = cue.nfc_span
+-    if not left.span[0] < start <= left.span[1] <= end <= right.span[0]:
++    period = (acknowledge_independent and relation.kind == "COORDINATION"
++              and boundary.entry.kind == "PUNCTUATION" and boundary.surface == "."
++              and left.span[0] < start <= left.span[1] <= end <= right.span[0])
++    link = (compose_connectives and relation.kind in ("COORDINATION", "CONTRAST")
++            and boundary.entry.kind == "LINK" and boundary.entry.concept == relation.kind
++            and boundary.entry.sense_id and boundary.inference is None
++            and left.span[1] <= start < end <= right.span[0]
++            and view.nfc[start:end] == boundary.surface
++            and not view.nfc[left.span[1]:start].strip() and not view.nfc[end:right.span[0]].strip())
++    if not (period or link):
+         return None
+     for frame, act in zip(candidate.frames, candidate.acts, strict=True):
+         pieces = tuple(piece for piece in frame.evidence if piece is not cue)
+@@ -466,10 +478,10 @@
+                 or (frame.scope, frame.modality) != ("DIRECT", "ASSERTED") or not pieces
+                 or not all(act.span[0] <= a < b <= act.span[1] for a, b in (p.nfc_span for p in pieces))):
+             return None
+-    return cue
+-
+-
+-def _acknowledge_independent(view, selection, pairs, admissions, verdict):
++    return boundary
++
++
++def _acknowledge_independent(view, selection, pairs, admissions, verdict, *, link=None):
+     grants = []
+     for owner, frame in pairs:
+         if frame.assessment is not None:
+@@ -479,7 +491,8 @@
+                 return None
+         elif (frame.predicate in ("CLASSIFY", "IDENTIFY")
+               or frame.predicate == "ATTRIBUTE" and frame.concept == "ROLE" and frame.object
+-              or frame.predicate == "ACQUIRE" and frame.object and frame.quantity is not None):
++              or frame.predicate == "ACQUIRE" and frame.object and frame.quantity is not None
++              or link is not None and frame.predicate in ("ACQUIRE", "POSSESS", "DO_ACTIVITY", "EAT", "MOVE")):
+             if selection.publication_issue(view, owner) or not any(frame is item for item in owner.candidate.frames):
+                 return None
+             grant = PublicationGrant(owner, frame, selection.origin, ("candidate admission", "exact frame projection"))
+@@ -495,6 +508,8 @@
+         else:
+             clause = (nominal_clause(view, frame, "เป็น") if frame.concept == "ROLE"
+                       else _reported_clause(view, frame))
++            if not clause:
++                return None
+             clauses.append("ที่บอกคือ" + clause)
+     strategy = "ACKNOWLEDGE_INDEPENDENT"
+     if verdict == "AMBIGUOUS":
+@@ -505,13 +520,17 @@
+     witness = grants[0] if len(grants) == 1 else tuple(grants)
+     decision = PublicationDecision(verdict, projection[0] if len(projection) == 1 else projection, basis,
+                                    tuple(item.report for item in admissions), Check.accepted(witness))
+-    return Plan(strategy, "เข้าใจครับ " + ". ".join(clauses), basis, _assessments=admissions, _publication=decision)
+-
+-
+-def _plan_ambiguous_independent(view, selection, admissions):
++    text = (linked_clauses(clauses[0], ((link, clauses[1]),))
++            if link is not None and verdict == "SUPPORTED" else ". ".join(clauses))
++    return Plan(strategy, "เข้าใจครับ " + text, basis, _assessments=admissions, _publication=decision)
++
++
++def _plan_ambiguous_independent(view, selection, admissions, acknowledge_independent, compose_connectives):
+     first, *peers = selection.owners
+-    cue = _period_boundary(view, selection, first)
+-    if cue is None or any(_period_boundary(view, selection, owner) is not cue for owner in peers):
++    boundary = _statement_boundary(view, selection, first, acknowledge_independent, compose_connectives)
++    if boundary is None or any(
++            _statement_boundary(view, selection, owner, acknowledge_independent, compose_connectives) is not boundary
++            for owner in peers):
+         return None
+     shared = []
+     for index, frame in enumerate(first.candidate.frames):
+@@ -521,7 +540,8 @@
+             shared.append(frame)
+     if len(shared) != 1:
+         return None
+-    return _acknowledge_independent(view, selection, ((first, shared[0]),), admissions, "AMBIGUOUS")
++    link = boundary.entry.concept if boundary.entry.kind == "LINK" else None
++    return _acknowledge_independent(view, selection, ((first, shared[0]),), admissions, "AMBIGUOUS", link=link)
+ 
+ 
+ def _plan_independent_assessment(view, selection, readings, frames, acts, relations, unknown):
+@@ -648,7 +668,7 @@
+ 
+ def plan(view, status, candidates, frames, acts, unknown, relations=(), *, spelling=False, refined=False,
+          graph_responses=False, conversation_foundation=False, repaired=False, acknowledge_independent=False,
+-         _selection=None):
++         compose_connectives=False, _selection=None):
+     if status == "ABSTAIN" or _selection is not None and search_is_incomplete(_selection.origin):
+         return Plan("ABSTAIN", "ข้อความนี้มีทางอ่านมากเกินกว่าจะสรุปได้ ลองแบ่งเป็นช่วงสั้น ๆ ได้ไหมครับ?")
+     if status == "UNSUPPORTED":
+@@ -675,7 +695,8 @@
+     if status == "SUPPORTED":
+         if _selection is not None:
+             if response := _plan_supported_assessments(view, _selection, frames, acts, relations,
+-                                                       acknowledge_independent=acknowledge_independent):
++                                                       acknowledge_independent=acknowledge_independent,
++                                                       compose_connectives=compose_connectives):
+                 return response
+         elif len(frames) == 1 and (slots := assessment_shape(frames[0])):
+             # Frozen S1 uses a neutral view for typed previews. No source authority is attached.
+@@ -733,7 +754,8 @@
+             )) for owner in _selection.owners for frame in owner.candidate.frames if frame.assessment is not None)
+             if any(admission.proof is None for admission in admissions):
+                 return _assessment_abstention(admissions)
+-            if acknowledge_independent and (reply := _plan_ambiguous_independent(view, _selection, admissions)):
++            if (acknowledge_independent or compose_connectives) and (reply := _plan_ambiguous_independent(
++                    view, _selection, admissions, acknowledge_independent, compose_connectives)):
+                 return reply
+             if admissions:
+                 return Plan("CLARIFY_PHRASE", "ข้อความนี้อ่านได้หลายแบบครับ ช่วยขยายความส่วนที่กำลังประเมินได้ไหมครับ?",

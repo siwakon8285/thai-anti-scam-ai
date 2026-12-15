@@ -1,0 +1,535 @@
+R2 B · Pilot Opt-in Multi-turn · r2-b-1
+:help :reset :new :summary :quit :fail-next
+:new · r2-b-2
+
+FIELD           | VALUE
+----------------|------
+CASE            | 1
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 1
+INPUT           | 'ฉันกำลังทำโครงการห้องสมุด'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [10, 17], "text": "โครงการ"}]
+PLAN            | "MEMORY_UPDATE"
+RESPONSE        | "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 5, "preview": [{"surface": "ฉัน", "transform": "EMPTY", "canonical": "ฉัน", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.007", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 3], "span_raw": [0, 3]}, {"surface": "กำลัง", "transform": "EMPTY", "canonical": "กำลัง", "kind": "PROGRESSIVE", "concept": "ONGOING", "status": "GROUNDED", "sense_id": "s.063", "source": "R7_PROJECT_RESOURCE", "span_nfc": [3, 8], "span_raw": [3, 8]}, {"surface": "ทำ", "transform": "EMPTY", "canonical": "ทำ", "kind": "VERB", "concept": "DO", "status": "GROUNDED", "sense_id": "s.023", "source": "R7_PROJECT_RESOURCE", "span_nfc": [8, 10], "span_raw": [8, 10]}, {"surface": "ห้องสมุด", "transform": "EMPTY", "canonical": "ห้องสมุด", "kind": "NOUN", "concept": "ห้องสมุด", "status": "GROUNDED", "sense_id": "s.156", "source": "R12_PROJECT_RESOURCE", "span_nfc": [17, 25], "span_raw": [17, 25]}, {"surface": "สมุด", "transform": "EMPTY", "canonical": "สมุด", "kind": "NOUN", "concept": "สมุด", "status": "GROUNDED", "sense_id": "s.153", "source": "R12_PROJECT_RESOURCE", "span_nfc": [21, 25], "span_raw": [21, 25]}], "resource_boundaries": {"total": 6, "preview": [{"surface": "โครงการ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [10, 17], "span_raw": [10, 17], "synsets": ["pwn:3.0:00795720-n", "pwn:3.0:05899087-n"]}, {"surface": "โครง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [10, 14], "span_raw": [10, 14], "synsets": ["pwn:3.0:03391301-n", "pwn:3.0:04226537-n", "pwn:3.0:05584152-n"]}, {"surface": "โค", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [10, 12], "span_raw": [10, 12], "synsets": ["pwn:3.0:02403003-n"]}, {"surface": "รง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 14], "span_raw": [12, 14], "synsets": ["pwn:3.0:14898364-n"]}, {"surface": "การ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [14, 17], "span_raw": [14, 17], "synsets": []}, {"surface": "กา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [14, 16], "span_raw": [14, 16], "synsets": ["pwn:3.0:01579028-n", "pwn:3.0:04398044-n", "pwn:3.0:13768154-n"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "SET", "status": "WRITE", "validation": "WRITE", "reading": {"op": "SET", "predicate": "PROJECT", "reference": "EMPTY", "label": "ห้องสมุด", "payload": {"label": "ห้องสมุด", "modality": "ASSERTED"}, "construction": "DISCOURSE_SET_PROJECT", "antecedent": "EMPTY", "raw_spans": [[0, 25], [0, 3], [3, 10], [17, 25]]}, "write_proposal": "PREPARED", "basis": ["WRITE", "SET:PROJECT"], "sources": []}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "ฉันกำลังทำโครงการห้องสมุด", "runtime_input": "ฉันกำลังทำโครงการห้องสมุด", "normalized": "ฉันกำลังทำโครงการห้องสมุด", "conversation_normalized": "ฉันกำลังทำโครงการห้องสมุด", "pilot_raw": "ฉันกำลังทำโครงการห้องสมุด", "pilot_nfc": "ฉันกำลังทำโครงการห้องสมุด"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "MEMORY_UPDATE", "response_provenance": ["MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": {"strategy": "MEMORY_UPDATE", "goal": "EMPTY", "basis": ["WRITE", "SET:PROJECT"], "answer_availability": "EMPTY"}}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 2
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 2
+INPUT           | 'ผมอยากให้หมูกินเยอะๆ'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [9, 12], "text": "หมู"}, {"span_nfc": [15, 17], "text": "เย"}]
+PLAN            | "UNSUPPORTED"
+RESPONSE        | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 8, "preview": [{"surface": "ผม", "transform": "EMPTY", "canonical": "ผม", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 2], "span_raw": [0, 2]}, {"surface": "อยาก", "transform": "EMPTY", "canonical": "อยาก", "kind": "MODAL", "concept": "DESIRED", "status": "GROUNDED", "sense_id": "s.062", "source": "R7_PROJECT_RESOURCE", "span_nfc": [2, 6], "span_raw": [2, 6]}, {"surface": "อยาก", "transform": "EMPTY", "canonical": "อยาก", "kind": "DESIRE", "concept": "WANT", "status": "GROUNDED", "sense_id": "s.125", "source": "R11_PROJECT_RESOURCE", "span_nfc": [2, 6], "span_raw": [2, 6]}, {"surface": "ให้", "transform": "EMPTY", "canonical": "ให้", "kind": "BENEFACTIVE", "concept": "BENEFICIARY", "status": "GROUNDED", "sense_id": "r23.benefactive.person", "source": "R23_PROJECT_RESOURCE", "span_nfc": [6, 9], "span_raw": [6, 9]}, {"surface": "กิน", "transform": "EMPTY", "canonical": "กิน", "kind": "VERB", "concept": "EMPTY", "status": "LEXICAL_ONLY", "sense_id": "s.180", "source": "R12_PROJECT_RESOURCE", "span_nfc": [12, 15], "span_raw": [12, 15]}, {"surface": "กิน", "transform": "EMPTY", "canonical": "กิน", "kind": "VERB", "concept": "EAT", "status": "GROUNDED", "sense_id": "s.024", "source": "R7_PROJECT_RESOURCE", "span_nfc": [12, 15], "span_raw": [12, 15]}, {"surface": "อะ", "transform": "EMPTY", "canonical": "อะ", "kind": "PARTICLE", "concept": "FINAL", "status": "GROUNDED", "sense_id": "s.085", "source": "R7_PROJECT_RESOURCE", "span_nfc": [17, 19], "span_raw": [17, 19]}, {"surface": "ๆ", "transform": "EMPTY", "canonical": "ๆ", "kind": "REPEAT", "concept": "REPETITION", "status": "GROUNDED", "sense_id": "s.071", "source": "R7_PROJECT_RESOURCE", "span_nfc": [19, 20], "span_raw": [19, 20]}], "resource_boundaries": {"total": 3, "preview": [{"surface": "หมู", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [9, 12], "span_raw": [9, 12], "synsets": ["pwn:3.0:02395003-n", "pwn:3.0:02395406-n", "pwn:3.0:07668702-n", "pwn:3.0:10243988-n"]}, {"surface": "เยอะ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [15, 19], "span_raw": [15, 19], "synsets": []}, {"surface": "เย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [15, 17], "span_raw": [15, 17], "synsets": []}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE", "reading": "EMPTY", "write_proposal": "EMPTY"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "ผมอยากให้หมูกินเยอะๆ", "runtime_input": "ผมอยากให้หมูกินเยอะๆ", "normalized": "ผมอยากให้หมูกินเยอะๆ", "conversation_normalized": "ผมอยากให้หมูกินเยอะๆ", "pilot_raw": "ผมอยากให้หมูกินเยอะๆ", "pilot_nfc": "ผมอยากให้หมูกินเยอะๆ"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "UNSUPPORTED", "response_provenance": ["PILOT_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": "EMPTY"}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 3
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 3
+INPUT           | 'กลับมาเรื่องโครงการห้องสมุด'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [0, 4], "text": "กลับ"}, {"span_nfc": [6, 19], "text": "เรื่องโครงการ"}]
+PLAN            | "MEMORY_TOPIC"
+RESPONSE        | "กลับมาเรื่องห้องสมุดแล้ว อยากคุยส่วนไหนต่อครับ?"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "กลับมาเรื่องห้องสมุดแล้ว อยากคุยส่วนไหนต่อครับ?"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 4, "preview": [{"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "ห้องสมุด", "transform": "EMPTY", "canonical": "ห้องสมุด", "kind": "NOUN", "concept": "ห้องสมุด", "status": "GROUNDED", "sense_id": "s.156", "source": "R12_PROJECT_RESOURCE", "span_nfc": [19, 27], "span_raw": [19, 27]}, {"surface": "สมุด", "transform": "EMPTY", "canonical": "สมุด", "kind": "NOUN", "concept": "สมุด", "status": "GROUNDED", "sense_id": "s.153", "source": "R12_PROJECT_RESOURCE", "span_nfc": [23, 27], "span_raw": [23, 27]}], "resource_boundaries": {"total": 12, "preview": [{"surface": "กลับมา", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [0, 6], "span_raw": [0, 6], "synsets": []}, {"surface": "กลับ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 4], "span_raw": [0, 4], "synsets": ["pwn:3.0:00121214-v", "pwn:3.0:02004874-v", "pwn:3.0:02078294-v"]}, {"surface": "ลับ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [1, 4], "span_raw": [1, 4], "synsets": ["pwn:3.0:00416045-a", "pwn:3.0:01246601-v", "pwn:3.0:01247181-v", "pwn:3.0:01247322-v", "pwn:3.0:01707404-a", "pwn:3.0:02089514-a", "pwn:3.0:02090069-a", "pwn:3.0:02117534-v"]}, {"surface": "เรื่อง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [6, 12], "span_raw": [6, 12], "synsets": ["pwn:3.0:00029378-n", "pwn:3.0:01107359-n", "pwn:3.0:06369829-n", "pwn:3.0:07289831-n"]}, {"surface": "เรื่อ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [6, 11], "span_raw": [6, 11], "synsets": []}, {"surface": "อง", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [10, 12], "span_raw": [10, 12], "synsets": []}, {"surface": "โครงการ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 19], "span_raw": [12, 19], "synsets": ["pwn:3.0:00795720-n", "pwn:3.0:05899087-n"]}, {"surface": "โครง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 16], "span_raw": [12, 16], "synsets": ["pwn:3.0:03391301-n", "pwn:3.0:04226537-n", "pwn:3.0:05584152-n"]}, {"surface": "โค", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 14], "span_raw": [12, 14], "synsets": ["pwn:3.0:02403003-n"]}, {"surface": "รง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [14, 16], "span_raw": [14, 16], "synsets": ["pwn:3.0:14898364-n"]}, {"surface": "การ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [16, 19], "span_raw": [16, 19], "synsets": []}, {"surface": "กา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [16, 18], "span_raw": [16, 18], "synsets": ["pwn:3.0:01579028-n", "pwn:3.0:04398044-n", "pwn:3.0:13768154-n"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "TOPIC", "status": "TOPIC", "validation": "TOPIC", "reading": {"op": "TOPIC", "predicate": "PROJECT", "reference": "EMPTY", "label": "ห้องสมุด", "payload": "NOT_EXPOSED", "construction": "TOPIC_PROJECT", "antecedent": "EMPTY", "raw_spans": [[0, 27], [19, 27]]}, "write_proposal": "EMPTY", "basis": ["TOPIC", "TOPIC:PROJECT", "t1:r1:b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9"], "sources": [{"slot": "PROJECT", "source_turn": "t1", "revision": 1, "status": "DISCOURSE"}]}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "กลับมาเรื่องโครงการห้องสมุด", "runtime_input": "กลับมาเรื่องโครงการห้องสมุด", "normalized": "กลับมาเรื่องโครงการห้องสมุด", "conversation_normalized": "กลับมาเรื่องโครงการห้องสมุด", "pilot_raw": "กลับมาเรื่องโครงการห้องสมุด", "pilot_nfc": "กลับมาเรื่องโครงการห้องสมุด"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "MEMORY_TOPIC", "response_provenance": ["MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": {"strategy": "MEMORY_TOPIC", "goal": "EMPTY", "basis": ["TOPIC", "TOPIC:PROJECT", "t1:r1:b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9"], "answer_availability": "EMPTY"}}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 4
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 4
+INPUT           | 'อยากให้หาเล่มง่าย'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [7, 9], "text": "หา"}, {"span_nfc": [13, 17], "text": "ง่าย"}]
+PLAN            | "MEMORY_UPDATE"
+RESPONSE        | "เข้าใจครับ อยากให้หาเล่มง่าย"
+CONTEXT         | "t3"
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "เข้าใจครับ อยากให้หาเล่มง่าย"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 5, "preview": [{"surface": "อยาก", "transform": "EMPTY", "canonical": "อยาก", "kind": "MODAL", "concept": "DESIRED", "status": "GROUNDED", "sense_id": "s.062", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 4], "span_raw": [0, 4]}, {"surface": "อยาก", "transform": "EMPTY", "canonical": "อยาก", "kind": "DESIRE", "concept": "WANT", "status": "GROUNDED", "sense_id": "s.125", "source": "R11_PROJECT_RESOURCE", "span_nfc": [0, 4], "span_raw": [0, 4]}, {"surface": "ให้", "transform": "EMPTY", "canonical": "ให้", "kind": "BENEFACTIVE", "concept": "BENEFICIARY", "status": "GROUNDED", "sense_id": "r23.benefactive.person", "source": "R23_PROJECT_RESOURCE", "span_nfc": [4, 7], "span_raw": [4, 7]}, {"surface": "เล่ม", "transform": "EMPTY", "canonical": "เล่ม", "kind": "CLASSIFIER", "concept": "EMPTY", "status": "LEXICAL_ONLY", "sense_id": "s.177", "source": "R12_PROJECT_RESOURCE", "span_nfc": [9, 13], "span_raw": [9, 13]}, {"surface": "เล่ม", "transform": "EMPTY", "canonical": "เล่ม", "kind": "CLASSIFIER", "concept": "VOLUME", "status": "GROUNDED", "sense_id": "r23.volume.count", "source": "R23_PROJECT_RESOURCE", "span_nfc": [9, 13], "span_raw": [9, 13]}], "resource_boundaries": {"total": 4, "preview": [{"surface": "ให้หา", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [4, 9], "span_raw": [4, 9], "synsets": []}, {"surface": "หา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [7, 9], "span_raw": [7, 9], "synsets": ["pwn:3.0:01203369-v", "pwn:3.0:01317723-v", "pwn:3.0:02153709-v", "pwn:3.0:02212275-v", "pwn:3.0:02213336-v"]}, {"surface": "ง่าย", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [13, 17], "span_raw": [13, 17], "synsets": ["pwn:3.0:00749230-a"]}, {"surface": "ง่า", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [13, 16], "span_raw": [13, 16], "synsets": []}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "SET", "status": "WRITE", "validation": "WRITE", "reading": {"op": "SET", "predicate": "INTENT", "reference": "ACTIVE", "label": "ห้องสมุด", "payload": {"label": "หาเล่มง่าย", "modality": "DESIRED"}, "construction": "DISCOURSE_SET_INTENT_VOLUME_LOOKUP", "antecedent": "t3", "raw_spans": [[0, 17], [0, 7], [7, 17], [7, 9], [9, 13], [13, 17]]}, "write_proposal": "PREPARED", "basis": ["WRITE", "SET:INTENT", "antecedent:t3", "reference:ACTIVE"], "sources": []}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "อยากให้หาเล่มง่าย", "runtime_input": "อยากให้หาเล่มง่าย", "normalized": "อยากให้หาเล่มง่าย", "conversation_normalized": "อยากให้หาเล่มง่าย", "pilot_raw": "อยากให้หาเล่มง่าย", "pilot_nfc": "อยากให้หาเล่มง่าย"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "MEMORY_UPDATE", "response_provenance": ["MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN", "CONTEXT_RESOLUTION"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": {"strategy": "MEMORY_UPDATE", "goal": "EMPTY", "basis": ["WRITE", "SET:INTENT", "antecedent:t3", "reference:ACTIVE"], "answer_availability": "EMPTY"}}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 5
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 5
+INPUT           | 'จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [0, 5], "text": "จำไว้"}, {"span_nfc": [9, 14], "text": "เป้าห"}, {"span_nfc": [16, 24], "text": "ยโครงการ"}, {"span_nfc": [35, 47], "text": "เปิดวันเสาร์"}]
+PLAN            | "MEMORY_UPDATE"
+RESPONSE        | "จำไว้ให้แล้วครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "จำไว้ให้แล้วครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 6, "preview": [{"surface": "ว่า", "transform": "EMPTY", "canonical": "ว่า", "kind": "CONTENT_LINK", "concept": "CONTENT", "status": "GROUNDED", "sense_id": "r17.content.sense", "source": "R17_PROJECT_RESOURCE", "span_nfc": [5, 8], "span_raw": [5, 8]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [14, 16], "span_raw": [14, 16]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [14, 16], "span_raw": [14, 16]}, {"surface": "ห้องสมุด", "transform": "EMPTY", "canonical": "ห้องสมุด", "kind": "NOUN", "concept": "ห้องสมุด", "status": "GROUNDED", "sense_id": "s.156", "source": "R12_PROJECT_RESOURCE", "span_nfc": [24, 32], "span_raw": [24, 32]}, {"surface": "สมุด", "transform": "EMPTY", "canonical": "สมุด", "kind": "NOUN", "concept": "สมุด", "status": "GROUNDED", "sense_id": "s.153", "source": "R12_PROJECT_RESOURCE", "span_nfc": [28, 32], "span_raw": [28, 32]}, {"surface": "คือ", "transform": "EMPTY", "canonical": "คือ", "kind": "LINK", "concept": "ELABORATION", "status": "GROUNDED", "sense_id": "s.100", "source": "R8_PROJECT_RESOURCE", "span_nfc": [32, 35], "span_raw": [32, 35]}], "resource_boundaries": {"total": 19, "preview": [{"surface": "จำไว้", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [0, 5], "span_raw": [0, 5], "synsets": []}, {"surface": "จำ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 2], "span_raw": [0, 2], "synsets": ["pwn:3.0:00604576-v", "pwn:3.0:00607780-v"]}, {"surface": "ไว้", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [2, 5], "span_raw": [2, 5], "synsets": []}, {"surface": "เป้าหมาย", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [9, 17], "span_raw": [9, 17], "synsets": ["pwn:3.0:05980875-n", "pwn:3.0:07262108-n", "pwn:3.0:08513072-n", "pwn:3.0:10470460-n"]}, {"surface": "เป้า", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [9, 13], "span_raw": [9, 13], "synsets": ["pwn:3.0:04394261-n", "pwn:3.0:05597734-n", "pwn:3.0:07262108-n"]}, {"surface": "หมาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [13, 17], "span_raw": [13, 17], "synsets": []}, {"surface": "หมา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [13, 16], "span_raw": [13, 16], "synsets": ["pwn:3.0:02084071-n"]}, {"surface": "มาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [14, 17], "span_raw": [14, 17], "synsets": []}, {"surface": "โครงการ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [17, 24], "span_raw": [17, 24], "synsets": ["pwn:3.0:00795720-n", "pwn:3.0:05899087-n"]}, {"surface": "โครง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [17, 21], "span_raw": [17, 21], "synsets": ["pwn:3.0:03391301-n", "pwn:3.0:04226537-n", "pwn:3.0:05584152-n"]}, {"surface": "โค", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [17, 19], "span_raw": [17, 19], "synsets": ["pwn:3.0:02403003-n"]}, {"surface": "รง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [19, 21], "span_raw": [19, 21], "synsets": ["pwn:3.0:14898364-n"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "SET", "status": "WRITE", "validation": "WRITE", "reading": {"op": "SET", "predicate": "GOAL", "reference": "EMPTY", "label": "ห้องสมุด", "payload": {"label": "เปิดวันเสาร์", "modality": "ASSERTED"}, "construction": "SET_GOAL", "antecedent": "EMPTY", "raw_spans": [[0, 47], [0, 8], [9, 17], [24, 32], [35, 47]]}, "write_proposal": "PREPARED", "basis": ["WRITE", "SET:GOAL"], "sources": []}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์", "runtime_input": "จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์", "normalized": "จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์", "conversation_normalized": "จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์", "pilot_raw": "จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์", "pilot_nfc": "จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "MEMORY_UPDATE", "response_provenance": ["MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": {"strategy": "MEMORY_UPDATE", "goal": "EMPTY", "basis": ["WRITE", "SET:GOAL"], "answer_availability": "EMPTY"}}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 6
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 6
+INPUT           | 'เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [0, 5], "text": "เป้าห"}, {"span_nfc": [7, 15], "text": "ยโครงการ"}, {"span_nfc": [29, 37], "text": "ฝากจำไว้"}]
+PLAN            | "MEMORY_READ"
+RESPONSE        | "เป้าหมายที่บอกไว้คือเปิดวันเสาร์ครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "เป้าหมายที่บอกไว้คือเปิดวันเสาร์ครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 11, "preview": [{"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [5, 7], "span_raw": [5, 7]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [5, 7], "span_raw": [5, 7]}, {"surface": "ห้องสมุด", "transform": "EMPTY", "canonical": "ห้องสมุด", "kind": "NOUN", "concept": "ห้องสมุด", "status": "GROUNDED", "sense_id": "s.156", "source": "R12_PROJECT_RESOURCE", "span_nfc": [15, 23], "span_raw": [15, 23]}, {"surface": "สมุด", "transform": "EMPTY", "canonical": "สมุด", "kind": "NOUN", "concept": "สมุด", "status": "GROUNDED", "sense_id": "s.153", "source": "R12_PROJECT_RESOURCE", "span_nfc": [19, 23], "span_raw": [19, 23]}, {"surface": "ที่", "transform": "EMPTY", "canonical": "ที่", "kind": "LOCATIVE", "concept": "LOCATIVE", "status": "GROUNDED", "sense_id": "s.051", "source": "R7_PROJECT_RESOURCE", "span_nfc": [23, 26], "span_raw": [23, 26]}, {"surface": "ฉัน", "transform": "EMPTY", "canonical": "ฉัน", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.007", "source": "R7_PROJECT_RESOURCE", "span_nfc": [26, 29], "span_raw": [26, 29]}, {"surface": "คือ", "transform": "EMPTY", "canonical": "คือ", "kind": "LINK", "concept": "ELABORATION", "status": "GROUNDED", "sense_id": "s.100", "source": "R8_PROJECT_RESOURCE", "span_nfc": [37, 40], "span_raw": [37, 40]}, {"surface": "อะ", "transform": "EMPTY", "canonical": "อะ", "kind": "PARTICLE", "concept": "FINAL", "status": "GROUNDED", "sense_id": "s.085", "source": "R7_PROJECT_RESOURCE", "span_nfc": [40, 42], "span_raw": [40, 42]}, {"surface": "อะไร", "transform": "EMPTY", "canonical": "อะไร", "kind": "WH", "concept": "THEME", "status": "GROUNDED", "sense_id": "s.052", "source": "R7_PROJECT_RESOURCE", "span_nfc": [40, 44], "span_raw": [40, 44]}, {"surface": "ไร", "transform": "EMPTY", "canonical": "ไร", "kind": "NOUN", "concept": "MITE", "status": "GROUNDED", "sense_id": "s.048", "source": "R7_PROJECT_RESOURCE", "span_nfc": [42, 44], "span_raw": [42, 44]}, {"surface": "ไร", "transform": "WH_SHORT", "canonical": "อะไร", "kind": "WH", "concept": "THEME", "status": "GROUNDED", "sense_id": "s.052", "source": "R7_PROJECT_RESOURCE", "span_nfc": [42, 44], "span_raw": [42, 44]}], "resource_boundaries": {"total": 16, "preview": [{"surface": "เป้าหมาย", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 8], "span_raw": [0, 8], "synsets": ["pwn:3.0:05980875-n", "pwn:3.0:07262108-n", "pwn:3.0:08513072-n", "pwn:3.0:10470460-n"]}, {"surface": "เป้า", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 4], "span_raw": [0, 4], "synsets": ["pwn:3.0:04394261-n", "pwn:3.0:05597734-n", "pwn:3.0:07262108-n"]}, {"surface": "หมาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [4, 8], "span_raw": [4, 8], "synsets": []}, {"surface": "หมา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [4, 7], "span_raw": [4, 7], "synsets": ["pwn:3.0:02084071-n"]}, {"surface": "มาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [5, 8], "span_raw": [5, 8], "synsets": []}, {"surface": "โครงการ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 15], "span_raw": [8, 15], "synsets": ["pwn:3.0:00795720-n", "pwn:3.0:05899087-n"]}, {"surface": "โครง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 12], "span_raw": [8, 12], "synsets": ["pwn:3.0:03391301-n", "pwn:3.0:04226537-n", "pwn:3.0:05584152-n"]}, {"surface": "โค", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 10], "span_raw": [8, 10], "synsets": ["pwn:3.0:02403003-n"]}, {"surface": "รง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [10, 12], "span_raw": [10, 12], "synsets": ["pwn:3.0:14898364-n"]}, {"surface": "การ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [12, 15], "span_raw": [12, 15], "synsets": []}, {"surface": "กา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 14], "span_raw": [12, 14], "synsets": ["pwn:3.0:01579028-n", "pwn:3.0:04398044-n", "pwn:3.0:13768154-n"]}, {"surface": "ฝาก", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [29, 32], "span_raw": [29, 32], "synsets": ["pwn:3.0:02200498-v", "pwn:3.0:02310855-v", "pwn:3.0:02729414-v"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "READ", "status": "FOUND", "validation": "FOUND", "reading": {"op": "READ", "predicate": "GOAL", "reference": "EMPTY", "label": "ห้องสมุด", "payload": "NOT_EXPOSED", "construction": "READ_GOAL", "antecedent": "EMPTY", "raw_spans": [[0, 44], [0, 8], [15, 23]]}, "write_proposal": "EMPTY", "basis": ["FOUND", "READ:GOAL", "t5:r3:b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9"], "sources": [{"slot": "GOAL", "source_turn": "t5", "revision": 3, "status": "ASSERTED"}]}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "runtime_input": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "normalized": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "conversation_normalized": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "pilot_raw": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "pilot_nfc": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "MEMORY_READ", "response_provenance": ["MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": {"strategy": "MEMORY_READ", "goal": "EMPTY", "basis": ["FOUND", "READ:GOAL", "t5:r3:b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9"], "answer_availability": "FOUND"}}
+Next turn uses an incomplete RAM-sink write.
+
+FIELD           | VALUE
+----------------|------
+CASE            | 7
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 7
+INPUT           | 'แก้เป้าหมายโครงการห้องสมุดเป็นเปิดวันอาทิตย์'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [0, 8], "text": "แก้เป้าห"}, {"span_nfc": [10, 18], "text": "ยโครงการ"}, {"span_nfc": [30, 44], "text": "เปิดวันอาทิตย์"}]
+PLAN            | "MEMORY_UPDATE"
+RESPONSE        | "แก้เป้าหมายเป็นเปิดวันอาทิตย์แล้วครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLICATION_UNCONFIRMED"
+ERROR           | EMPTY
+DELIVERED       | EMPTY
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 6, "preview": [{"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [8, 10], "span_raw": [8, 10]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [8, 10], "span_raw": [8, 10]}, {"surface": "ห้องสมุด", "transform": "EMPTY", "canonical": "ห้องสมุด", "kind": "NOUN", "concept": "ห้องสมุด", "status": "GROUNDED", "sense_id": "s.156", "source": "R12_PROJECT_RESOURCE", "span_nfc": [18, 26], "span_raw": [18, 26]}, {"surface": "สมุด", "transform": "EMPTY", "canonical": "สมุด", "kind": "NOUN", "concept": "สมุด", "status": "GROUNDED", "sense_id": "s.153", "source": "R12_PROJECT_RESOURCE", "span_nfc": [22, 26], "span_raw": [22, 26]}, {"surface": "เป็น", "transform": "EMPTY", "canonical": "เป็น", "kind": "COPULA", "concept": "ROLE", "status": "GROUNDED", "sense_id": "s.120", "source": "R11_PROJECT_RESOURCE", "span_nfc": [26, 30], "span_raw": [26, 30]}, {"surface": "เป็น", "transform": "EMPTY", "canonical": "เป็น", "kind": "SKILL", "concept": "PROCEDURAL", "status": "GROUNDED", "sense_id": "s.121", "source": "R11_PROJECT_RESOURCE", "span_nfc": [26, 30], "span_raw": [26, 30]}], "resource_boundaries": {"total": 19, "preview": [{"surface": "แก้", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 3], "span_raw": [0, 3], "synsets": ["pwn:3.0:00304100-v", "pwn:3.0:01284461-v"]}, {"surface": "เป้าหมาย", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [3, 11], "span_raw": [3, 11], "synsets": ["pwn:3.0:05980875-n", "pwn:3.0:07262108-n", "pwn:3.0:08513072-n", "pwn:3.0:10470460-n"]}, {"surface": "เป้า", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [3, 7], "span_raw": [3, 7], "synsets": ["pwn:3.0:04394261-n", "pwn:3.0:05597734-n", "pwn:3.0:07262108-n"]}, {"surface": "หมาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [7, 11], "span_raw": [7, 11], "synsets": []}, {"surface": "หมา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [7, 10], "span_raw": [7, 10], "synsets": ["pwn:3.0:02084071-n"]}, {"surface": "มาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [8, 11], "span_raw": [8, 11], "synsets": []}, {"surface": "โครงการ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [11, 18], "span_raw": [11, 18], "synsets": ["pwn:3.0:00795720-n", "pwn:3.0:05899087-n"]}, {"surface": "โครง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [11, 15], "span_raw": [11, 15], "synsets": ["pwn:3.0:03391301-n", "pwn:3.0:04226537-n", "pwn:3.0:05584152-n"]}, {"surface": "โค", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [11, 13], "span_raw": [11, 13], "synsets": ["pwn:3.0:02403003-n"]}, {"surface": "รง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [13, 15], "span_raw": [13, 15], "synsets": ["pwn:3.0:14898364-n"]}, {"surface": "การ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [15, 18], "span_raw": [15, 18], "synsets": []}, {"surface": "กา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [15, 17], "span_raw": [15, 17], "synsets": ["pwn:3.0:01579028-n", "pwn:3.0:04398044-n", "pwn:3.0:13768154-n"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "CORRECT", "status": "PUBLICATION_UNCONFIRMED", "validation": "WRITE", "reading": {"op": "CORRECT", "predicate": "GOAL", "reference": "EMPTY", "label": "ห้องสมุด", "payload": {"label": "เปิดวันอาทิตย์", "modality": "ASSERTED"}, "construction": "CORRECT_GOAL", "antecedent": "EMPTY", "raw_spans": [[0, 44], [0, 3], [3, 11], [18, 26], [30, 44]]}, "write_proposal": "PREPARED", "basis": ["WRITE", "CORRECT:GOAL"], "sources": []}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "แก้เป้าหมายโครงการห้องสมุดเป็นเปิดวันอาทิตย์", "runtime_input": "แก้เป้าหมายโครงการห้องสมุดเป็นเปิดวันอาทิตย์", "normalized": "แก้เป้าหมายโครงการห้องสมุดเป็นเปิดวันอาทิตย์", "conversation_normalized": "แก้เป้าหมายโครงการห้องสมุดเป็นเปิดวันอาทิตย์", "pilot_raw": "แก้เป้าหมายโครงการห้องสมุดเป็นเปิดวันอาทิตย์", "pilot_nfc": "แก้เป้าหมายโครงการห้องสมุดเป็นเปิดวันอาทิตย์"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "MEMORY_UPDATE", "response_provenance": ["MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": {"strategy": "MEMORY_UPDATE", "goal": "EMPTY", "basis": ["WRITE", "CORRECT:GOAL"], "answer_availability": "EMPTY"}}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 8
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 8
+INPUT           | 'เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [0, 5], "text": "เป้าห"}, {"span_nfc": [7, 15], "text": "ยโครงการ"}, {"span_nfc": [29, 37], "text": "ฝากจำไว้"}]
+PLAN            | "MEMORY_READ"
+RESPONSE        | "เป้าหมายที่บอกไว้คือเปิดวันเสาร์ครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "เป้าหมายที่บอกไว้คือเปิดวันเสาร์ครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 11, "preview": [{"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [5, 7], "span_raw": [5, 7]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [5, 7], "span_raw": [5, 7]}, {"surface": "ห้องสมุด", "transform": "EMPTY", "canonical": "ห้องสมุด", "kind": "NOUN", "concept": "ห้องสมุด", "status": "GROUNDED", "sense_id": "s.156", "source": "R12_PROJECT_RESOURCE", "span_nfc": [15, 23], "span_raw": [15, 23]}, {"surface": "สมุด", "transform": "EMPTY", "canonical": "สมุด", "kind": "NOUN", "concept": "สมุด", "status": "GROUNDED", "sense_id": "s.153", "source": "R12_PROJECT_RESOURCE", "span_nfc": [19, 23], "span_raw": [19, 23]}, {"surface": "ที่", "transform": "EMPTY", "canonical": "ที่", "kind": "LOCATIVE", "concept": "LOCATIVE", "status": "GROUNDED", "sense_id": "s.051", "source": "R7_PROJECT_RESOURCE", "span_nfc": [23, 26], "span_raw": [23, 26]}, {"surface": "ฉัน", "transform": "EMPTY", "canonical": "ฉัน", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.007", "source": "R7_PROJECT_RESOURCE", "span_nfc": [26, 29], "span_raw": [26, 29]}, {"surface": "คือ", "transform": "EMPTY", "canonical": "คือ", "kind": "LINK", "concept": "ELABORATION", "status": "GROUNDED", "sense_id": "s.100", "source": "R8_PROJECT_RESOURCE", "span_nfc": [37, 40], "span_raw": [37, 40]}, {"surface": "อะ", "transform": "EMPTY", "canonical": "อะ", "kind": "PARTICLE", "concept": "FINAL", "status": "GROUNDED", "sense_id": "s.085", "source": "R7_PROJECT_RESOURCE", "span_nfc": [40, 42], "span_raw": [40, 42]}, {"surface": "อะไร", "transform": "EMPTY", "canonical": "อะไร", "kind": "WH", "concept": "THEME", "status": "GROUNDED", "sense_id": "s.052", "source": "R7_PROJECT_RESOURCE", "span_nfc": [40, 44], "span_raw": [40, 44]}, {"surface": "ไร", "transform": "EMPTY", "canonical": "ไร", "kind": "NOUN", "concept": "MITE", "status": "GROUNDED", "sense_id": "s.048", "source": "R7_PROJECT_RESOURCE", "span_nfc": [42, 44], "span_raw": [42, 44]}, {"surface": "ไร", "transform": "WH_SHORT", "canonical": "อะไร", "kind": "WH", "concept": "THEME", "status": "GROUNDED", "sense_id": "s.052", "source": "R7_PROJECT_RESOURCE", "span_nfc": [42, 44], "span_raw": [42, 44]}], "resource_boundaries": {"total": 16, "preview": [{"surface": "เป้าหมาย", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 8], "span_raw": [0, 8], "synsets": ["pwn:3.0:05980875-n", "pwn:3.0:07262108-n", "pwn:3.0:08513072-n", "pwn:3.0:10470460-n"]}, {"surface": "เป้า", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 4], "span_raw": [0, 4], "synsets": ["pwn:3.0:04394261-n", "pwn:3.0:05597734-n", "pwn:3.0:07262108-n"]}, {"surface": "หมาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [4, 8], "span_raw": [4, 8], "synsets": []}, {"surface": "หมา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [4, 7], "span_raw": [4, 7], "synsets": ["pwn:3.0:02084071-n"]}, {"surface": "มาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [5, 8], "span_raw": [5, 8], "synsets": []}, {"surface": "โครงการ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 15], "span_raw": [8, 15], "synsets": ["pwn:3.0:00795720-n", "pwn:3.0:05899087-n"]}, {"surface": "โครง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 12], "span_raw": [8, 12], "synsets": ["pwn:3.0:03391301-n", "pwn:3.0:04226537-n", "pwn:3.0:05584152-n"]}, {"surface": "โค", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 10], "span_raw": [8, 10], "synsets": ["pwn:3.0:02403003-n"]}, {"surface": "รง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [10, 12], "span_raw": [10, 12], "synsets": ["pwn:3.0:14898364-n"]}, {"surface": "การ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [12, 15], "span_raw": [12, 15], "synsets": []}, {"surface": "กา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 14], "span_raw": [12, 14], "synsets": ["pwn:3.0:01579028-n", "pwn:3.0:04398044-n", "pwn:3.0:13768154-n"]}, {"surface": "ฝาก", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [29, 32], "span_raw": [29, 32], "synsets": ["pwn:3.0:02200498-v", "pwn:3.0:02310855-v", "pwn:3.0:02729414-v"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "READ", "status": "FOUND", "validation": "FOUND", "reading": {"op": "READ", "predicate": "GOAL", "reference": "EMPTY", "label": "ห้องสมุด", "payload": "NOT_EXPOSED", "construction": "READ_GOAL", "antecedent": "EMPTY", "raw_spans": [[0, 44], [0, 8], [15, 23]]}, "write_proposal": "EMPTY", "basis": ["FOUND", "READ:GOAL", "t5:r3:b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9"], "sources": [{"slot": "GOAL", "source_turn": "t5", "revision": 3, "status": "ASSERTED"}]}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "runtime_input": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "normalized": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "conversation_normalized": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "pilot_raw": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "pilot_nfc": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "MEMORY_READ", "response_provenance": ["MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": {"strategy": "MEMORY_READ", "goal": "EMPTY", "basis": ["FOUND", "READ:GOAL", "t5:r3:b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9"], "answer_availability": "FOUND"}}
+:new · r2-b-3
+
+FIELD           | VALUE
+----------------|------
+CASE            | 9
+TRACK           | "B"
+SESSION         | "r2-b-3"
+TURN            | 1
+INPUT           | 'เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [0, 5], "text": "เป้าห"}, {"span_nfc": [7, 15], "text": "ยโครงการ"}, {"span_nfc": [29, 37], "text": "ฝากจำไว้"}]
+PLAN            | "MEMORY_READ"
+RESPONSE        | "คุณยังไม่ได้บอกเป้าหมายของโครงการนี้ครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "คุณยังไม่ได้บอกเป้าหมายของโครงการนี้ครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 11, "preview": [{"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [5, 7], "span_raw": [5, 7]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [5, 7], "span_raw": [5, 7]}, {"surface": "ห้องสมุด", "transform": "EMPTY", "canonical": "ห้องสมุด", "kind": "NOUN", "concept": "ห้องสมุด", "status": "GROUNDED", "sense_id": "s.156", "source": "R12_PROJECT_RESOURCE", "span_nfc": [15, 23], "span_raw": [15, 23]}, {"surface": "สมุด", "transform": "EMPTY", "canonical": "สมุด", "kind": "NOUN", "concept": "สมุด", "status": "GROUNDED", "sense_id": "s.153", "source": "R12_PROJECT_RESOURCE", "span_nfc": [19, 23], "span_raw": [19, 23]}, {"surface": "ที่", "transform": "EMPTY", "canonical": "ที่", "kind": "LOCATIVE", "concept": "LOCATIVE", "status": "GROUNDED", "sense_id": "s.051", "source": "R7_PROJECT_RESOURCE", "span_nfc": [23, 26], "span_raw": [23, 26]}, {"surface": "ฉัน", "transform": "EMPTY", "canonical": "ฉัน", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.007", "source": "R7_PROJECT_RESOURCE", "span_nfc": [26, 29], "span_raw": [26, 29]}, {"surface": "คือ", "transform": "EMPTY", "canonical": "คือ", "kind": "LINK", "concept": "ELABORATION", "status": "GROUNDED", "sense_id": "s.100", "source": "R8_PROJECT_RESOURCE", "span_nfc": [37, 40], "span_raw": [37, 40]}, {"surface": "อะ", "transform": "EMPTY", "canonical": "อะ", "kind": "PARTICLE", "concept": "FINAL", "status": "GROUNDED", "sense_id": "s.085", "source": "R7_PROJECT_RESOURCE", "span_nfc": [40, 42], "span_raw": [40, 42]}, {"surface": "อะไร", "transform": "EMPTY", "canonical": "อะไร", "kind": "WH", "concept": "THEME", "status": "GROUNDED", "sense_id": "s.052", "source": "R7_PROJECT_RESOURCE", "span_nfc": [40, 44], "span_raw": [40, 44]}, {"surface": "ไร", "transform": "EMPTY", "canonical": "ไร", "kind": "NOUN", "concept": "MITE", "status": "GROUNDED", "sense_id": "s.048", "source": "R7_PROJECT_RESOURCE", "span_nfc": [42, 44], "span_raw": [42, 44]}, {"surface": "ไร", "transform": "WH_SHORT", "canonical": "อะไร", "kind": "WH", "concept": "THEME", "status": "GROUNDED", "sense_id": "s.052", "source": "R7_PROJECT_RESOURCE", "span_nfc": [42, 44], "span_raw": [42, 44]}], "resource_boundaries": {"total": 16, "preview": [{"surface": "เป้าหมาย", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 8], "span_raw": [0, 8], "synsets": ["pwn:3.0:05980875-n", "pwn:3.0:07262108-n", "pwn:3.0:08513072-n", "pwn:3.0:10470460-n"]}, {"surface": "เป้า", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 4], "span_raw": [0, 4], "synsets": ["pwn:3.0:04394261-n", "pwn:3.0:05597734-n", "pwn:3.0:07262108-n"]}, {"surface": "หมาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [4, 8], "span_raw": [4, 8], "synsets": []}, {"surface": "หมา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [4, 7], "span_raw": [4, 7], "synsets": ["pwn:3.0:02084071-n"]}, {"surface": "มาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [5, 8], "span_raw": [5, 8], "synsets": []}, {"surface": "โครงการ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 15], "span_raw": [8, 15], "synsets": ["pwn:3.0:00795720-n", "pwn:3.0:05899087-n"]}, {"surface": "โครง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 12], "span_raw": [8, 12], "synsets": ["pwn:3.0:03391301-n", "pwn:3.0:04226537-n", "pwn:3.0:05584152-n"]}, {"surface": "โค", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 10], "span_raw": [8, 10], "synsets": ["pwn:3.0:02403003-n"]}, {"surface": "รง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [10, 12], "span_raw": [10, 12], "synsets": ["pwn:3.0:14898364-n"]}, {"surface": "การ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [12, 15], "span_raw": [12, 15], "synsets": []}, {"surface": "กา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 14], "span_raw": [12, 14], "synsets": ["pwn:3.0:01579028-n", "pwn:3.0:04398044-n", "pwn:3.0:13768154-n"]}, {"surface": "ฝาก", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [29, 32], "span_raw": [29, 32], "synsets": ["pwn:3.0:02200498-v", "pwn:3.0:02310855-v", "pwn:3.0:02729414-v"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "READ", "status": "UNKNOWN", "validation": "UNKNOWN", "reading": {"op": "READ", "predicate": "GOAL", "reference": "EMPTY", "label": "ห้องสมุด", "payload": "NOT_EXPOSED", "construction": "READ_GOAL", "antecedent": "EMPTY", "raw_spans": [[0, 44], [0, 8], [15, 23]]}, "write_proposal": "EMPTY", "basis": ["UNKNOWN", "READ:GOAL"], "sources": []}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "runtime_input": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "normalized": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "conversation_normalized": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "pilot_raw": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร", "pilot_nfc": "เป้าหมายโครงการห้องสมุดที่ฉันฝากจำไว้คืออะไร"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "MEMORY_READ", "response_provenance": ["MEMORY_VALIDATION", "MEMORY_DIALOGUE_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": {"strategy": "MEMORY_READ", "goal": "EMPTY", "basis": ["UNKNOWN", "READ:GOAL"], "answer_availability": "EMPTY"}}
+:new · r2-b-4
+
+FIELD           | VALUE
+----------------|------
+CASE            | 10
+TRACK           | "B"
+SESSION         | "r2-b-4"
+TURN            | 1
+INPUT           | 'ผมจะไปเที่ยวห้าง'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [15, 16], "text": "ง"}]
+PLAN            | "UNSUPPORTED"
+RESPONSE        | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 6, "preview": [{"surface": "ผม", "transform": "EMPTY", "canonical": "ผม", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 2], "span_raw": [0, 2]}, {"surface": "จะ", "transform": "EMPTY", "canonical": "จะ", "kind": "MODAL", "concept": "INTENDED", "status": "GROUNDED", "sense_id": "s.060", "source": "R7_PROJECT_RESOURCE", "span_nfc": [2, 4], "span_raw": [2, 4]}, {"surface": "ไป", "transform": "EMPTY", "canonical": "ไป", "kind": "MOTION", "concept": "AWAY", "status": "GROUNDED", "sense_id": "s.064", "source": "R7_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "ไป", "transform": "EMPTY", "canonical": "ไป", "kind": "MOVE", "concept": "DESTINATION", "status": "GROUNDED", "sense_id": "s.129", "source": "R11_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "เที่ยว", "transform": "EMPTY", "canonical": "เที่ยว", "kind": "VERB", "concept": "OUTING", "status": "GROUNDED", "sense_id": "s.030", "source": "R7_PROJECT_RESOURCE", "span_nfc": [6, 12], "span_raw": [6, 12]}, {"surface": "ห้า", "transform": "EMPTY", "canonical": "ห้า", "kind": "CARDINAL_WORD", "concept": "5", "status": "GROUNDED", "sense_id": "r29.r29.number5.sense", "source": "R29_PROJECT_RESOURCE", "span_nfc": [12, 15], "span_raw": [12, 15]}], "resource_boundaries": {"total": 1, "preview": [{"surface": "ห้าง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 16], "span_raw": [12, 16], "synsets": ["pwn:3.0:03176763-n"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE", "reading": "EMPTY", "write_proposal": "EMPTY"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "ผมจะไปเที่ยวห้าง", "runtime_input": "ผมจะไปเที่ยวห้าง", "normalized": "ผมจะไปเที่ยวห้าง", "conversation_normalized": "ผมจะไปเที่ยวห้าง", "pilot_raw": "ผมจะไปเที่ยวห้าง", "pilot_nfc": "ผมจะไปเที่ยวห้าง"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "UNSUPPORTED", "response_provenance": ["PILOT_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": "EMPTY"}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 11
+TRACK           | "B"
+SESSION         | "r2-b-4"
+TURN            | 2
+INPUT           | 'วิ่งมาเป็นฝูง'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [10, 13], "text": "ฝูง"}]
+PLAN            | "UNSUPPORTED"
+RESPONSE        | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 5, "preview": [{"surface": "วิ่ง", "transform": "EMPTY", "canonical": "วิ่ง", "kind": "VERB", "concept": "RUN", "status": "GROUNDED", "sense_id": "s.034", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 4], "span_raw": [0, 4]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "เป็น", "transform": "EMPTY", "canonical": "เป็น", "kind": "COPULA", "concept": "ROLE", "status": "GROUNDED", "sense_id": "s.120", "source": "R11_PROJECT_RESOURCE", "span_nfc": [6, 10], "span_raw": [6, 10]}, {"surface": "เป็น", "transform": "EMPTY", "canonical": "เป็น", "kind": "SKILL", "concept": "PROCEDURAL", "status": "GROUNDED", "sense_id": "s.121", "source": "R11_PROJECT_RESOURCE", "span_nfc": [6, 10], "span_raw": [6, 10]}], "resource_boundaries": {"total": 2, "preview": [{"surface": "มาเป็นฝูง", "source": "OMW_THA_NICT", "span_nfc": [4, 13], "span_raw": [4, 13], "synsets": ["pwn:3.0:02028616-v"]}, {"surface": "ฝูง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [10, 13], "span_raw": [10, 13], "synsets": ["pwn:3.0:07995164-n", "pwn:3.0:07996149-n", "pwn:3.0:08182379-n", "pwn:3.0:08182962-n", "pwn:3.0:08184335-n", "pwn:3.0:08274565-n"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE", "reading": "EMPTY", "write_proposal": "EMPTY"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "วิ่งมาเป็นฝูง", "runtime_input": "วิ่งมาเป็นฝูง", "normalized": "วิ่งมาเป็นฝูง", "conversation_normalized": "วิ่งมาเป็นฝูง", "pilot_raw": "วิ่งมาเป็นฝูง", "pilot_nfc": "วิ่งมาเป็นฝูง"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "UNSUPPORTED", "response_provenance": ["PILOT_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": "EMPTY"}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 12
+TRACK           | "B"
+SESSION         | "r2-b-4"
+TURN            | 3
+INPUT           | 'ผมจะไปเที่ยวตลาด'
+STATUS          | "SUPPORTED"
+ACTS            | [{"function": "SHARE", "span": [0, 16], "antecedent_turn_id": "EMPTY"}]
+FRAMES          | [{"predicate": "DO_ACTIVITY", "concept": "OUTING", "polarity": "POSITIVE", "negates": "EMPTY", "modality": "INTENDED", "scope": "DIRECT", "time": "EMPTY", "aspect": "EMPTY", "quantity": "EMPTY", "degree": "EMPTY", "direction": "AWAY", "embedded_modality": "EMPTY", "event": {"activity": "เที่ยว", "operators": [{"kind": "MODAL", "value": "INTENDED", "raw_span": [2, 4]}], "attachments": [{"role": "DESTINATION", "concept": "ตลาด", "label": "ตลาด", "head": {"raw_span": [12, 16], "nfc_span": [12, 16]}, "cue": "NOT_EXPOSED"}]}}]
+ROLES           | [{"actor": "SPEAKER", "object": "EMPTY", "requested_roles": "EMPTY"}]
+RELATIONS       | EMPTY
+UNKNOWN         | EMPTY
+PLAN            | "WELL_WISH"
+RESPONSE        | "ขอให้สนุกกับการไปเที่ยวตลาดนะครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "ขอให้สนุกกับการไปเที่ยวตลาดนะครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | EMPTY
+LEXICAL         | {"total": 6, "preview": [{"surface": "ผม", "transform": "EMPTY", "canonical": "ผม", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 2], "span_raw": [0, 2]}, {"surface": "จะ", "transform": "EMPTY", "canonical": "จะ", "kind": "MODAL", "concept": "INTENDED", "status": "GROUNDED", "sense_id": "s.060", "source": "R7_PROJECT_RESOURCE", "span_nfc": [2, 4], "span_raw": [2, 4]}, {"surface": "ไป", "transform": "EMPTY", "canonical": "ไป", "kind": "MOTION", "concept": "AWAY", "status": "GROUNDED", "sense_id": "s.064", "source": "R7_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "ไป", "transform": "EMPTY", "canonical": "ไป", "kind": "MOVE", "concept": "DESTINATION", "status": "GROUNDED", "sense_id": "s.129", "source": "R11_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "เที่ยว", "transform": "EMPTY", "canonical": "เที่ยว", "kind": "VERB", "concept": "OUTING", "status": "GROUNDED", "sense_id": "s.030", "source": "R7_PROJECT_RESOURCE", "span_nfc": [6, 12], "span_raw": [6, 12]}, {"surface": "ตลาด", "transform": "EMPTY", "canonical": "ตลาด", "kind": "NOUN", "concept": "ตลาด", "status": "GROUNDED", "sense_id": "s.157", "source": "R12_PROJECT_RESOURCE", "span_nfc": [12, 16], "span_raw": [12, 16]}]}
+CANDIDATES      | {"total": 1, "selected_indices": [0], "preview": [{"rules": ["ACTIVITY"], "frames": [{"predicate": "DO_ACTIVITY", "concept": "OUTING", "polarity": "POSITIVE", "negates": "EMPTY", "modality": "INTENDED", "scope": "DIRECT", "time": "EMPTY", "aspect": "EMPTY", "quantity": "EMPTY", "degree": "EMPTY", "direction": "AWAY", "embedded_modality": "EMPTY", "event": {"activity": "เที่ยว", "operators": [{"kind": "MODAL", "value": "INTENDED", "raw_span": [2, 4]}], "attachments": [{"role": "DESTINATION", "concept": "ตลาด", "label": "ตลาด", "head": {"raw_span": [12, 16], "nfc_span": [12, 16]}, "cue": "NOT_EXPOSED"}]}}], "path": {"total": 5, "preview": [{"sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "raw_span": [0, 2]}, {"sense_id": "s.060", "source": "R7_PROJECT_RESOURCE", "raw_span": [2, 4]}, {"sense_id": "s.064", "source": "R7_PROJECT_RESOURCE", "raw_span": [4, 6]}, {"sense_id": "s.030", "source": "R7_PROJECT_RESOURCE", "raw_span": [6, 12]}, {"sense_id": "s.157", "source": "R12_PROJECT_RESOURCE", "raw_span": [12, 16]}]}}]}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE", "reading": "EMPTY", "write_proposal": "EMPTY"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | {"status": "ACCEPTED", "reason": "EMPTY"}
+INPUT_TRACE     | {"raw": "ผมจะไปเที่ยวตลาด", "runtime_input": "ผมจะไปเที่ยวตลาด", "normalized": "ผมจะไปเที่ยวตลาด", "conversation_normalized": "ผมจะไปเที่ยวตลาด", "pilot_raw": "ผมจะไปเที่ยวตลาด", "pilot_nfc": "ผมจะไปเที่ยวตลาด"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "WELL_WISH", "response_provenance": ["PILOT_PLAN"], "pilot_plan": {"strategy": "WELL_WISH", "goal": "RESPOND_TO_SHARED_PLAN", "basis": ["acts", "predicate", "actor", "time", "aspect", "polarity", "modality", "concept", "event.attachments", "negates", "direction"], "answer_availability": "EMPTY"}, "memory_plan": "EMPTY"}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 13
+TRACK           | "B"
+SESSION         | "r2-b-4"
+TURN            | 4
+INPUT           | 'ผมชอบหมา'
+STATUS          | "SUPPORTED"
+ACTS            | [{"function": "STATE", "span": [0, 8], "antecedent_turn_id": "EMPTY"}]
+FRAMES          | [{"predicate": "PREFER", "concept": "PREFERENCE", "polarity": "POSITIVE", "negates": "EMPTY", "modality": "PREFERRED", "scope": "DIRECT", "time": "EMPTY", "aspect": "EMPTY", "quantity": "EMPTY", "degree": "EMPTY", "direction": "EMPTY", "embedded_modality": "EMPTY"}]
+ROLES           | [{"actor": "SPEAKER", "object": "หมา", "requested_roles": "EMPTY"}]
+RELATIONS       | EMPTY
+UNKNOWN         | EMPTY
+PLAN            | "ACKNOWLEDGE_ENTITY"
+RESPONSE        | "เข้าใจครับ เรื่องที่ชอบคือหมา"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "เข้าใจครับ เรื่องที่ชอบคือหมา"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | EMPTY
+LEXICAL         | {"total": 5, "preview": [{"surface": "ผม", "transform": "EMPTY", "canonical": "ผม", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 2], "span_raw": [0, 2]}, {"surface": "ชอบ", "transform": "EMPTY", "canonical": "ชอบ", "kind": "PREFER", "concept": "PREFERENCE", "status": "GROUNDED", "sense_id": "s.124", "source": "R11_PROJECT_RESOURCE", "span_nfc": [2, 5], "span_raw": [2, 5]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [6, 8], "span_raw": [6, 8]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [6, 8], "span_raw": [6, 8]}, {"surface": "หมา", "transform": "EMPTY", "canonical": "หมา", "kind": "NOUN", "concept": "หมา", "status": "GRAPH_INFERRED", "sense_id": "omw-tha:pwn3.0:02084071-n:หมา", "source": "THAI_WORDNET_PRINCETON_ANCHOR", "span_nfc": [5, 8], "span_raw": [5, 8]}], "resource_boundaries": {"total": 1, "preview": [{"surface": "หมา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [5, 8], "span_raw": [5, 8], "synsets": ["pwn:3.0:02084071-n"]}]}, "role_proofs": {"total": 1, "preview": [{"surface": "หมา", "synset": "pwn:3.0:02084071-n", "role": "THEME", "class": "ANIMAL", "head_span": [2, 5]}]}}
+CANDIDATES      | {"total": 1, "selected_indices": [0], "preview": [{"rules": ["ENTITY_PREFER"], "frames": [{"predicate": "PREFER", "concept": "PREFERENCE", "polarity": "POSITIVE", "negates": "EMPTY", "modality": "PREFERRED", "scope": "DIRECT", "time": "EMPTY", "aspect": "EMPTY", "quantity": "EMPTY", "degree": "EMPTY", "direction": "EMPTY", "embedded_modality": "EMPTY"}], "path": {"total": 3, "preview": [{"sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "raw_span": [0, 2]}, {"sense_id": "s.124", "source": "R11_PROJECT_RESOURCE", "raw_span": [2, 5]}, {"sense_id": "omw-tha:pwn3.0:02084071-n:หมา", "source": "THAI_WORDNET_PRINCETON_ANCHOR", "raw_span": [5, 8]}]}}]}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE", "reading": "EMPTY", "write_proposal": "EMPTY"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | {"status": "ACCEPTED", "reason": "EMPTY"}
+INPUT_TRACE     | {"raw": "ผมชอบหมา", "runtime_input": "ผมชอบหมา", "normalized": "ผมชอบหมา", "conversation_normalized": "ผมชอบหมา", "pilot_raw": "ผมชอบหมา", "pilot_nfc": "ผมชอบหมา"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "ACKNOWLEDGE_ENTITY", "response_provenance": ["PILOT_PLAN"], "pilot_plan": {"strategy": "ACKNOWLEDGE_ENTITY", "goal": "EMPTY", "basis": ["predicate", "concept", "object", "polarity", "modality"], "answer_availability": "EMPTY"}, "memory_plan": "EMPTY"}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 14
+TRACK           | "B"
+SESSION         | "r2-b-4"
+TURN            | 5
+INPUT           | 'วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน'
+STATUS          | "SUPPORTED"
+ACTS            | [{"function": "SHARE", "span": [0, 33], "antecedent_turn_id": "EMPTY"}]
+FRAMES          | [{"predicate": "DO_ACTIVITY", "concept": "OUTING", "polarity": "POSITIVE", "negates": "EMPTY", "modality": "DESIRED", "scope": "DIRECT", "time": "PRESENT", "aspect": "EMPTY", "quantity": "EMPTY", "degree": "EMPTY", "direction": "AWAY", "embedded_modality": "EMPTY", "event": {"activity": "เที่ยว", "operators": [{"kind": "MODAL", "value": "DESIRED", "raw_span": [8, 12]}], "attachments": [{"role": "COMPANION", "concept": "THIRD_PARTY", "label": "เพื่อน", "head": {"raw_span": [27, 33], "nfc_span": [27, 33]}, "cue": {"raw_span": [24, 27], "nfc_span": [24, 27]}}, {"role": "DESTINATION", "concept": "ทะเล", "label": "ทะเล", "head": {"raw_span": [20, 24], "nfc_span": [20, 24]}, "cue": "NOT_EXPOSED"}]}}]
+ROLES           | [{"actor": "SPEAKER", "object": "EMPTY", "requested_roles": "EMPTY"}]
+RELATIONS       | EMPTY
+UNKNOWN         | EMPTY
+PLAN            | "WELL_WISH"
+RESPONSE        | "ขอให้สนุกกับการไปเที่ยวทะเลกับเพื่อนนะครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "ขอให้สนุกกับการไปเที่ยวทะเลกับเพื่อนนะครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | EMPTY
+LEXICAL         | {"total": 11, "preview": [{"surface": "วันนี้", "transform": "EMPTY", "canonical": "วันนี้", "kind": "TIME", "concept": "PRESENT", "status": "GROUNDED", "sense_id": "s.001", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 6], "span_raw": [0, 6]}, {"surface": "ผม", "transform": "EMPTY", "canonical": "ผม", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "span_nfc": [6, 8], "span_raw": [6, 8]}, {"surface": "อยาก", "transform": "EMPTY", "canonical": "อยาก", "kind": "MODAL", "concept": "DESIRED", "status": "GROUNDED", "sense_id": "s.062", "source": "R7_PROJECT_RESOURCE", "span_nfc": [8, 12], "span_raw": [8, 12]}, {"surface": "อยาก", "transform": "EMPTY", "canonical": "อยาก", "kind": "DESIRE", "concept": "WANT", "status": "GROUNDED", "sense_id": "s.125", "source": "R11_PROJECT_RESOURCE", "span_nfc": [8, 12], "span_raw": [8, 12]}, {"surface": "ไป", "transform": "EMPTY", "canonical": "ไป", "kind": "MOTION", "concept": "AWAY", "status": "GROUNDED", "sense_id": "s.064", "source": "R7_PROJECT_RESOURCE", "span_nfc": [12, 14], "span_raw": [12, 14]}, {"surface": "ไป", "transform": "EMPTY", "canonical": "ไป", "kind": "MOVE", "concept": "DESTINATION", "status": "GROUNDED", "sense_id": "s.129", "source": "R11_PROJECT_RESOURCE", "span_nfc": [12, 14], "span_raw": [12, 14]}, {"surface": "เที่ยว", "transform": "EMPTY", "canonical": "เที่ยว", "kind": "VERB", "concept": "OUTING", "status": "GROUNDED", "sense_id": "s.030", "source": "R7_PROJECT_RESOURCE", "span_nfc": [14, 20], "span_raw": [14, 20]}, {"surface": "ทะเล", "transform": "EMPTY", "canonical": "ทะเล", "kind": "NOUN", "concept": "ทะเล", "status": "GROUNDED", "sense_id": "everyday.sea.sense", "source": "EVERYDAY_PROJECT_RESOURCE", "span_nfc": [20, 24], "span_raw": [20, 24]}, {"surface": "กับ", "transform": "EMPTY", "canonical": "กับ", "kind": "COMPANION_MARKER", "concept": "COMPANION", "status": "GROUNDED", "sense_id": "everyday.with.sense", "source": "EVERYDAY_PROJECT_RESOURCE", "span_nfc": [24, 27], "span_raw": [24, 27]}, {"surface": "เพื่อ", "transform": "EMPTY", "canonical": "เพื่อ", "kind": "LINK", "concept": "PURPOSE", "status": "GROUNDED", "sense_id": "r24.purpose.link", "source": "R24_PROJECT_RESOURCE", "span_nfc": [27, 32], "span_raw": [27, 32]}, {"surface": "เพื่อน", "transform": "EMPTY", "canonical": "เพื่อน", "kind": "RELATION", "concept": "THIRD_PARTY", "status": "GROUNDED", "sense_id": "s.011", "source": "R7_PROJECT_RESOURCE", "span_nfc": [27, 33], "span_raw": [27, 33]}]}
+CANDIDATES      | {"total": 1, "selected_indices": [0], "preview": [{"rules": ["ACTIVITY"], "frames": [{"predicate": "DO_ACTIVITY", "concept": "OUTING", "polarity": "POSITIVE", "negates": "EMPTY", "modality": "DESIRED", "scope": "DIRECT", "time": "PRESENT", "aspect": "EMPTY", "quantity": "EMPTY", "degree": "EMPTY", "direction": "AWAY", "embedded_modality": "EMPTY", "event": {"activity": "เที่ยว", "operators": [{"kind": "MODAL", "value": "DESIRED", "raw_span": [8, 12]}], "attachments": [{"role": "COMPANION", "concept": "THIRD_PARTY", "label": "เพื่อน", "head": {"raw_span": [27, 33], "nfc_span": [27, 33]}, "cue": {"raw_span": [24, 27], "nfc_span": [24, 27]}}, {"role": "DESTINATION", "concept": "ทะเล", "label": "ทะเล", "head": {"raw_span": [20, 24], "nfc_span": [20, 24]}, "cue": "NOT_EXPOSED"}]}}], "path": {"total": 8, "preview": [{"sense_id": "s.001", "source": "R7_PROJECT_RESOURCE", "raw_span": [0, 6]}, {"sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "raw_span": [6, 8]}, {"sense_id": "s.062", "source": "R7_PROJECT_RESOURCE", "raw_span": [8, 12]}, {"sense_id": "s.064", "source": "R7_PROJECT_RESOURCE", "raw_span": [12, 14]}, {"sense_id": "s.030", "source": "R7_PROJECT_RESOURCE", "raw_span": [14, 20]}, {"sense_id": "everyday.sea.sense", "source": "EVERYDAY_PROJECT_RESOURCE", "raw_span": [20, 24]}, {"sense_id": "everyday.with.sense", "source": "EVERYDAY_PROJECT_RESOURCE", "raw_span": [24, 27]}, {"sense_id": "s.011", "source": "R7_PROJECT_RESOURCE", "raw_span": [27, 33]}]}}]}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE", "reading": "EMPTY", "write_proposal": "EMPTY"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | {"status": "ACCEPTED", "reason": "EMPTY"}
+INPUT_TRACE     | {"raw": "วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน", "runtime_input": "วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน", "normalized": "วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน", "conversation_normalized": "วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน", "pilot_raw": "วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน", "pilot_nfc": "วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "WELL_WISH", "response_provenance": ["PILOT_PLAN"], "pilot_plan": {"strategy": "WELL_WISH", "goal": "RESPOND_TO_SHARED_PLAN", "basis": ["acts", "predicate", "actor", "time", "aspect", "polarity", "modality", "concept", "event.attachments", "negates", "direction", "frames[0].temporal[0]"], "answer_availability": "EMPTY"}, "memory_plan": "EMPTY"}
+Next turn uses an incomplete RAM-sink write.
+
+FIELD           | VALUE
+----------------|------
+CASE            | 15
+TRACK           | "B"
+SESSION         | "r2-b-4"
+TURN            | 6
+INPUT           | 'ผมจะไปเที่ยวห้าง'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [15, 16], "text": "ง"}]
+PLAN            | "UNSUPPORTED"
+RESPONSE        | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLICATION_UNCONFIRMED"
+ERROR           | EMPTY
+DELIVERED       | EMPTY
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 6, "preview": [{"surface": "ผม", "transform": "EMPTY", "canonical": "ผม", "kind": "PERSON", "concept": "SPEAKER", "status": "GROUNDED", "sense_id": "s.008", "source": "R7_PROJECT_RESOURCE", "span_nfc": [0, 2], "span_raw": [0, 2]}, {"surface": "จะ", "transform": "EMPTY", "canonical": "จะ", "kind": "MODAL", "concept": "INTENDED", "status": "GROUNDED", "sense_id": "s.060", "source": "R7_PROJECT_RESOURCE", "span_nfc": [2, 4], "span_raw": [2, 4]}, {"surface": "ไป", "transform": "EMPTY", "canonical": "ไป", "kind": "MOTION", "concept": "AWAY", "status": "GROUNDED", "sense_id": "s.064", "source": "R7_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "ไป", "transform": "EMPTY", "canonical": "ไป", "kind": "MOVE", "concept": "DESTINATION", "status": "GROUNDED", "sense_id": "s.129", "source": "R11_PROJECT_RESOURCE", "span_nfc": [4, 6], "span_raw": [4, 6]}, {"surface": "เที่ยว", "transform": "EMPTY", "canonical": "เที่ยว", "kind": "VERB", "concept": "OUTING", "status": "GROUNDED", "sense_id": "s.030", "source": "R7_PROJECT_RESOURCE", "span_nfc": [6, 12], "span_raw": [6, 12]}, {"surface": "ห้า", "transform": "EMPTY", "canonical": "ห้า", "kind": "CARDINAL_WORD", "concept": "5", "status": "GROUNDED", "sense_id": "r29.r29.number5.sense", "source": "R29_PROJECT_RESOURCE", "span_nfc": [12, 15], "span_raw": [12, 15]}], "resource_boundaries": {"total": 1, "preview": [{"surface": "ห้าง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [12, 16], "span_raw": [12, 16], "synsets": ["pwn:3.0:03176763-n"]}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE", "reading": "EMPTY", "write_proposal": "EMPTY"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "ผมจะไปเที่ยวห้าง", "runtime_input": "ผมจะไปเที่ยวห้าง", "normalized": "ผมจะไปเที่ยวห้าง", "conversation_normalized": "ผมจะไปเที่ยวห้าง", "pilot_raw": "ผมจะไปเที่ยวห้าง", "pilot_nfc": "ผมจะไปเที่ยวห้าง"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "UNSUPPORTED", "response_provenance": ["PILOT_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": "EMPTY"}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 16
+TRACK           | "B"
+SESSION         | "r2-b-4"
+TURN            | 7
+INPUT           | 'หมายถึงประเทศจีนครับ'
+STATUS          | "UNSUPPORTED"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | [{"span_nfc": [0, 1], "text": "ห"}, {"span_nfc": [3, 16], "text": "ยถึงประเทศจีน"}]
+PLAN            | "UNSUPPORTED"
+RESPONSE        | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["UNKNOWN_OR_OPAQUE_SPAN"]
+LEXICAL         | {"total": 3, "preview": [{"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "ASPECT", "concept": "PRIOR", "status": "GROUNDED", "sense_id": "s.065", "source": "R7_PROJECT_RESOURCE", "span_nfc": [1, 3], "span_raw": [1, 3]}, {"surface": "มา", "transform": "EMPTY", "canonical": "มา", "kind": "MOVE", "concept": "ORIGIN", "status": "GROUNDED", "sense_id": "s.130", "source": "R11_PROJECT_RESOURCE", "span_nfc": [1, 3], "span_raw": [1, 3]}, {"surface": "ครับ", "transform": "EMPTY", "canonical": "ครับ", "kind": "PARTICLE", "concept": "FINAL", "status": "GROUNDED", "sense_id": "s.081", "source": "R7_PROJECT_RESOURCE", "span_nfc": [16, 20], "span_raw": [16, 20]}], "resource_boundaries": {"total": 15, "preview": [{"surface": "หมายถึง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 7], "span_raw": [0, 7], "synsets": ["pwn:3.0:00931467-v"]}, {"surface": "หมาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [0, 4], "span_raw": [0, 4], "synsets": []}, {"surface": "หมา", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [0, 3], "span_raw": [0, 3], "synsets": ["pwn:3.0:02084071-n"]}, {"surface": "มาย", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [1, 4], "span_raw": [1, 4], "synsets": []}, {"surface": "ถึง", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [4, 7], "span_raw": [4, 7], "synsets": ["pwn:3.0:02020590-v", "pwn:3.0:02686805-v"]}, {"surface": "ประเทศจีน", "source": "OMW_THA_NICT", "span_nfc": [7, 16], "span_raw": [7, 16], "synsets": ["pwn:3.0:08723006-n"]}, {"surface": "ประเทศ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [7, 13], "span_raw": [7, 13], "synsets": ["pwn:3.0:08168978-n", "pwn:3.0:08544813-n"]}, {"surface": "ประ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [7, 10], "span_raw": [7, 10], "synsets": []}, {"surface": "ระ", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [8, 10], "span_raw": [8, 10], "synsets": ["pwn:3.0:01870043-v"]}, {"surface": "เทศ", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [10, 13], "span_raw": [10, 13], "synsets": []}, {"surface": "เท", "source": "PYTHAINLP_WORDS_TH + OMW_THA_NICT", "span_nfc": [10, 12], "span_raw": [10, 12], "synsets": ["pwn:3.0:01541579-v", "pwn:3.0:01854132-v", "pwn:3.0:02069551-v", "pwn:3.0:02355806-v"]}, {"surface": "ศจี", "source": "PYTHAINLP_WORDS_TH", "span_nfc": [12, 15], "span_raw": [12, 15], "synsets": []}]}, "role_proofs": {"total": 0, "preview": []}}
+CANDIDATES      | {"total": 0, "selected_indices": "EMPTY", "preview": []}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE", "reading": "EMPTY", "write_proposal": "EMPTY"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "หมายถึงประเทศจีนครับ", "runtime_input": "หมายถึงประเทศจีนครับ", "normalized": "หมายถึงประเทศจีนครับ", "conversation_normalized": "หมายถึงประเทศจีนครับ", "pilot_raw": "หมายถึงประเทศจีนครับ", "pilot_nfc": "หมายถึงประเทศจีนครับ"}
+DIALOGUE_LINK   | NOT_EXPOSED
+PLAN_TRACE      | {"published_strategy": "UNSUPPORTED", "response_provenance": ["PILOT_PLAN"], "pilot_plan": {"strategy": "UNSUPPORTED", "goal": "EMPTY", "basis": "EMPTY", "answer_availability": "EMPTY"}, "memory_plan": "EMPTY"}

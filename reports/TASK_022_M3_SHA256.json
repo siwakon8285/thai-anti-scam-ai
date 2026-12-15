@@ -1,0 +1,76 @@
+{
+  "algorithm": "SHA-256",
+  "basis": "Runtime working tree captured before edits",
+  "runtime": {
+    "experiments/thai_pilot/assessment_binding.py": {
+      "before": "d4dddc3cab9b8c842c363244110abcf2875e3dd5b35f42d4f51d718e941de708",
+      "after": "206b8f258a06601764e8761c7901b423095e7aa98acee8c950d29302b9cc21d3"
+    },
+    "experiments/thai_pilot/everyday.jsonl": {
+      "before": null,
+      "after": "abaf3bc3a1d4be601e4cc1a5f90f9c5f2a6b1f11c5a16d4a205638c2c7f23fdc"
+    },
+    "experiments/thai_pilot/experimental_context.py": {
+      "before": "03c5eb1366d3925d9c002b6a305d6737164fe61a78c9388fad9e13f0917f3aaa",
+      "after": "8eae8820940c75fd4d4bfc09cad36abaa7e877ef162a94fda5230a4d3f07eeb5"
+    },
+    "experiments/thai_pilot/features.py": {
+      "before": "f13737911200d47bcdd69a220e0555d58381f890507c2aba32dd32efed134d63",
+      "after": "15941e4408561b6bb82fb48ada941b7c25ccec1cb37cef78b1a7b661b9caa7a3"
+    },
+    "experiments/thai_pilot/grammar.py": {
+      "before": "2a8b53ba208363a6f5387d2cf92aed593b42f6f28694cd8449f647090fa49eb2",
+      "after": "743b62b22fffb93d11c8a06510f1417f9def0dcfd3a10a4a438c676a94497721"
+    },
+    "experiments/thai_pilot/interactive.py": {
+      "before": "61a40a5fec25b57b1453136717e2e3110065624b535d42993ebf54173f6cf4de",
+      "after": "0012cf702af828cc33c62f311003d2cd413ff9f8112f8255f1ab42e0724a7683"
+    },
+    "experiments/thai_pilot/knowledge_r17.py": {
+      "before": "cc395c346d8a0356deb4ae6cc47a6df8bab4acee3c5fdc5e55295b8952716ffc",
+      "after": "01aa3394b30dfc5ae000d7f4c7c20ab2f529231869504905767ab3fa4166524a"
+    },
+    "experiments/thai_pilot/model.py": {
+      "before": "78ab67acde99e1745d3d9aedcc2e725cc190af7af96e5cfddcda245c889a8946",
+      "after": "c743d8c4a1cbfc010aabf5e853fe14972bf22de682b3ae25a932656c4b3d0543"
+    },
+    "experiments/thai_pilot/planner.py": {
+      "before": "d96d5ff3ded58d4a30cb6278d586efaae7d8c4462fef44408f86adde0e311533",
+      "after": "38a0fd484b21955461239698ba1b6ce291713b7a60e201808828234d5516f51d"
+    },
+    "experiments/thai_pilot/realization.py": {
+      "before": "adc380e12c67fd2c49e025c832ba0d701439ce9b08f6e7408265d61143fad4ea",
+      "after": "fe343fc31bc346811c72aa45183b15d3d0b5b46904f6466a6f22845e8a13e8fd"
+    },
+    "experiments/thai_pilot/source_binding.py": {
+      "before": "659a5c161df4452478d08cb8739156ceeb886d5c57a8155ccd0f17c4a1fea005",
+      "after": "a5ca83afd2213aa1dc2805b5eca600f486f4d08912f74912a5421bab46922130"
+    },
+    "scripts/experiments/owner_human_evaluation_r2.py": {
+      "before": "5613d412d1e9fc96a2772c3500d836e71c97fe2b8af54b0baf8f528de25968a9",
+      "after": "c2499e99d4a0d089a5921d4633256127bc194618ce2590dcc767e2202e2f8339"
+    }
+  },
+  "artifacts": {
+    "DESIGN.md": "c2e195310c9e66dcf85c7e3933bc95632f977d4ef092df2c3ff619a2c0af7098",
+    "README.md": "8a7e5ae69feb0599f39c492c156ea7d2b88dc83cfc438d5b4c09dae971f6ad22",
+    "docs/task-022-m3-everyday-conversation.md": "83860dfc514fcb6373fabf6d2069ba06b706f06ae60989f4613ba5cb4f4db1d6",
+    "reports/TASK_022_M3_AFTER.json": "47a9671a8061afb6b2c2c011d73ae0a4da472cbeb83a937a9d2a6051f6971f7d",
+    "reports/TASK_022_M3_BEFORE.json": "bf8eddd67c77ef66d9d0befb45c2ac7165df0d78c734d50be4f65373f315dd11",
+    "reports/TASK_022_M3_CLI_RED.txt": "7d87ddc68c79292be43e2168522fb1e310012d14df41ec2f509de9b6bfc0a993",
+    "reports/TASK_022_M3_COMPETITION_BEHAVIOR_RED.txt": "b6ce4c64484bed668a13a7448f1d79000c44e8db068f073ea38e312f27509bb8",
+    "reports/TASK_022_M3_COMPETITION_RED.txt": "71f0d71b1db8b45f8bbd5b9b2940a0f6502b8bcb7a3fb28e716da1aaa0a77c4b",
+    "reports/TASK_022_M3_DECLINE_RED.txt": "b284b408d1f3c66b9b8bc1294c9d8edd7cac25af032a6f14d7f18a3544564503",
+    "reports/TASK_022_M3_EMBEDDED_RED.txt": "242351113a876742b453431824ea95f5cbbf30819e551262888c7377c5611a3e",
+    "reports/TASK_022_M3_EVERYDAY_CONVERSATION.md": "cb103c9d722aefdec6508188b60b27642fef73d98b4b7f7aa8e481218abe51a2",
+    "reports/TASK_022_M3_GREEN.txt": "6f5eea85200c596eccdb3702012df816201b38fda5d7b48d981c1d7c24e32ad1",
+    "reports/TASK_022_M3_OWNER_RUNNER.txt": "f4738308678165edec9dec1e9036b8579577a187a37c081eb882878f85ad0382",
+    "reports/TASK_022_M3_RED.txt": "b3b51683dd641c0e588ea4e7654faec367ec1e2c817e4adaeaf693190819c3f7",
+    "reports/TASK_022_M3_REGRESSION_AFTER.json": "3ff2889f21ee404ae0aed3ed1c44e21db0a37ffc3078dac7d5bff4a549e98fa9",
+    "reports/TASK_022_M3_REGRESSION_BEFORE.json": "3ff2889f21ee404ae0aed3ed1c44e21db0a37ffc3078dac7d5bff4a549e98fa9",
+    "reports/TASK_022_M3_REGRESSION_INTERMEDIATE.json": "4ed53d68662d91dbd736fc5121d054a227d97b19a04ab2fa9cd23db569acd380",
+    "reports/TASK_022_M3_RUNTIME.diff": "07ff6becf5ba59814207888efa4416b5fa888e0f4aa04710ceea6550a816b852",
+    "reports/TASK_022_M3_TRANSFER.json": "3791c3a545975bdf18f17837aed4cd75e87ff57d3700999e1aee207a7c2925a8",
+    "tests/test_task_022_m3_everyday.py": "3552d00961c111a2bbd7dfcb69441c630b6cb10e817d941412230bff902e51eb"
+  }
+}

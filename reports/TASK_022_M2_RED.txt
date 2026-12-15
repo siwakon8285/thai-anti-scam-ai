@@ -1,0 +1,62 @@
+EF.F.EF
+======================================================================
+ERROR: test_acquisition_and_adjacent_description_share_owned_referent (tests.test_task_022_m2_continuity.ContinuityTests.test_acquisition_and_adjacent_description_share_owned_referent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m2_continuity.py", line 102, in test_acquisition_and_adjacent_description_share_owned_referent
+    frame, = acquisition.analysis.frames
+    ^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_runner_separates_exact_codepoints (tests.test_task_022_m2_continuity.ContinuityTests.test_runner_separates_exact_codepoints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m2_continuity.py", line 121, in test_runner_separates_exact_codepoints
+    self.assertEqual(row["INPUT_TRACE"]["raw"], raw)
+                     ~~~^^^^^^^^^^^^^^^
+KeyError: 'INPUT_TRACE'
+
+======================================================================
+FAIL: test_complete_resource_span_preserves_critical_meaning (tests.test_task_022_m2_continuity.ContinuityTests.test_complete_resource_span_preserves_critical_meaning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m2_continuity.py", line 52, in test_complete_resource_span_preserves_critical_meaning
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PARTIAL' != 'SUPPORTED'
+- PARTIAL
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_identity_and_safe_name_recall (tests.test_task_022_m2_continuity.ContinuityTests.test_identity_and_safe_name_recall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m2_continuity.py", line 90, in test_identity_and_safe_name_recall
+    self.assertEqual([x[1].strategy for x in rows[:3]],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["ANSWER_IDENTITY", "ANSWER_IDENTITY", "IDENTITY_LIMIT"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['UNSUPPORTED', 'ANSWER_IDENTITY', 'UNSUPPORTED'] != ['ANSWER_IDENTITY', 'ANSWER_IDENTITY', 'IDENTITY_LIMIT']
+
+First differing element 0:
+'UNSUPPORTED'
+'ANSWER_IDENTITY'
+
+- ['UNSUPPORTED', 'ANSWER_IDENTITY', 'UNSUPPORTED']
++ ['ANSWER_IDENTITY', 'ANSWER_IDENTITY', 'IDENTITY_LIMIT']
+
+======================================================================
+FAIL: test_three_answers_select_existing_choices (tests.test_task_022_m2_continuity.ContinuityTests.test_three_answers_select_existing_choices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m2_continuity.py", line 71, in test_three_answers_select_existing_choices
+    self.assertEqual(answer.context_origin, opening.turn_id)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 't1'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.696s
+
+FAILED (failures=3, errors=2)

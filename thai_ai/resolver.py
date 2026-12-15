@@ -258,7 +258,10 @@ def decide(text: str, *, rules: tuple[Rule, ...] = _DEFAULT_RULES) -> DecisionRe
 
 def _decide_with_registry(text: str, registry: RuleRegistry) -> DecisionRecord:
     """Run the decision stages with an already validated registry snapshot."""
-    view = normalize_text(text)
+    return _decide_normalized(normalize_text(text), registry)
+
+
+def _decide_normalized(view, registry: RuleRegistry) -> DecisionRecord:
     if view.kind == "empty":
         return DecisionRecord(DecisionState.EMPTY, None, ReasonCode.EMPTY, DecisionEvidence((), ()))
     if view.kind == "format_only":
