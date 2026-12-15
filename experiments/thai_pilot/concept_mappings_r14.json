@@ -1,0 +1,63 @@
+{
+  "schema": "thai-concept-mapping.1",
+  "version": "project.r14",
+  "source": "OMW_THA_NICT",
+  "wordnet_version": "3.0",
+  "review": "PROJECT_REVIEWED",
+  "mappings": [
+    {
+      "lemma": "ชาเย็น",
+      "offset": "07934282-n",
+      "sense": "r14.iced_tea.noun",
+      "kind": "EXACT"
+    },
+    {
+      "lemma": "เครื่องดื่มเย็น",
+      "offset": "07914006-n",
+      "sense": "r14.cold_drink.noun",
+      "kind": "EXACT"
+    },
+    {
+      "lemma": "น้ำผลไม้",
+      "offset": "07924033-n",
+      "sense": "r14.juice.noun",
+      "kind": "EXACT"
+    },
+    {
+      "lemma": "ก๋วยเตี๋ยว",
+      "offset": "07699584-n",
+      "sense": "r14.noodles.noun",
+      "kind": "EXACT"
+    },
+    {
+      "lemma": "พิพิธภัณฑ์",
+      "offset": "03800563-n",
+      "sense": "r14.museum.noun",
+      "kind": "EXACT"
+    },
+    {
+      "lemma": "สนามบิน",
+      "offset": "02692232-n",
+      "sense": "r14.airport.noun",
+      "kind": "EXACT"
+    },
+    {
+      "lemma": "กาแฟ",
+      "offset": "07929519-n",
+      "sense": "s.140",
+      "kind": "EXACT"
+    },
+    {
+      "lemma": "ขนมปัง",
+      "offset": "07679356-n",
+      "sense": "r13.bread.food",
+      "kind": "EXACT"
+    },
+    {
+      "lemma": "เบียร์",
+      "offset": "07886849-n",
+      "sense": "r14.drink.noun",
+      "kind": "BROADER"
+    }
+  ]
+}

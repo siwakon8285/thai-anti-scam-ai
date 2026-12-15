@@ -1,0 +1,272 @@
+--- a/experiments/thai_pilot/__init__.py
++++ b/experiments/thai_pilot/__init__.py
+@@ -158,12 +158,17 @@
+         eligible = {id(owner.candidate) for owner in admitted}
+         selected_indices = tuple(index for index in selected_indices if id(candidates[index]) in eligible)
+         selected = tuple(candidates[index] for index in selected_indices)
+-        if not selected or any(not any(frame is record for candidate in selected for record in candidate.frames)
+-                               for frame in frames):
+-            selected, frames = (), ()
+-            selected_indices = ()
++        owned = {id(frame) for candidate in selected for frame in candidate.frames}
++        retained = tuple(frame for frame in frames if id(frame) in owned)
++        if not selected or len(retained) != len(frames):
+             issues = (*issues, "CANDIDATE_NOT_ADMITTED")
+-            if not assessment_projection:
++            if (len(selected) == len(retained) == len(acts) == 1 and not relations and not unknown
++                    and len(selected[0].frames) == len(selected[0].acts) == 1
++                    and acts[0] is selected[0].acts[0] and not selected[0].relations and not selected[0].unknown):
++                frames = inspection_frames = retained
++            else:
++                frames = ()
++            if not frames and (selected or not assessment_projection):
+                 problem = "CANDIDATE_NOT_ADMITTED"
+     if frames and not admitted and any(type(candidate) is Candidate and candidate.graph_inferences
+                                        for candidate in candidates):
+@@ -463,7 +468,7 @@
+ 
+ 
+ def _graph_readings(origin, paths_by_start, lexemes, knowledge, budget, search, rejections, *, refinements, compositional,
+-                    pragmatic, partial_acquisition, progress):
++                    pragmatic, foundation, clause_cache, progress):
+     source = origin.view
+     discovered = {}
+     remaining_edges = budget.max_edges - len(lexemes)
+@@ -490,7 +495,8 @@
+     inferred_ids = {id(edge) for edge in augmented}
+     clausal = compositional and bool(knowledge.semantic_concept("PURPOSE"))
+     options = dict(acquisition_desire=True, modal_scopes=refinements,
+-                   compositional=compositional, pragmatic=pragmatic)
++                   conversation_foundation=foundation, compositional=compositional, pragmatic=pragmatic,
++                   clause_cache=clause_cache, analysis_origin=origin)
+ 
+     def registered_paths(path, *, clausal=False):
+         return tuple(owner
+@@ -508,7 +514,7 @@
+             if not reading.graph_inferences or not clausal and len(reading.frames) != 1:
+                 continue
+             if reading.unknown:
+-                if partial_acquisition and not readings and len(partials) <= budget.max_paths:
++                if foundation and not readings and len(partials) <= budget.max_paths:
+                     if _valid_graph_acquisition(reading, source, inferred_ids):
+                         key = _semantic_key(reading), path
+                         if key not in partials:
+@@ -695,7 +701,8 @@
+         try:
+             extra, observations, graph_partials = _graph_readings(
+                 origin, graph, lexemes, knowledge, budget, graph_search, rejections, refinements=refinements,
+-                compositional=compositional, pragmatic=pragmatic, partial_acquisition=foundation, progress=progress)
++                compositional=compositional, pragmatic=pragmatic, foundation=foundation,
++                clause_cache=clause_cache, progress=progress)
+             _merge_readings(alternatives, extra)
+             if len(alternatives) + len(graph_partials) > budget.max_paths:
+                 raise CapacityLimit
+--- a/experiments/thai_pilot/assessment_binding.py
++++ b/experiments/thai_pilot/assessment_binding.py
+@@ -5,7 +5,7 @@
+ from .admission import AdmissionReport, Check, RoleCheck, RoleReport, SnapshotEnvelope
+ from .concept_graph import GraphEdge
+ from .evidence_validation import inline_layout, phrase_is_owned, role_authorities, source_coverage
+-from .features import EventComposition, Modifier, Operator
++from .features import EventComposition, Modifier, Operator, event_modifier, licenses_operator
+ from .grammar import clause_link_allowed, fragment_slots
+ from .knowledge import ConceptRelation
+ from .lexicon import Lexeme
+@@ -271,6 +271,38 @@
+     return None, clause, slots
+ 
+ 
++def _event_evidence_issue(frame, path_evidence, knowledge):
++    """Bind the compositional Event's roles and operators to its lexical clause."""
++    event = frame.event
++    clause = {id(piece): path_evidence[id(piece)] for piece in frame.evidence}
++    if any(id(item.evidence) not in clause for item in (*event.operators, *event.modifiers)):
++        return "FOREIGN_EVENT_EVIDENCE"
++    themes = tuple(edge.entry for edge in clause.values()
++                   if edge.entry.kind == "NOUN" and edge.entry.canonical == event.theme)
++    if ((event.theme is not None and not themes)
++            or (frame.object is not None and not any(theme.concept == frame.object for theme in themes))):
++        return "UNLICENSED_EVENT_COMPONENT"
++    specialized = knowledge.complements.get("DO", {})
++    if not any(edge.entry.kind == "VERB" and edge.entry.canonical == event.verb
++               and (edge.entry.concept == frame.concept
++                    or edge.entry.concept == "DO" and frame.object is None
++                    and any(specialized.get(theme.concept) == frame.concept for theme in themes))
++               for edge in clause.values()):
++        return "UNLICENSED_EVENT_COMPONENT"
++    for index, operator in enumerate(event.operators):
++        following = event.operators[index + 1:index + 2]
++        outer = bool(following and following[0].kind == "MODAL"
++                     and operator.evidence.nfc_span[1] <= following[0].evidence.nfc_span[0])
++        if not licenses_operator(clause[id(operator.evidence)].entry, operator, outer_negation=outer):
++            return "UNLICENSED_EVENT_COMPONENT"
++    for modifier in event.modifiers:
++        licensed = event_modifier(clause[id(modifier.evidence)].entry, modifier.evidence)
++        if licensed is None or (modifier.kind, modifier.value, modifier.surface) != (
++                licensed.kind, licensed.value, licensed.surface):
++            return "UNLICENSED_EVENT_COMPONENT"
++    return None
++
++
+ def validate_candidate_evidence(owner):
+     """Keep the evidence from preflight with the owner it was checked for."""
+     candidate = owner.candidate
+@@ -295,14 +327,13 @@
+             return reason, None
+     # Both the Frame and its Event components must cite objects held by the
+     # issued path. Coverage above checks their coordinates independently.
+-    evidence_ids = {id(edge.evidence) for edge in candidate.lexical_path}
++    path_evidence = {id(edge.evidence): edge for edge in candidate.lexical_path}
+     for frame in candidate.frames:
+-        if frame.assessment is None and any(id(piece) not in evidence_ids for piece in frame.evidence):
++        if (frame.assessment is None or frame.event is not None) and any(id(piece) not in path_evidence
++                                                                         for piece in frame.evidence):
+             return "FOREIGN_EVENT_EVIDENCE", None
+-        event = frame.event
+-        if event is not None and any(id(item.evidence) not in evidence_ids
+-                                     for item in (*event.operators, *event.modifiers)):
+-            return "FOREIGN_EVENT_EVIDENCE", None
++        if frame.event is not None and (issue := _event_evidence_issue(frame, path_evidence, invocation.snapshot)):
++            return issue, None
+     if not frames:
+         roles = role_authorities(owner, invocation.snapshot)
+         if any(proof is None for proof in roles):
+--- a/experiments/thai_pilot/features.py
++++ b/experiments/thai_pilot/features.py
+@@ -59,3 +59,27 @@
+     if any(item.kind == new.kind for item in existing):
+         return False
+     return new.kind != "DEGREE" or bool(existing and existing[-1].kind == "MANNER")
++
++
++def licenses_operator(entry: Entry, operator: Operator, *, outer_negation: bool) -> bool:
++    """Check the lexical class and value consumed by an Event operator."""
++    kind, value = operator.kind, operator.value
++    token = entry.kind
++    if kind == "QUESTION":
++        return value == "QUESTIONED" and (token in ("WH", "WH_ACTOR", "POLAR")
++                                           or token == "PUNCTUATION" and entry.canonical == "?")
++    if entry.status != "GROUNDED":
++        return False
++    if kind == "PHASE":
++        return token in ("PHASE_PREFIX", "PHASE_SUFFIX", "STOP") and value == entry.concept
++    if kind == "ASPECT":
++        return (token in ("ASPECT", "PROGRESSIVE") and value == entry.concept
++                or token == "CONTINUATIVE" and value == "CONTINUING")
++    if kind == "MODAL":
++        return (token in ("MODAL", "EVIDENTIAL") and value == entry.concept
++                or token in ("ABILITY", "ABILITY_NEG") and value == "ABLE")
++    if kind == "NEGATION":
++        if token == "NEG":
++            return value == ("NEGATIVE" if outer_negation else entry.concept)
++        return token == "ABILITY_NEG" and value == "NEGATIVE"
++    return False
+--- a/experiments/thai_pilot/grammar.py
++++ b/experiments/thai_pilot/grammar.py
+@@ -1166,11 +1166,14 @@
+ 
+ 
+ def _direct_statement(candidate):
+-    return (not candidate.unknown and not candidate.references
+-            and len(candidate.frames) == len(candidate.acts) == 1
+-            and candidate.acts[0].function == "STATE"
+-            and candidate.frames[0].scope == "DIRECT"
+-            and candidate.frames[0].modality == "ASSERTED")
++    if candidate.unknown or candidate.references or len(candidate.frames) != 1 or len(candidate.acts) != 1:
++        return False
++    frame, = candidate.frames
++    act, = candidate.acts
++    return (frame.scope == "DIRECT" and frame.modality == "ASSERTED"
++            and (act.function == "STATE"
++                 or (act.function == "SHARE" and frame.predicate == "ACQUIRE" and frame.quantity is not None
++                     and bool(candidate.graph_inferences))))
+ 
+ 
+ def _licensed_argument_fragment(candidate):
+--- a/experiments/thai_pilot/planner.py
++++ b/experiments/thai_pilot/planner.py
+@@ -22,21 +22,20 @@
+ _ACTIVITY = {
+     "EXAM": "สอบ", "LEARN": "เรียน", "TRAVEL": "เดินทาง", "WORK": "ทำงาน", "OUTING": "เที่ยว",
+     "EXERCISE": "ออกกำลังกาย", "WALK": "เดินเล่น", "REST": "พัก", "RUN": "วิ่ง",
+-    "COOK": "ทำอาหาร", "READ": "อ่านหนังสือ", "EAT": "กินอาหาร", "DO": "ทำกิจกรรม",
+-    "WRITE": "เขียน", "DRINK": "ดื่มเครื่องดื่ม", "DRAW": "วาด", "WASH": "ล้าง",
+-    "USE": "ใช้อุปกรณ์", "BOARD": "ขึ้นยานพาหนะ",
++    "COOK": "ทำอาหาร", "READ": "อ่าน", "EAT": "กิน", "DO": "ทำกิจกรรม",
++    "WRITE": "เขียน", "DRINK": "ดื่ม", "DRAW": "วาด", "WASH": "ล้าง", "USE": "ใช้", "BOARD": "ขึ้น",
+ }
+ _APPETITE = {"HUNGER": "หิว", "THIRST": "หิวน้ำ"}
+ 
+ 
+-_ACTION_STEMS = {"READ": "อ่าน", "WRITE": "เขียน", "EAT": "กิน", "DRINK": "ดื่ม", "DRAW": "วาด",
+-                 "WASH": "ล้าง", "USE": "ใช้", "BOARD": "ขึ้น"}
++_THEME_ACTIVITIES = frozenset(("READ", "WRITE", "EAT", "DRINK", "DRAW", "WASH", "USE", "BOARD"))
+ 
+ 
+ def _activity_label(frame):
+-    if frame.object and frame.concept in _ACTION_STEMS:
+-        return _ACTION_STEMS[frame.concept] + nominal_label(frame)
+-    return _ACTIVITY.get(frame.concept, "ทำกิจกรรม")
++    activity = _ACTIVITY.get(frame.concept, "ทำกิจกรรม")
++    if frame.object and frame.concept in _THEME_ACTIVITIES:
++        return activity + nominal_label(frame)
++    return activity
+ 
+ 
+ _ENTITY_ACKNOWLEDGMENTS = {
+@@ -224,10 +223,11 @@
+     if frame.predicate == "FEEL" and activity:
+         return affect_clause(view, frame, activity)
+     if frame.concept in _ACTIVITY:
+-        activity = (_activity_label(frame) if frame.object is not None
+-                    else _ACTION_STEMS.get(frame.concept, _ACTIVITY[frame.concept]))
+-        message = event_message(view, frame, activity)
+-        if frame.actor == "ADDRESSEE":
++        message = event_message(view, frame, _activity_label(frame))
++        if frame.scope == "PURPOSE":
++            # The connective expresses intention and the preceding clause names the actor.
++            message = replace(message, actor="", modality="ASSERTED")
++        elif frame.actor == "ADDRESSEE":
+             message = replace(message, actor="ผม")
+         return event_clause(message)
+     if frame.object:
+@@ -730,7 +730,7 @@
+             first, second = frames
+             choices = f"{first.object}หรือ{second.object}"
+             if first.actor == "ADDRESSEE" and first.concept in ("EAT", "DRINK"):
+-                verb = _ACTION_STEMS[first.concept]
++                verb = _ACTIVITY[first.concept]
+                 return Plan("ALTERNATIVE_CAPABILITY_LIMIT",
+                             f"ผมเป็นโปรแกรม จึงไม่ได้{verb}ทั้ง{first.object}และ{second.object}ครับ",
+                             ("actor", "concept", "object", "relations"))
+@@ -753,8 +753,8 @@
+             if (conversation_foundation and frame.scope == "DIRECT" and frame.modality == "QUESTIONED"
+                     and frame.predicate in ("DO_ACTIVITY", "EAT") and frame.argument_phrase
+                     and frame.argument_phrase.parts):
+-                content = replace(frame, modality=frame.embedded_modality or "ASSERTED")
+-                message = event_message(view, content, _activity_label(content))
++                message = event_message(view, frame, _activity_label(frame))
++                message = replace(message, modality=frame.embedded_modality or "ASSERTED")
+                 if frame.actor == "ADDRESSEE":
+                     message = replace(message, actor="ผม")
+                 detail = event_clause(message)
+@@ -888,7 +888,6 @@
+         if kind == "PURPOSE":
+             if (frame.scope, frame.modality, relation.qualifier) != ("PURPOSE", "INTENDED", "SHARED_ACTOR"):
+                 return None
+-            frame = replace(frame, actor=None, modality="ASSERTED")
+         elif frame.scope != "DIRECT" or kind not in ("COORDINATION", "CONTRAST", "TEMPORAL", "CAUSE", "ELABORATION"):
+             return None
+         if kind == "ELABORATION" and (frame.predicate != "FEEL" or frame.actor):
+--- a/experiments/thai_pilot/realization.py
++++ b/experiments/thai_pilot/realization.py
+@@ -121,7 +121,8 @@
+                 detail = ("ยังไม่ได้" if value == "NOT_YET" else "ไม่") + detail
+     if frame.time == "FUTURE" and not any(op.kind == "MODAL" for op in operators):
+         detail = "จะ" + detail
+-    actor = "ผม" if frame.actor == "ADDRESSEE" else _ACTORS.get(frame.actor, "")
++    actor = ("" if frame.scope == "PURPOSE" else
++             "ผม" if frame.actor == "ADDRESSEE" else _ACTORS.get(frame.actor, ""))
+     return _time_label(view, frame) + actor + detail
+ 
+ 

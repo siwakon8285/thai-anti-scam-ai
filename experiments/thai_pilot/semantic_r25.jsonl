@@ -1,0 +1,11 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.r25"}
+{"type":"source","id":"R25_PROJECT_RESOURCE","version":"R25","license":"Project-authored; project terms","origin":"Typed modifiers in Thai nominal arguments","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"r25.new","canonical":"ใหม่","kind":"NOMINAL_PROPERTY","source":"R25_PROJECT_RESOURCE"}
+{"type":"sense","id":"r25.new.property","lexeme":"r25.new","status":"GROUNDED","concept":"NEW"}
+{"type":"form","surface":"ใหม่","sense":"r25.new.property","register":"UNMARKED"}
+{"type":"lexeme","id":"r25.old","canonical":"เก่า","kind":"NOMINAL_PROPERTY","source":"R25_PROJECT_RESOURCE"}
+{"type":"sense","id":"r25.old.property","lexeme":"r25.old","status":"GROUNDED","concept":"OLD"}
+{"type":"form","surface":"เก่า","sense":"r25.old.property","register":"UNMARKED"}
+{"type":"lexeme","id":"r25.owner","canonical":"ของ","kind":"NOMINAL_POSSESSOR","source":"R25_PROJECT_RESOURCE"}
+{"type":"sense","id":"r25.owner.link","lexeme":"r25.owner","status":"GROUNDED","concept":"POSSESSIVE"}
+{"type":"form","surface":"ของ","sense":"r25.owner.link","register":"UNMARKED"}

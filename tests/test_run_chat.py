@@ -36,7 +36,7 @@ class TerminalChatTests(unittest.TestCase):
             print(text, end=end)
 
         with redirect_stdout(output), patch.object(session_api, "transition", wraps=session_api.transition) as transition:
-            status = run_chat.chat(session, display, **chat_options)
+            status = run_chat.chat(session, display, contextual=False, **chat_options)
         raw_calls = [call(request.args[0]) for request in transition.call_args_list]
         return status, output.getvalue(), session, raw_calls
 

@@ -1,0 +1,62 @@
+FFFFFF
+======================================================================
+FAIL: test_uncertain_or_foreign_payload_does_not_write (tests.test_task_022_multi_topic.MultiTopicTests.test_uncertain_or_foreign_payload_does_not_write) (raw='ใช้ RustหรือPython')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 164, in test_uncertain_or_foreign_payload_does_not_write
+    self.assertIs(result.state.memory, opened.state.memory)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Store(version=SessionVersion(session_id='modal', generation=0, revision=2), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None), Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='METHOD', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=2), revision=2, temporal=None, epistemic='DISCOURSE', prior_origin=None)), last_write=2) is not Store(version=SessionVersion(session_id='modal', generation=0, revision=1), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None),), last_write=1)
+
+======================================================================
+FAIL: test_uncertain_or_foreign_payload_does_not_write (tests.test_task_022_multi_topic.MultiTopicTests.test_uncertain_or_foreign_payload_does_not_write) (raw='ใช้ได้')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 164, in test_uncertain_or_foreign_payload_does_not_write
+    self.assertIs(result.state.memory, opened.state.memory)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Store(version=SessionVersion(session_id='modal', generation=0, revision=2), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None), Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='METHOD', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=2), revision=2, temporal=None, epistemic='DISCOURSE', prior_origin=None)), last_write=2) is not Store(version=SessionVersion(session_id='modal', generation=0, revision=1), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None),), last_write=1)
+
+======================================================================
+FAIL: test_uncertain_or_foreign_payload_does_not_write (tests.test_task_022_multi_topic.MultiTopicTests.test_uncertain_or_foreign_payload_does_not_write) (raw='ใช้อะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 164, in test_uncertain_or_foreign_payload_does_not_write
+    self.assertIs(result.state.memory, opened.state.memory)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Store(version=SessionVersion(session_id='modal', generation=0, revision=2), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None), Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='METHOD', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=2), revision=2, temporal=None, epistemic='DISCOURSE', prior_origin=None)), last_write=2) is not Store(version=SessionVersion(session_id='modal', generation=0, revision=1), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None),), last_write=1)
+
+======================================================================
+FAIL: test_uncertain_or_foreign_payload_does_not_write (tests.test_task_022_multi_topic.MultiTopicTests.test_uncertain_or_foreign_payload_does_not_write) (raw='เป้าหมายคืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 164, in test_uncertain_or_foreign_payload_does_not_write
+    self.assertIs(result.state.memory, opened.state.memory)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Store(version=SessionVersion(session_id='modal', generation=0, revision=2), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None), Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='GOAL', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=2), revision=2, temporal=None, epistemic='DISCOURSE', prior_origin=None)), last_write=2) is not Store(version=SessionVersion(session_id='modal', generation=0, revision=1), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None),), last_write=1)
+
+======================================================================
+FAIL: test_uncertain_or_foreign_payload_does_not_write (tests.test_task_022_multi_topic.MultiTopicTests.test_uncertain_or_foreign_payload_does_not_write) (raw='จำไว้ว่า แผนโครงการห้องสมุดคืออะไร')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 164, in test_uncertain_or_foreign_payload_does_not_write
+    self.assertIs(result.state.memory, opened.state.memory)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Store(version=SessionVersion(session_id='modal', generation=0, revision=2), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None), Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT_PLAN', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=2), revision=2, temporal=None, epistemic='ASSERTED', prior_origin=None)), last_write=2) is not Store(version=SessionVersion(session_id='modal', generation=0, revision=1), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='b371f81bbcd410a5d36110b605e25540e829c5445d71b17dd27f1c76d8a9abc9', predicate='PROJECT', member=None), origin=TurnKey(session_id='modal', generation=0, attempt=1), revision=1, temporal=None, epistemic='DISCOURSE', prior_origin=None),), last_write=1)
+
+======================================================================
+FAIL: test_ordinary_topic_shift_does_not_consume_project_name_clarification (tests.test_task_022_multi_topic.MultiTopicTests.test_ordinary_topic_shift_does_not_consume_project_name_clarification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_multi_topic.py", line 171, in test_ordinary_topic_shift_does_not_consume_project_name_clarification
+    self.assertEqual(shifted.strategy, "ACKNOWLEDGE_AFFECT")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'MEMORY_READ' != 'ACKNOWLEDGE_AFFECT'
+- MEMORY_READ
++ ACKNOWLEDGE_AFFECT
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.669s
+
+FAILED (failures=6)

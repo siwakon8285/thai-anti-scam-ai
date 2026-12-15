@@ -1,0 +1,733 @@
+[
+  {
+    "group": "fresh",
+    "INPUT": "ผมอยากให้หมูกินเยอะๆ",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "INTENT",
+      "reference": "ACTIVE",
+      "project": null,
+      "construction": "DISCOURSE_SET_INTENT",
+      "spans_raw": [
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          9,
+          20
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": null,
+    "MEMORY_STATUS": "UNRESOLVED",
+    "MEMORY_REVISION": [
+      0,
+      0
+    ],
+    "PLAN_TRACE": {
+      "strategy": "CLARIFY_MEMORY_REFERENT",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "UNRESOLVED",
+        "SET:INTENT"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "หมายถึงโครงการไหนครับ?",
+    "DELIVERED": "หมายถึงโครงการไหนครับ?",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "active",
+    "INPUT": "ฉันกำลังทำโครงการห้องสมุด",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "PROJECT",
+      "reference": null,
+      "project": "ห้องสมุด",
+      "construction": "DISCOURSE_SET_PROJECT",
+      "spans_raw": [
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          17,
+          25
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      0,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:PROJECT"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ",
+    "DELIVERED": "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "active",
+    "INPUT": "ผมอยากให้หมูกินเยอะๆ",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "INTENT",
+      "reference": "ACTIVE",
+      "project": "ห้องสมุด",
+      "construction": "DISCOURSE_SET_INTENT",
+      "spans_raw": [
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          9,
+          20
+        ]
+      ],
+      "antecedent": "t1"
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      1,
+      2
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:INTENT",
+        "antecedent:t1",
+        "reference:ACTIVE"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN",
+        "CONTEXT_RESOLUTION"
+      ]
+    },
+    "RESPONSE": "เข้าใจครับ อยากให้หมูกินเยอะๆ",
+    "DELIVERED": "เข้าใจครับ อยากให้หมูกินเยอะๆ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "outing",
+    "INPUT": "ฉันกำลังทำโครงการห้องสมุด",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "PROJECT",
+      "reference": null,
+      "project": "ห้องสมุด",
+      "construction": "DISCOURSE_SET_PROJECT",
+      "spans_raw": [
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          17,
+          25
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      0,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:PROJECT"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ",
+    "DELIVERED": "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "outing",
+    "INPUT": "วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน",
+    "STATUS": "SUPPORTED",
+    "FRAMES": [
+      {
+        "predicate": "DO_ACTIVITY",
+        "concept": "OUTING",
+        "actor": "SPEAKER",
+        "object": null,
+        "time": "PRESENT",
+        "modality": "DESIRED",
+        "polarity": "POSITIVE"
+      }
+    ],
+    "MEMORY_READING": null,
+    "MEMORY_WRITE_PROPOSAL": null,
+    "MEMORY_STATUS": "NO_CHANGE",
+    "MEMORY_REVISION": [
+      1,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "WELL_WISH",
+      "pilot_strategy": "WELL_WISH",
+      "memory_basis": null,
+      "provenance": [
+        "PILOT_PLAN"
+      ]
+    },
+    "RESPONSE": "ขอให้สนุกกับการไปเที่ยวทะเลกับเพื่อนนะครับ",
+    "DELIVERED": "ขอให้สนุกกับการไปเที่ยวทะเลกับเพื่อนนะครับ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "explicit",
+    "INPUT": "จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "GOAL",
+      "reference": null,
+      "project": "ห้องสมุด",
+      "construction": "SET_GOAL",
+      "spans_raw": [
+        [
+          0,
+          47
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          24,
+          32
+        ],
+        [
+          35,
+          47
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      0,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:GOAL"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "จำไว้ให้แล้วครับ",
+    "DELIVERED": "จำไว้ให้แล้วครับ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "explicit",
+    "INPUT": "แก้เป้าหมายโครงการห้องสมุดเป็นเปิดวันอาทิตย์",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "CORRECT",
+      "predicate": "GOAL",
+      "reference": null,
+      "project": "ห้องสมุด",
+      "construction": "CORRECT_GOAL",
+      "spans_raw": [
+        [
+          0,
+          44
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          30,
+          44
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      1,
+      2
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "CORRECT:GOAL"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "แก้เป้าหมายเป็นเปิดวันอาทิตย์แล้วครับ",
+    "DELIVERED": "แก้เป้าหมายเป็นเปิดวันอาทิตย์แล้วครับ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "continuation",
+    "INPUT": "ฉันกำลังทำโครงการห้องสมุด",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "PROJECT",
+      "reference": null,
+      "project": "ห้องสมุด",
+      "construction": "DISCOURSE_SET_PROJECT",
+      "spans_raw": [
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          17,
+          25
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      0,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:PROJECT"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ",
+    "DELIVERED": "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "continuation",
+    "INPUT": "อยากให้มันติดตั้งง่ายด้วย",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "INTENT",
+      "reference": "ACTIVE",
+      "project": "ห้องสมุด",
+      "construction": "DISCOURSE_SET_INTENT",
+      "spans_raw": [
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          10,
+          21
+        ]
+      ],
+      "antecedent": "t1"
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      1,
+      2
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:INTENT",
+        "antecedent:t1",
+        "reference:ACTIVE"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN",
+        "CONTEXT_RESOLUTION"
+      ]
+    },
+    "RESPONSE": "เข้าใจครับ อยากให้ติดตั้งง่าย",
+    "DELIVERED": "เข้าใจครับ อยากให้ติดตั้งง่าย",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "continuation",
+    "INPUT": "อยากให้หาเล่มง่าย",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "INTENT",
+      "reference": "ACTIVE",
+      "project": "ห้องสมุด",
+      "construction": "DISCOURSE_SET_INTENT",
+      "spans_raw": [
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          17
+        ]
+      ],
+      "antecedent": "t2"
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      2,
+      3
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:INTENT",
+        "antecedent:t2",
+        "reference:ACTIVE"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN",
+        "CONTEXT_RESOLUTION"
+      ]
+    },
+    "RESPONSE": "เข้าใจครับ อยากให้หาเล่มง่าย",
+    "DELIVERED": "เข้าใจครับ อยากให้หาเล่มง่าย",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "failed",
+    "INPUT": "ฉันกำลังทำโครงการห้องสมุด",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "PROJECT",
+      "reference": null,
+      "project": "ห้องสมุด",
+      "construction": "DISCOURSE_SET_PROJECT",
+      "spans_raw": [
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          17,
+          25
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      0,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:PROJECT"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ",
+    "DELIVERED": "คุยเรื่อง ห้องสมุด ต่อได้เลยครับ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "failed",
+    "INPUT": "อยากให้มันติดตั้งง่ายด้วย",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "INTENT",
+      "reference": "ACTIVE",
+      "project": "ห้องสมุด",
+      "construction": "DISCOURSE_SET_INTENT",
+      "spans_raw": [
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          10,
+          21
+        ]
+      ],
+      "antecedent": "t1"
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "PUBLICATION_UNCONFIRMED",
+    "MEMORY_REVISION": [
+      1,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:INTENT",
+        "antecedent:t1",
+        "reference:ACTIVE"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN",
+        "CONTEXT_RESOLUTION"
+      ]
+    },
+    "RESPONSE": "เข้าใจครับ อยากให้ติดตั้งง่าย",
+    "DELIVERED": "",
+    "PUBLICATION": "PUBLICATION_UNCONFIRMED"
+  },
+  {
+    "group": "ambiguous_topic",
+    "INPUT": "จำไว้ว่า เป้าหมายโครงการห้องสมุดคือเปิดวันเสาร์",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "GOAL",
+      "reference": null,
+      "project": "ห้องสมุด",
+      "construction": "SET_GOAL",
+      "spans_raw": [
+        [
+          0,
+          47
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          24,
+          32
+        ],
+        [
+          35,
+          47
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": "PREPARED",
+    "MEMORY_STATUS": "WRITE",
+    "MEMORY_REVISION": [
+      0,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "MEMORY_UPDATE",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "WRITE",
+        "SET:GOAL"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "จำไว้ให้แล้วครับ",
+    "DELIVERED": "จำไว้ให้แล้วครับ",
+    "PUBLICATION": "PUBLISHED"
+  },
+  {
+    "group": "ambiguous_topic",
+    "INPUT": "อยากให้มันกินข้าว",
+    "STATUS": "UNSUPPORTED",
+    "FRAMES": [],
+    "MEMORY_READING": {
+      "op": "SET",
+      "predicate": "INTENT",
+      "reference": "ACTIVE",
+      "project": null,
+      "construction": "DISCOURSE_SET_INTENT",
+      "spans_raw": [
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          10,
+          17
+        ]
+      ],
+      "antecedent": null
+    },
+    "MEMORY_WRITE_PROPOSAL": null,
+    "MEMORY_STATUS": "UNRESOLVED",
+    "MEMORY_REVISION": [
+      1,
+      1
+    ],
+    "PLAN_TRACE": {
+      "strategy": "CLARIFY_MEMORY_REFERENT",
+      "pilot_strategy": "UNSUPPORTED",
+      "memory_basis": [
+        "UNRESOLVED",
+        "SET:INTENT"
+      ],
+      "provenance": [
+        "MEMORY_VALIDATION",
+        "MEMORY_DIALOGUE_PLAN"
+      ]
+    },
+    "RESPONSE": "หมายถึงโครงการไหนครับ?",
+    "DELIVERED": "หมายถึงโครงการไหนครับ?",
+    "PUBLICATION": "PUBLISHED"
+  }
+]

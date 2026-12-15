@@ -1,0 +1,3811 @@
+{
+  "project-continuity": [
+    {
+      "input": "ผมกำลังทำ AI ภาษาไทย",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t1",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "ใช้ Python",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t2",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "อยากให้ทีมเอาไปพัฒนาต่อ",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t3",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "อยากให้มันติดตั้งง่ายด้วย",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t4",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "สรุปสิ่งที่บอกไปเกี่ยวกับโครงการ AI ภาษาไทย",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t5",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "แผนที่คุยกันคืออะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t6",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    }
+  ],
+  "multi-topic": [
+    {
+      "input": "จำไว้ว่า เป้าหมายโครงการสวนดาดฟ้าคือปลูกผัก",
+      "reply": "จำไว้ให้แล้วครับ",
+      "delivered": "จำไว้ให้แล้วครับ",
+      "turn": "t1",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "memory": "WRITE",
+      "validation": "WRITE",
+      "antecedent": null,
+      "basis": [
+        "WRITE",
+        "SET:GOAL"
+      ],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "จำไว้ว่า เป้าหมายโครงการทางเดินคือเพิ่มร่มเงา",
+      "reply": "จำไว้ให้แล้วครับ",
+      "delivered": "จำไว้ให้แล้วครับ",
+      "turn": "t2",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "memory": "WRITE",
+      "validation": "WRITE",
+      "antecedent": null,
+      "basis": [
+        "WRITE",
+        "SET:GOAL"
+      ],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "b679aee4dd5cd1f57c23b83bd06244e1006f96aecb6bd9a920c4251e4da05694",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มร่มเงา",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ทางเดิน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  31
+                ],
+                "raw_span": [
+                  24,
+                  31
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  34,
+                  45
+                ],
+                "raw_span": [
+                  34,
+                  45
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ทางเดิน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "กลับมาเรื่องโครงการสวนดาดฟ้า",
+      "reply": "ได้ครับ อยากคุยเรื่องไหนของโครงการสวนดาดฟ้าต่อครับ?",
+      "delivered": "ได้ครับ อยากคุยเรื่องไหนของโครงการสวนดาดฟ้าต่อครับ?",
+      "turn": "t3",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_TOPIC",
+      "memory": "TOPIC",
+      "validation": "TOPIC",
+      "antecedent": null,
+      "basis": [
+        "TOPIC",
+        "TOPIC:GOAL",
+        "t1:r1:30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5"
+      ],
+      "retrieved": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        }
+      ],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "b679aee4dd5cd1f57c23b83bd06244e1006f96aecb6bd9a920c4251e4da05694",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มร่มเงา",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ทางเดิน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  31
+                ],
+                "raw_span": [
+                  24,
+                  31
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  34,
+                  45
+                ],
+                "raw_span": [
+                  34,
+                  45
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ทางเดิน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "คิดว่าพื้นที่แคบ",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t4",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "b679aee4dd5cd1f57c23b83bd06244e1006f96aecb6bd9a920c4251e4da05694",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มร่มเงา",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ทางเดิน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  31
+                ],
+                "raw_span": [
+                  24,
+                  31
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  34,
+                  45
+                ],
+                "raw_span": [
+                  34,
+                  45
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ทางเดิน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "วันนี้ฉันเหนื่อยมาก",
+      "reply": "ฟังดูเหนื่อยมากนะครับ พักสักหน่อยก็ได้นะ อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?",
+      "delivered": "ฟังดูเหนื่อยมากนะครับ พักสักหน่อยก็ได้นะ อยากเล่าว่าเกิดอะไรขึ้นไหมครับ?",
+      "turn": "t5",
+      "publication": "PUBLISHED",
+      "analysis": "SUPPORTED",
+      "strategy": "ACKNOWLEDGE_AFFECT",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "b679aee4dd5cd1f57c23b83bd06244e1006f96aecb6bd9a920c4251e4da05694",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มร่มเงา",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ทางเดิน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  31
+                ],
+                "raw_span": [
+                  24,
+                  31
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  34,
+                  45
+                ],
+                "raw_span": [
+                  34,
+                  45
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ทางเดิน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "เรื่องนั้นมีเป้าหมายอะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t6",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "b679aee4dd5cd1f57c23b83bd06244e1006f96aecb6bd9a920c4251e4da05694",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มร่มเงา",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ทางเดิน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  31
+                ],
+                "raw_span": [
+                  24,
+                  31
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  34,
+                  45
+                ],
+                "raw_span": [
+                  34,
+                  45
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ทางเดิน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "กลับมาเรื่องเดิม",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t7",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "b679aee4dd5cd1f57c23b83bd06244e1006f96aecb6bd9a920c4251e4da05694",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มร่มเงา",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ทางเดิน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  31
+                ],
+                "raw_span": [
+                  24,
+                  31
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  34,
+                  45
+                ],
+                "raw_span": [
+                  34,
+                  45
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ทางเดิน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "ทางเดิน",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t8",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "b679aee4dd5cd1f57c23b83bd06244e1006f96aecb6bd9a920c4251e4da05694",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มร่มเงา",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ทางเดิน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  31
+                ],
+                "raw_span": [
+                  24,
+                  31
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  34,
+                  45
+                ],
+                "raw_span": [
+                  34,
+                  45
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ทางเดิน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "เรื่องนั้นมีเป้าหมายอะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t9",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "30d4da1477f35cb4d5c1a47de89d80036f9087e3a530c87fa889bcbd8924afe5",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกผัก",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนดาดฟ้า",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  43
+                ],
+                "raw_span": [
+                  36,
+                  43
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนดาดฟ้า"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "b679aee4dd5cd1f57c23b83bd06244e1006f96aecb6bd9a920c4251e4da05694",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มร่มเงา",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ทางเดิน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "multi-topic",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "multi-topic",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  31
+                ],
+                "raw_span": [
+                  24,
+                  31
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  34,
+                  45
+                ],
+                "raw_span": [
+                  34,
+                  45
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ทางเดิน"
+        }
+      ],
+      "superseded": []
+    }
+  ],
+  "cross-turn-reference": [
+    {
+      "input": "จำไว้ว่า แผนโครงการห้องสมุดคือเปิดวันเสาร์",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t1",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "จำไว้ว่า แผนโครงการสนามเด็กเล่นคือทาสีรั้ว",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t2",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "ตัวแรกมีแผนอะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t3",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "แผนที่คุยกันคืออะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t4",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "กลับมาเรื่องโครงการสนามเด็กเล่น",
+      "reply": "ในแชตนี้ยังไม่มีข้อมูลที่คุณฝากให้จำครับ",
+      "delivered": "ในแชตนี้ยังไม่มีข้อมูลที่คุณฝากให้จำครับ",
+      "turn": "t5",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "memory": "UNKNOWN",
+      "validation": "UNKNOWN",
+      "antecedent": null,
+      "basis": [
+        "UNKNOWN",
+        "TOPIC:GOAL"
+      ],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "มันมีแผนอะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t6",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "แล้วอันนี้ล่ะ",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t7",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    }
+  ],
+  "topic-switch-and-return": [
+    {
+      "input": "ฉันกำลังทำโครงการแผนที่ชุมชน",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t1",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "ใช้กระดาษ",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t2",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "ผมชื่อเมฆครับ",
+      "reply": "ยินดีที่ได้รู้จักครับ คุณเมฆ",
+      "delivered": "ยินดีที่ได้รู้จักครับ คุณเมฆ",
+      "turn": "t3",
+      "publication": "PUBLISHED",
+      "analysis": null,
+      "strategy": "NAME",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "ใช้ Rust",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t4",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "กลับมาเรื่องเดิม",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t5",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "มันใช้อะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t6",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "จำไว้ว่า เหตุการณ์โครงการแผนที่ชุมชนคือส่งแบบร่างแล้ว",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t7",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "กลับมาเรื่องโครงการแผนที่ชุมชน",
+      "reply": "ในแชตนี้ยังไม่มีข้อมูลที่คุณฝากให้จำครับ",
+      "delivered": "ในแชตนี้ยังไม่มีข้อมูลที่คุณฝากให้จำครับ",
+      "turn": "t8",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_READ",
+      "memory": "UNKNOWN",
+      "validation": "UNKNOWN",
+      "antecedent": null,
+      "basis": [
+        "UNKNOWN",
+        "TOPIC:GOAL"
+      ],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    },
+    {
+      "input": "เรื่องนั้นมีเหตุการณ์อะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t9",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [],
+      "superseded": []
+    }
+  ],
+  "correction-and-context-update": [
+    {
+      "input": "จำไว้ว่า เป้าหมายโครงการสวนริมคลองคือปลูกกล้วย",
+      "reply": "จำไว้ให้แล้วครับ",
+      "delivered": "จำไว้ให้แล้วครับ",
+      "turn": "t1",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "memory": "WRITE",
+      "validation": "WRITE",
+      "antecedent": null,
+      "basis": [
+        "WRITE",
+        "SET:GOAL"
+      ],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "จำไว้ว่า เป้าหมายโครงการห้องเรียนคือเพิ่มที่นั่ง",
+      "reply": "จำไว้ให้แล้วครับ",
+      "delivered": "จำไว้ให้แล้วครับ",
+      "turn": "t2",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_UPDATE",
+      "memory": "WRITE",
+      "validation": "WRITE",
+      "antecedent": null,
+      "basis": [
+        "WRITE",
+        "SET:GOAL"
+      ],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "กลับมาเรื่องโครงการสวนริมคลอง",
+      "reply": "ได้ครับ อยากคุยเรื่องไหนของโครงการสวนริมคลองต่อครับ?",
+      "delivered": "ได้ครับ อยากคุยเรื่องไหนของโครงการสวนริมคลองต่อครับ?",
+      "turn": "t3",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_TOPIC",
+      "memory": "TOPIC",
+      "validation": "TOPIC",
+      "antecedent": null,
+      "basis": [
+        "TOPIC",
+        "TOPIC:GOAL",
+        "t1:r1:57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066"
+      ],
+      "retrieved": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        }
+      ],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "เป้าหมายคือปลูกมะม่วง",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t4",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "เปลี่ยนเป้าหมายเป็นปลูกมะม่วง",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t5",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "มันมีเป้าหมายอะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t6",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "เป้าหมายของเดิมก่อนแก้คืออะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t7",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "กลับมาเรื่องโครงการห้องเรียน",
+      "reply": "ได้ครับ อยากคุยเรื่องไหนของโครงการห้องเรียนต่อครับ?",
+      "delivered": "ได้ครับ อยากคุยเรื่องไหนของโครงการห้องเรียนต่อครับ?",
+      "turn": "t8",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "MEMORY_TOPIC",
+      "memory": "TOPIC",
+      "validation": "TOPIC",
+      "antecedent": null,
+      "basis": [
+        "TOPIC",
+        "TOPIC:GOAL",
+        "t2:r2:4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2"
+      ],
+      "retrieved": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "superseded": []
+    },
+    {
+      "input": "มันมีเป้าหมายอะไร",
+      "reply": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "delivered": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?",
+      "turn": "t9",
+      "publication": "PUBLISHED",
+      "analysis": "UNSUPPORTED",
+      "strategy": "UNSUPPORTED",
+      "memory": "NO_CHANGE",
+      "validation": "NO_CHANGE",
+      "antecedent": null,
+      "basis": [],
+      "retrieved": [],
+      "active": [
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "57fed0a69ef43c2072a56a0621cd6d31095e403b3f8d7e3ec677b9248a038066",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "ปลูกกล้วย",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "สวนริมคลอง",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 1
+          },
+          "revision": 1,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 1
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  34
+                ],
+                "raw_span": [
+                  24,
+                  34
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  37,
+                  46
+                ],
+                "raw_span": [
+                  37,
+                  46
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "สวนริมคลอง"
+        },
+        {
+          "key": {
+            "owner": "speaker",
+            "entity": "4b92d7d9a070b0f20fe311c9dc45a9b813eea3447bc88aff6583543d0b992ae2",
+            "predicate": "GOAL"
+          },
+          "value": {
+            "label": "เพิ่มที่นั่ง",
+            "actor": "SPEAKER",
+            "concept": "GOAL",
+            "object": "ห้องเรียน",
+            "polarity": "POSITIVE",
+            "modality": "ASSERTED",
+            "time": null,
+            "aspect": null,
+            "temporal_label": null
+          },
+          "origin": {
+            "session_id": "correction-and-context-update",
+            "generation": 0,
+            "attempt": 2
+          },
+          "revision": 2,
+          "temporal": null,
+          "epistemic": "ASSERTED",
+          "prior_origin": null,
+          "evidence": {
+            "turn": {
+              "session_id": "correction-and-context-update",
+              "generation": 0,
+              "attempt": 2
+            },
+            "snapshot": "9e8596cc1c972216a394e1a2c31aa5a417634824e98183ea019152cbd59ba918",
+            "construction": "SET_GOAL",
+            "spans": [
+              {
+                "nfc_span": [
+                  0,
+                  8
+                ],
+                "raw_span": [
+                  0,
+                  8
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  9,
+                  17
+                ],
+                "raw_span": [
+                  9,
+                  17
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  24,
+                  33
+                ],
+                "raw_span": [
+                  24,
+                  33
+                ],
+                "mapping": "EXACT"
+              },
+              {
+                "nfc_span": [
+                  36,
+                  48
+                ],
+                "raw_span": [
+                  36,
+                  48
+                ],
+                "mapping": "EXACT"
+              }
+            ],
+            "lexical_ids": []
+          },
+          "subject": "ห้องเรียน"
+        }
+      ],
+      "superseded": []
+    }
+  ]
+}

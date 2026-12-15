@@ -1,0 +1,633 @@
+--- a/experiments/thai_pilot/assessment_binding.py
++++ b/experiments/thai_pilot/assessment_binding.py
+@@ -5,7 +5,8 @@
+ from .admission import AdmissionReport, Check, RoleCheck, RoleReport, SnapshotEnvelope
+ from .concept_graph import GraphEdge
+ from .evidence_validation import inline_layout, phrase_is_owned, role_authorities, source_coverage
+-from .features import EventComposition, Modifier, Operator, TemporalAttachment, event_modifier, licenses_operator
++from .features import (EventAttachment, EventComposition, Modifier, Operator, SituatedEvent, TemporalAttachment,
++                       event_modifier, licenses_operator)
+ from .grammar import Cursor, clause_link_allowed, fragment_slots
+ from .knowledge import ConceptRelation
+ from .lexicon import Lexeme
+@@ -32,7 +33,7 @@
+ _CLAUSE_LINKS = frozenset(("COORDINATION", "CONTRAST", "CORRECTION", "CAUSE", "TEMPORAL", "ELABORATION"))
+ _IMMUTABLE_RECORDS = frozenset((
+     Act, Anchor, AssessedFrame, AssessmentEvidenceRefs, Candidate, Cluster, ConceptRelation, Entry,
+-    EventComposition, Evidence, Frame, GraphEdge, Lexeme, Modifier, NominalPhrase, NounProof,
++    EventAttachment, EventComposition, Evidence, Frame, GraphEdge, Lexeme, Modifier, NominalPhrase, NounProof, SituatedEvent,
+     NounRelation, Operator, PhrasePart, PragmaticEvidence, QualityAssessment, Relation, TextView,
+     TemporalAttachment, UnresolvedReference,
+ ))
+@@ -276,6 +277,9 @@
+     event = frame.event
+     clause = {id(piece): path_evidence[id(piece)] for piece in frame.evidence}
+     if any(id(item.evidence) not in clause for item in (*event.operators, *event.modifiers)):
++        return "FOREIGN_EVENT_EVIDENCE"
++    if any(id(item.head) not in clause or item.cue is not None and id(item.cue) not in clause
++           for item in getattr(event, "attachments", ())):
+         return "FOREIGN_EVENT_EVIDENCE"
+     themes = tuple(edge.entry for edge in clause.values()
+                    if edge.entry.kind == "NOUN" and edge.entry.canonical == event.theme)
+--- /dev/null
++++ b/experiments/thai_pilot/everyday.jsonl
+@@ -0,0 +1,28 @@
++{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.everyday.1"}
++{"type":"source","id":"EVERYDAY_PROJECT_RESOURCE","version":"1","license":"Project-authored; project terms","origin":"Everyday event roles and colloquial complement licenses","review":"PROJECT_REVIEWED"}
++{"type":"lexeme","id":"everyday.with","canonical":"กับ","kind":"COMPANION_MARKER","source":"EVERYDAY_PROJECT_RESOURCE"}
++{"type":"sense","id":"everyday.with.sense","lexeme":"everyday.with","status":"GROUNDED","concept":"COMPANION"}
++{"type":"form","surface":"กับ","sense":"everyday.with.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"everyday.where","canonical":"ที่ไหน","kind":"WH_LOCATION","source":"EVERYDAY_PROJECT_RESOURCE"}
++{"type":"sense","id":"everyday.where.sense","lexeme":"everyday.where","status":"GROUNDED","concept":"LOCATION"}
++{"type":"form","surface":"ที่ไหน","sense":"everyday.where.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"everyday.sea","canonical":"ทะเล","kind":"NOUN","source":"EVERYDAY_PROJECT_RESOURCE"}
++{"type":"sense","id":"everyday.sea.sense","lexeme":"everyday.sea","status":"GROUNDED","concept":"ทะเล"}
++{"type":"form","surface":"ทะเล","sense":"everyday.sea.sense","register":"UNMARKED"}
++{"type":"place","concept":"ทะเล"}
++{"type":"lexeme","id":"everyday.park","canonical":"สวน","kind":"NOUN","source":"EVERYDAY_PROJECT_RESOURCE"}
++{"type":"sense","id":"everyday.park.sense","lexeme":"everyday.park","status":"GROUNDED","concept":"สวน"}
++{"type":"form","surface":"สวน","sense":"everyday.park.sense","register":"UNMARKED"}
++{"type":"place","concept":"สวน"}
++{"type":"lexeme","id":"everyday.mountain","canonical":"ภูเขา","kind":"NOUN","source":"EVERYDAY_PROJECT_RESOURCE"}
++{"type":"sense","id":"everyday.mountain.sense","lexeme":"everyday.mountain","status":"GROUNDED","concept":"ภูเขา"}
++{"type":"form","surface":"ภูเขา","sense":"everyday.mountain.sense","register":"UNMARKED"}
++{"type":"place","concept":"ภูเขา"}
++{"type":"complement","predicate":"EAT","theme":"กาแฟ","result":"EAT"}
++{"type":"lexeme","id":"everyday.may","canonical":"อาจ","kind":"MODAL","source":"EVERYDAY_PROJECT_RESOURCE"}
++{"type":"sense","id":"everyday.may.sense","lexeme":"everyday.may","status":"GROUNDED","concept":"POSSIBLE"}
++{"type":"form","surface":"อาจ","sense":"everyday.may.sense","register":"UNMARKED"}
++{"type":"lexeme","id":"everyday.decline","canonical":"ไม่เอา","kind":"DECLINE","source":"EVERYDAY_PROJECT_RESOURCE"}
++{"type":"sense","id":"everyday.decline.sense","lexeme":"everyday.decline","status":"GROUNDED","concept":"DECLINE"}
++{"type":"form","surface":"ไม่เอา","sense":"everyday.decline.sense","register":"UNMARKED"}
++{"type":"form","surface":"ขอผ่าน","sense":"everyday.decline.sense","register":"UNMARKED","variant":"REGISTER_ALTERNATIVE"}
+--- a/experiments/thai_pilot/experimental_context.py
++++ b/experiments/thai_pilot/experimental_context.py
+@@ -9,7 +9,7 @@
+ from . import _analyze_request, context_from_turn
+ from . import memory_language as language, structured_memory as memory
+ from . import continuity
+-from .knowledge_r17 import copula_knowledge
++from .knowledge_r17 import everyday_knowledge
+ from .model import Analysis, Frame, Plan, SearchStage
+ from .planner import _activity_question, plan_adjacent_description, plan_clarification_answer, plan_memory
+ 
+@@ -320,9 +320,10 @@
+     publish_prior = False
+     if proposal.reply.route != "NAME" and proposal._kind == "content":
+         use_continuity = knowledge is None
+-        knowledge = copula_knowledge() if knowledge is None else knowledge
++        knowledge = everyday_knowledge() if knowledge is None else knowledge
+         initial = _analyze_request(text, turn=key, knowledge=knowledge, graph_profile="E", conversation_foundation=True,
+-                                   preserve_lexical_evidence=True)
++                                   preserve_lexical_evidence=True,
++                                   acknowledge_independent=True if use_continuity else None)
+         if use_continuity:
+             initial = continuity.complete_reading(initial, key, knowledge, _analyze_request)
+         response = initial.plan
+--- a/experiments/thai_pilot/features.py
++++ b/experiments/thai_pilot/features.py
+@@ -51,6 +51,22 @@
+     theme: str | None = field(default=None, compare=False)
+ 
+ 
++@dataclass(frozen=True, slots=True)
++class EventAttachment:
++    """One event role and the lexical evidence licensing its value."""
++
++    role: Literal["DESTINATION", "LOCATION", "COMPANION"]
++    concept: str
++    label: str
++    head: Evidence = field(compare=False)
++    cue: Evidence | None = field(default=None, compare=False)
++
++
++@dataclass(frozen=True, slots=True)
++class SituatedEvent(EventComposition):
++    attachments: tuple[EventAttachment, ...] = ()
++
++
+ _MODIFIER_VALUES = {
+     "MANNER": frozenset(("SLOW", "FAST")),
+     "DEGREE": frozenset(("HIGH", "LOW", "EXTREME")),
+@@ -76,7 +92,7 @@
+     kind, value = operator.kind, operator.value
+     token = entry.kind
+     if kind == "QUESTION":
+-        return value == "QUESTIONED" and (token in ("WH", "WH_ACTOR", "POLAR")
++        return value == "QUESTIONED" and (token in ("WH", "WH_ACTOR", "WH_LOCATION", "POLAR")
+                                            or token == "PUNCTUATION" and entry.canonical == "?")
+     if entry.status != "GROUNDED":
+         return False
+--- a/experiments/thai_pilot/grammar.py
++++ b/experiments/thai_pilot/grammar.py
+@@ -3,7 +3,8 @@
+ from dataclasses import dataclass, field, replace
+ from functools import partial
+ 
+-from .features import EventComposition, Operator, TemporalAttachment, compatible_modifier, event_modifier
++from .features import (EventAttachment, EventComposition, Operator, SituatedEvent, TemporalAttachment,
++                       compatible_modifier, event_modifier)
+ from .knowledge import PLACE_CLASS
+ from .lexicon import CapacityLimit
+ from .resources import ENTITY_SLOTS, SKILLED_ACTIVITIES
+@@ -145,6 +146,46 @@
+     return tuple(result)
+ 
+ 
++def _situated_roles(cursor, knowledge, *, destination):
++    """Consume grounded event adjuncts, keeping role questions distinct from values."""
++    values = []
++    seen = set()
++    query = None
++    while cursor.rest:
++        start = cursor.index
++        cue = cursor.take("LOCATIVE", "COMPANION_MARKER", "WH_LOCATION")
++        kind = _kind(cue)
++        if kind == "COMPANION_MARKER":
++            role = "COMPANION"
++            head = cursor.take("RELATION", "WH_ACTOR")
++        elif kind == "LOCATIVE":
++            role = "LOCATION"
++            head = cursor.take("NOUN")
++        elif kind == "WH_LOCATION":
++            role, head = "LOCATION", cue
++        elif destination and not seen and (head := cursor.take("NOUN")):
++            role = "DESTINATION"
++        else:
++            break
++        if head is None and not seen and cursor.rest and all(_kind(token) == "UNKNOWN" for token in cursor.rest):
++            cursor.index = start
++            break
++        if (head is None or head.entry.status != "GROUNDED" or role in seen
++                or cue is not None and cue.entry.status != "GROUNDED"):
++            return None
++        seen.add(role)
++        if _kind(head) in ("WH_LOCATION", "WH_ACTOR"):
++            if query is not None:
++                return None
++            query = role, head
++        elif role in ("LOCATION", "DESTINATION") and (head.inference or _value(head) not in knowledge.places):
++            return None
++        else:
++            values.append(EventAttachment(role, _value(head), head.entry.canonical,
++                                          head.evidence, cue.evidence if cue else None))
++    return tuple(sorted(values, key=lambda item: item.role)), query
++
++
+ def _event(tokens, scope, context, knowledge, *, modal_scopes=False, compositional=False, reattach=False):
+     core, questioned, polar = _tail(tokens)
+     cursor = Cursor(core)
+@@ -179,6 +220,8 @@
+     ability = outcome = unable = question_range = None
+     event = argument_phrase = quantity = progress = None
+     count_evidence = ()
++    attachments = ()
++    situated = scope == "DIRECT" and bool(knowledge.lexical_class("COMPANION_MARKER"))
+     competing_attachment = False
+     roles = ["ACTOR"] if wh_actor else []
+     function = "STATE"
+@@ -218,7 +261,8 @@
+         # In a bare negative clause, ไร can be an indefinite rather than a query.
+         if (wh or wh_actor) and negative and not questioned:
+             return ()
+-        theme = None if wh else cursor.take("NOUN")
++        destination = situated and _value(motion) == "AWAY" and concept in ("OUTING", "WALK")
++        theme = None if wh or destination else cursor.take("NOUN")
+         if not (theme or wh) and "THEME_REQUIRED" in verb.entry.arguments:
+             return ()
+         obj = _value(theme)
+@@ -256,6 +300,12 @@
+         if outcome and concept != "EXAM":
+             return ()
+         end_phase = cursor.take("PHASE_SUFFIX") if compositional else None
++        role_query = None
++        if situated:
++            attachment_reading = _situated_roles(cursor, knowledge, destination=destination)
++            if attachment_reading is None:
++                return ()
++            attachments, role_query = attachment_reading
+         modifiers = _modifiers(cursor) if compositional else ()
+         if modifiers is None or phase and end_phase:
+             return ()
+@@ -288,19 +338,21 @@
+             aspect = None
+         elif ongoing:
+             aspect = "ONGOING"
+-        question = question or bool(wh)
++        question = question or bool(wh or role_query)
+         if advice:
+             function = "REQUEST_ADVICE"
+         elif question:
+-            function = "CONFIRM" if polar and not (wh or wh_actor) else "REQUEST_INFO"
++            function = "CONFIRM" if polar and not (wh or wh_actor or role_query) else "REQUEST_INFO"
+         else:
+             function = "SHARE"
+         if ability and concept == "DO" and actor == "ADDRESSEE" and scope == "DIRECT":
+             predicate = "CAPABILITY"
+         if wh:
+             roles.append("VALUE" if predicate == "CAPABILITY" else "THEME")
+-        if phase or end_phase or modifiers or unable:
+-            question_cue = wh or wh_actor or next(
++        if role_query:
++            roles.append(role_query[0])
++        if attachments or role_query or phase or end_phase or modifiers or unable:
++            question_cue = wh or wh_actor or (role_query[1] if role_query else None) or next(
+                 (token for token in tokens[len(core):] if _kind(token) == "POLAR" or token.surface == "?"), None)
+             if unable:
+                 ability = unable
+@@ -312,9 +364,13 @@
+                            phase=phase, end_phase=end_phase, trailing=trailing, unable=unable, ability=ability),
+                 theme=theme.entry.canonical if theme else None,
+             )
++            if attachments or role_query:
++                event = SituatedEvent(event.verb, event.modifiers, event.operators, event.theme, attachments)
+ 
+     rest = cursor.rest
+-    if rest and (not all(_kind(t) == "UNKNOWN" for t in rest)
++    unknown_tail = (rest[1:] if situated and predicate != "FEEL" and rest
++                    and _kind(rest[0]) in ("COMPANION_MARKER", "LOCATIVE") else rest)
++    if rest and (not unknown_tail or not all(_kind(t) == "UNKNOWN" for t in unknown_tail)
+                  or predicate != "FEEL" and (question or outcome or theme or scope != "DIRECT")):
+         return ()
+     if scope == "QUOTED" and actor in ("SPEAKER", "ADDRESSEE"):
+@@ -352,9 +408,13 @@
+                   event=event, question_range=question_range, quantity=quantity,
+                   argument_phrase=argument_phrase if argument_phrase and argument_phrase.parts else None,
+                   temporal=temporal)
++    place_evidence = tuple(relation for attachment in attachments if attachment.role != "COMPANION"
++                           for token in recognized if attachment.head is token.evidence
++                           for relation in knowledge.class_paths.get((PLACE_CLASS, _value(token)), ()))
+     reading = Candidate((frame,), (Act(function, _span(recognized), antecedent),),
+                         _merge_unknown(rest), ("AFFECT" if predicate == "FEEL" else "ACTIVITY",),
+-                        concept_evidence=tuple(dict.fromkeys((*knowledge.class_paths.get((concept, obj), ()), *count_evidence))),
++                        concept_evidence=tuple(dict.fromkeys((*knowledge.class_paths.get((concept, obj), ()),
++                                                             *count_evidence, *place_evidence))),
+                         graph_inferences=(proof,) if proof else ())
+     if not competing_attachment:
+         return (reading,)
+@@ -368,6 +428,8 @@
+         return ()
+     core, questioned, _ = _tail(tokens)
+     cursor = Cursor(core)
++    if len(core) == 1 and not questioned and cursor.take("DECLINE"):
++        return (Candidate((), (Act("DECLINE", _span(tokens)),), rules=("SOCIAL_DECLINE",)),)
+     if cursor.take("THANK"):
+         if cursor.rest or questioned:
+             return ()
+@@ -694,9 +756,11 @@
+             or event.polarity != "POSITIVE" or event.aspect is not None):
+         return ()
+     actor = None if scope == "QUOTED" and actor in ("SPEAKER", "ADDRESSEE") else actor
++    embedded_event = event.event if isinstance(event.event, SituatedEvent) else None
+     return _frame_reading(tokens, "CONFIRM" if questioned else "STATE", "PREFERENCE_ACTIVITY",
+                           concept_evidence=parsed[0].concept_evidence,
+                           predicate="PREFER", concept=event.concept, object=event.object, actor=actor, time=time,
++                          event=embedded_event, direction=event.direction if embedded_event else None,
+                           argument_phrase=event.argument_phrase, quantity=event.quantity,
+                           scope=scope, modality="QUESTIONED" if questioned else "PREFERRED",
+                           aspect="NOT_YET" if _value(negative) == "NOT_YET" else None,
+--- a/experiments/thai_pilot/interactive.py
++++ b/experiments/thai_pilot/interactive.py
+@@ -12,7 +12,7 @@
+ 
+ from . import VERSION, analyze
+ from .knowledge import load_knowledge
+-from .knowledge_r17 import copula_knowledge
++from .knowledge_r17 import copula_knowledge, everyday_knowledge
+ from .answer_knowledge import reviewed_examples
+ from .noun_inference import reviewed_anchors
+ from .semantics import expanded_mappings
+@@ -320,9 +320,12 @@
+     parser.add_argument("--multi-turn", action="store_true", help="Opt into experimental RAM-only context and memory")
+     args = parser.parse_args(argv)
+     try:
+-        knowledge = copula_knowledge()
++        knowledge = everyday_knowledge() if args.multi_turn else copula_knowledge()
+         if args.lexicon is not None:
+             knowledge = load_knowledge(args.lexicon, base=knowledge)
++        elif args.multi_turn:
++            # The Session selects the default profile and its continuity policy.
++            knowledge = None
+     except (OSError, ValueError):
+         parser.exit(2, "ทรัพยากรคำศัพท์ไม่ผ่านการตรวจ ใช้ knowledge_import เพื่อตรวจไฟล์เสริม\n")
+     try:
+--- a/experiments/thai_pilot/knowledge_r17.py
++++ b/experiments/thai_pilot/knowledge_r17.py
+@@ -1,6 +1,7 @@
+ """Cached project knowledge snapshots for Pilot capability profiles."""
+ 
+ from pathlib import Path
++from functools import lru_cache
+ from threading import Lock
+ 
+ from .knowledge import _build_snapshot, read_resource
+@@ -152,3 +153,18 @@
+                     addition = read_resource(stream)
+                 _copula = attach_project_graph(_build_snapshot((*base.resources, addition)))
+     return _copula
++
++
++@lru_cache(maxsize=1)
++def _everyday_resource():
++    with LEXICAL.with_name("everyday.jsonl").open(encoding="utf-8") as stream:
++        return read_resource(stream)
++
++
++@lru_cache(maxsize=4)
++def everyday_knowledge(addition=None):
++    """Compile the Track B event profile with an optional compatible resource."""
++    resources = (*copula_knowledge().resources, _everyday_resource())
++    if addition is not None:
++        resources = (*resources, addition)
++    return attach_project_graph(_build_snapshot(resources))
+--- a/experiments/thai_pilot/model.py
++++ b/experiments/thai_pilot/model.py
+@@ -3,7 +3,7 @@
+ from dataclasses import dataclass, field
+ from typing import TYPE_CHECKING, Literal
+ 
+-from .features import EventComposition, Modifier, Operator, TemporalAttachment
++from .features import EventAttachment, EventComposition, Modifier, Operator, SituatedEvent, TemporalAttachment
+ from .knowledge import ConceptRelation
+ from .concept_graph import GraphEdge
+ from .lexical_evidence import LexicalNote, lexical_notes as inspect_lexical_notes
+@@ -223,13 +223,20 @@
+             return "INVALID_TEMPORAL_EVIDENCE"
+         if frame.event is not None:
+             event = frame.event
+-            if (type(event) is not EventComposition or type(event.modifiers) is not tuple
++            if (type(event) not in (EventComposition, SituatedEvent) or type(event.modifiers) is not tuple
+                     or type(event.operators) is not tuple
+                     or any(type(item) is not Modifier or item.evidence is not None and not coordinates(item.evidence)
+                            for item in event.modifiers)
+                     or any(type(item) is not Operator or item.evidence is not None and not coordinates(item.evidence)
+                            for item in event.operators)):
+                 return "INVALID_EVENT_EVIDENCE"
++            if type(event) is SituatedEvent and (
++                    type(event.attachments) is not tuple
++                    or any(type(item) is not EventAttachment or type(item.label) is not str or type(item.concept) is not str
++                           or item.role not in ("DESTINATION", "LOCATION", "COMPANION")
++                           or not coordinates(item.head) or item.cue is not None and not coordinates(item.cue)
++                           for item in event.attachments)):
++                return "INVALID_EVENT_ATTACHMENT"
+     for relation in candidate.relations:
+         if (type(relation) is not Relation or type(relation.kind) is not str
+                 or relation.qualifier is not None and type(relation.qualifier) is not str
+--- a/experiments/thai_pilot/planner.py
++++ b/experiments/thai_pilot/planner.py
+@@ -4,12 +4,13 @@
+ 
+ from .admission import Check, PublicationDecision, PublicationGrant
+ from .assessment_binding import AssessmentAdmission, AssessmentProposal, admit_assessment, assessment_paths, assessment_shape
++from .features import SituatedEvent
+ from .model import AssessedFrame, Frame, Plan
+ from .orthography import is_nonempty_span
+ from .sufficiency import independent_clause, independent_readings, partial_acquisition_focus
+ from .answer_knowledge import reviewed_examples
+ from .realization import (affect_clause, assessment_clause, assessment_preview, classification_clause,
+-                          composed_event_clause, degree_label, event_clause, event_message, help_event_clause,
++                          composed_event_clause, degree_label, event_clause, event_message, everyday_response, help_event_clause,
+                           help_participant, linked_clauses, nominal_clause, nominal_label, time_label)
+ from .source_binding import _assessment_proposal, owner_invocation, search_is_incomplete, view_has_analysis_binding
+ 
+@@ -802,12 +803,55 @@
+             return Plan("CLARIFY", ack + "อยากหยุดเรื่องนี้ หรือจะจบบทสนทนาครับ?")
+         return Plan("CLARIFY", ack + "ข้อความนี้อ่านได้หลายแบบครับ ช่วยขยายความอีกนิดได้ไหมครับ?")
+ 
++    invocation = owner_invocation(admitted[0]) if len(admitted) == 1 else None
++    everyday = invocation is not None and bool(invocation.snapshot.lexical_class("COMPANION_MARKER"))
+     return _plan_with_frame_grants(
+         view, _selection, status, frames, acts, relations,
+-        lambda owned: _plan_frame_response(view, owned, acts, relations, refined=refined,
+-                                          graph_responses=graph_responses,
+-                                          conversation_foundation=conversation_foundation, repaired=repaired),
++        lambda owned: (_everyday_plan(view, owned, acts) if everyday else None)
++        or _plan_frame_response(view, owned, acts, relations, refined=refined,
++                                graph_responses=graph_responses,
++                                conversation_foundation=conversation_foundation, repaired=repaired),
+     )
++
++
++def _everyday_plan(view, frames, acts):
++    if len(frames) != 1 or len(acts) != 1:
++        return None
++    frame, = frames
++    act, = acts
++    if frame.scope != "DIRECT":
++        return None
++    basis = ("acts", "predicate", "actor", "time", "aspect", "polarity", "modality")
++    availability = None
++    situated = isinstance(frame.event, SituatedEvent)
++    if frame.predicate == "PREFER":
++        if not (act.function == "STATE" and frame.actor in (None, "SPEAKER")
++                and frame.polarity == "POSITIVE" and frame.modality == "PREFERRED"
++                and (situated or frame.concept in _THEME_ACTIVITIES)):
++            return _entity_reply(frame, act.function, refined=True) if situated else None
++        strategy, goal = "ACKNOWLEDGE_PREFERENCE", "RESPOND_TO_PREFERENCE"
++        basis = (*basis, "concept", "object")
++    elif situated:
++        basis = (*basis, "concept", "event.attachments", "negates", "direction")
++        if act.function == "CONFIRM":
++            strategy, goal, availability = "CONFIRM_LIMIT", "CONFIRM_EVENT", "UNAVAILABLE"
++        elif act.function == "REQUEST_INFO":
++            strategy, goal, availability = "CLARIFY_EVENT_ROLE", "CLARIFY_EVENT_ROLE", "UNAVAILABLE"
++            basis = (*basis, "requested_roles")
++        elif act.function != "SHARE":
++            return None
++        elif (frame.actor in (None, "SPEAKER") and frame.concept in ("OUTING", "WALK")
++              and frame.polarity == "POSITIVE" and frame.time != "PAST" and frame.aspect is None
++              and (frame.modality in ("DESIRED", "INTENDED")
++                   or frame.modality == "ASSERTED" and frame.time == "FUTURE")):
++            strategy, goal = "WELL_WISH", "RESPOND_TO_SHARED_PLAN"
++        elif frame.polarity == "NEGATIVE" or frame.modality in ("POSSIBLE", "OBLIGATED"):
++            strategy, goal = "ACKNOWLEDGE_SCOPED", "ACKNOWLEDGE_SCOPED_EVENT"
++        else:
++            strategy, goal = "RESPOND_TO_SHARING", "RESPOND_TO_SHARED_EVENT"
++    else:
++        return None
++    return Plan(strategy, everyday_response(view, frame, strategy), basis, goal, availability)
+ 
+ 
+ def _help_reply(frame, functions):
+@@ -873,6 +917,8 @@
+         return Plan("ACKNOWLEDGE_ATTENTION", "ครับ มีอะไรให้ช่วยไหมครับ?", ("acts",))
+     if functions == {"THANK"}:
+         return Plan("THANK_ACK", "ยินดีครับ", ("acts",))
++    if functions == {"DECLINE"}:
++        return Plan("ACKNOWLEDGE_DECLINE", "ได้ครับ ไว้ค่อยว่ากันครับ", ("acts",), "RESPECT_DECLINE")
+     if "CLOSE" in functions:
+         text = "เข้าใจครับ แล้วเจอกันนะครับ" if "ACKNOWLEDGE" in functions else "แล้วเจอกันนะครับ"
+         return Plan("CLOSE", text)
+--- a/experiments/thai_pilot/realization.py
++++ b/experiments/thai_pilot/realization.py
+@@ -120,7 +120,7 @@
+     """Realize an accepted event without classifying its original text."""
+     event = frame.event
+     argument = nominal_label(frame) if frame.argument_phrase else event.theme or frame.object or ""
+-    detail = _DIRECTIONS.get(frame.direction, "") + event.verb + argument
++    detail = _DIRECTIONS.get(frame.direction, "") + event.verb + argument + _event_attachments(event)
+     detail += "".join(modifier.surface for modifier in event.modifiers)
+     operators = event.operators
+     for index in reversed(range(len(operators))):
+@@ -152,6 +152,32 @@
+     return time_label(view, frame) + actor + detail
+ 
+ 
++def _event_attachments(event):
++    roles = {item.role: item.label for item in getattr(event, "attachments", ())}
++    return (roles.get("DESTINATION", "") + ("ที่" + roles["LOCATION"] if "LOCATION" in roles else "")
++            + ("กับ" + roles["COMPANION"] if "COMPANION" in roles else ""))
++
++
++def everyday_response(view, frame, strategy):
++    """Realize response content from the selected strategy and Frame."""
++    if strategy == "WELL_WISH":
++        activity = _DIRECTIONS.get(frame.direction, "") + frame.event.verb + nominal_label(frame)
++        return f"ขอให้สนุกกับการ{activity}{_event_attachments(frame.event)}นะครับ"
++    if strategy == "ACKNOWLEDGE_PREFERENCE":
++        return "มีแบบที่ชอบเป็นพิเศษไหมครับ?" if frame.object else "ชอบทำช่วงไหนเป็นพิเศษไหมครับ?"
++    if strategy == "CLARIFY_EVENT_ROLE":
++        if frame.actor in (None, "SPEAKER") and frame.requested_roles == ("LOCATION",):
++            return "มีที่ไหนในใจแล้วไหมครับ?"
++        return "ผมยังไม่มีข้อมูลพอจะตอบเรื่องที่ถามครับ"
++    if strategy == "CONFIRM_LIMIT":
++        return "ผมยังยืนยันเรื่องที่ถามจากข้อความนี้ไม่ได้ครับ"
++    if strategy == "ACKNOWLEDGE_SCOPED":
++        return f"เข้าใจครับ ที่เล่าคือ{composed_event_clause(view, frame)}"
++    if frame.aspect in ("PRIOR", "COMPLETED") or frame.time == "PAST":
++        return "เป็นยังไงบ้างครับ?"
++    return "ขอบคุณที่เล่าให้ฟังครับ"
++
++
+ _DEGREES = {"HIGH": "มาก", "EXTREME": "มากทีเดียว", "LOW": "นิดหน่อย"}
+ _CONNECTIVES = {"CONTRAST": " แต่", "TEMPORAL": " แล้ว", "COORDINATION": " และ",
+                 "ELABORATION": " และอีกช่วงพูดถึงความรู้สึก", "CAUSE": " เพราะ", "PURPOSE": " เพื่อ"}
+--- a/experiments/thai_pilot/source_binding.py
++++ b/experiments/thai_pilot/source_binding.py
+@@ -7,6 +7,7 @@
+ from thai_ai.conversation import TurnKey
+ 
+ from .knowledge import snapshot_authority
++from .features import SituatedEvent
+ from .lexicon import Lexeme, _issue_edges, edge_is_issued, lattice_snapshot
+ from .model import AssessedFrame, Candidate, Frame, QualityAssessment, candidate_structure_issue
+ from .noun_graph import NounGraph
+@@ -214,9 +215,15 @@
+     return any(proof.anchor.predicate == "PREFER" for proof in candidate.graph_inferences)
+ 
+ 
++def _has_everyday_claim(candidate):
++    return (any(isinstance(frame.event, SituatedEvent) for frame in candidate.frames)
++            or any(act.function == "DECLINE" for act in candidate.acts))
++
++
+ def record_construction_readings(origin, snapshot, path, readings):
+     """Keep the readings actually produced for a path with a guarded construction."""
+     protected_produced = any(_HELP_CONSTRUCTION in reading.rules or _has_graph_preference(reading)
++                             or _has_everyday_claim(reading)
+                              for reading in readings)
+     temporal_produced = any(_has_temporal_claim(reading) for reading in readings)
+     if not (protected_produced or temporal_produced):
+@@ -234,11 +241,15 @@
+ 
+ def _construction_claim_issue(invocation, candidate):
+     preference = _has_graph_preference(candidate)
+-    if not invocation.construction_readings and _HELP_CONSTRUCTION not in candidate.rules and not preference:
++    everyday = _has_everyday_claim(candidate)
++    protected = everyday or preference or _HELP_CONSTRUCTION in candidate.rules
++    if not invocation.construction_readings and not protected:
+         return None
+     path = tuple(edge for edge in candidate.lexical_path if edge.entry.kind != "SPACE")
+     binding = invocation.construction_readings.get(path)
+     if binding is None:
++        if everyday:
++            return "EVERYDAY_CLAIM_EVIDENCE_MISSING"
+         if preference:
+             return "PREFERENCE_CLAIM_EVIDENCE_MISSING"
+         return _HELP_CLAIM_MISSING if _HELP_CONSTRUCTION in candidate.rules else None
+@@ -256,6 +267,8 @@
+             for actual, expected in zip(getattr(proposed, name), getattr(produced, name), strict=True)
+         ):
+             return None
++    if everyday or any(_has_everyday_claim(produced) for _, produced in binding):
++        return "EVERYDAY_CLAIM_EVIDENCE_MISMATCH"
+     return "PREFERENCE_CLAIM_EVIDENCE_MISMATCH" if preference else _HELP_CLAIM_MISMATCH
+ 
+ 
+--- a/scripts/experiments/owner_human_evaluation_r2.py
++++ b/scripts/experiments/owner_human_evaluation_r2.py
+@@ -29,6 +29,7 @@
+     "RELATIONS", "UNKNOWN", "PLAN", "RESPONSE", "CONTEXT", "PUBLICATION", "ERROR",
+     "DELIVERED", "ACCEPTANCE", "PENDING", "ROUTE", "INTENT", "ISSUES", "LEXICAL", "CANDIDATES",
+     "MEMORY", "RESOLVED_FRAMES", "PLAN_AUTHORIZATION", "INPUT_TRACE", "DIALOGUE_LINK",
++    "PLAN_TRACE",
+ )
+ 
+ 
+@@ -59,11 +60,33 @@
+     result = []
+     for frame in frames:
+         item = fields_of(frame, "predicate", "concept", "polarity", "negates", "modality", "scope",
+-                         "time", "aspect", "quantity")
++                         "time", "aspect", "quantity", "degree", "direction", "embedded_modality")
+         if frame.assessment is not None:
+             item["assessment"] = fields_of(frame.assessment, "attachment", "quality_label", "modifier_polarity")
++        if frame.event is not None:
++            item["event"] = {
++                "activity": frame.event.verb,
++                "operators": tuple({
++                    **fields_of(operator, "kind", "value"),
++                    "raw_span": operator.evidence.raw_span,
++                } for operator in frame.event.operators if operator.evidence is not None),
++                "attachments": tuple({
++                    **fields_of(attachment, "role", "concept", "label"),
++                    "head": fields_of(attachment.head, "raw_span", "nfc_span"),
++                    "cue": fields_of(attachment.cue, "raw_span", "nfc_span"),
++                } for attachment in getattr(frame.event, "attachments", ())),
++            }
+         result.append(item)
+     return _value(tuple(result))
++
++
++def _pilot_candidate(candidate):
++    edges = tuple(edge for edge in candidate.lexical_path if edge.entry.kind != "SPACE")
++    return {"rules": _value(candidate.rules), "frames": _pilot_frames(candidate.frames),
++            "path": _preview(tuple({
++                **fields_of(edge.entry, "sense_id", "source"),
++                "raw_span": edge.evidence.raw_span,
++            } for edge in edges))}
+ 
+ 
+ def _pilot_result(row, analysis):
+@@ -86,14 +109,15 @@
+         UNKNOWN=_value(tuple({"span_nfc": (a, b), "text": analysis.view.nfc[a:b]} for a, b in analysis.unknown)),
+         ISSUES=_value(analysis.issues),
+         PLAN_AUTHORIZATION=EMPTY if decision is None else fields_of(decision.result, "status", "reason"),
++        PLAN_TRACE=fields_of(analysis.plan, "strategy", "goal", "basis", "answer_availability"),
+         LEXICAL={"total": len(lexemes), "preview": tuple({
+             **fields_of(edge, "surface", "transform"),
+-            **fields_of(edge.entry, "canonical", "kind", "concept", "status", "sense_id"),
++            **fields_of(edge.entry, "canonical", "kind", "concept", "status", "sense_id", "source"),
+             "span_nfc": edge.evidence.nfc_span,
++            "span_raw": edge.evidence.raw_span,
+         } for edge in lexemes[:_PREVIEW])},
+         CANDIDATES={"total": len(analysis.candidates), "selected_indices": _value(analysis.selected_indices),
+-                    "preview": tuple({"rules": _value(c.rules), "frames": _pilot_frames(c.frames)}
+-                                     for c in analysis.candidates[:_PREVIEW])},
++                    "preview": tuple(_pilot_candidate(c) for c in analysis.candidates[:_PREVIEW])},
+     )
+     if analysis.resource_boundaries:
+         boundaries = sorted(analysis.resource_boundaries, key=lambda edge: (edge.start, -edge.end))
+@@ -242,6 +266,12 @@
+                     for fact in turn.retrieved
+                 ]
+             _pilot_result(row, turn.analysis)
++            plan_trace = row["PLAN_TRACE"]
++            row["PLAN_TRACE"] = {
++                "published_strategy": turn.strategy,
++                "response_provenance": turn.response_provenance,
++                "pilot_plan": plan_trace,
++            }
+             return
+ 
+         key = conversation.TurnKey(self.session_id, self._state.version.generation, self._turn)

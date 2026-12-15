@@ -1,0 +1,17 @@
+# TASK-022-R29 · Foundation consolidation contract
+
+Public criteria below were specified before Runtime changes. Use the existing lattice, counted phrase, noun proofs, planner and publication lifecycle.
+
+- **Numerals.** Typed count slot accepts standard Thai word cardinals from zero through ninety-nine. Compose licensed ones, tens and final units. «ยี่» licenses only the tens coefficient and «เอ็ด» only the final one after tens. Keep each lexical span. Arabic and Thai digit runs retain R28 semantics. Decline mixed word-and-digit counts, fractions and codes. Written counts do not widen the authority-bearing Memory command syntax.
+- **Classifier.** Reuse the grounded class and lexeme checks for «ขวด» in a bounded beverage/container reading. Contrast drinks, bottles and incompatible book-like objects. Maintain numeral boundaries and all four R27.1 spacing observations.
+- **Acquisition.** Extend exact counted noun proofs from POSSESS to ACQUIRE, with the same anchor compatibility. A prior cue immediately before or after a valid counted phrase attaches to the acquisition. Proofs remain local to the governing head, exact noun and compatible classifier. Keep compatible category evidence without selecting the first synset. Do not infer a counted noun from an unrelated class or under an unsupported scope.
+- **Realization.** Reuse the counted phrase's property/quantity content when the speaker did not name the owner. do not invent one. Existing final-particle and beneficiary alternatives serve as controls. Unresolved standalone assessment stays a clarification.
+- **Authority and transfer.** Normalize arithmetic inputs only under the already authorized digit-based command grammar. Confirm natural counted declarations and hypothetical arithmetic do not silently create or mutate facts. Resource-only fixtures add lexical roots and reviewed class relations without Python changes. R23–R27 partial understanding, scope, evaluator wire and search budgets stay applicable.
+
+### Regression seam discovered during integration
+
+A grounded numeral prefix can occupy a lattice edge that was previously UNKNOWN (for example «ห้า» in «ห้าง»). When an otherwise licensed unresolved nominal contains such an edge, carry the edge with the neighboring unknown evidence only if the whole contiguous base is a recognized surface and the base still has an unknown fragment. Keep the role unresolved. The numeric sense must not appear as an interpreted modifier or fact. Preserve the R23 and R24 frozen oracles for «ห้าง» and check transfer with «สองแคว» and «สามพราน». A bare numeral and a hypothetical clause are negative controls. This check precedes the correction to the nominal interface.
+
+The first correction restored the frozen oracles and «สามพราน» but still lost the R28 partial reading for «สองแคว», which is absent from the recognition dictionary. Refine the dependency to a contiguous base with UNKNOWN evidence in the same already-licensed unresolved argument. Retain the recognition flag only where independently supported. This retains the same semantic and scope limits for OOV and recognized compounds. Across whitespace or with a standalone numeral the rule still cannot run.
+
+A snapshot with a digit cardinal and a reviewed classifier must also license the acquisition role and PRIOR positions when it has no word-numeral lexemes. The choice of number notation is independent of the predicate and role.

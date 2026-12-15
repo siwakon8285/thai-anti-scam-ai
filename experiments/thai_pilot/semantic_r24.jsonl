@@ -1,0 +1,5 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.r24"}
+{"type":"source","id":"R24_PROJECT_RESOURCE","version":"R24","license":"Project-authored; project terms","origin":"Explicit purpose relation in Thai clause composition","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"r24.purpose","canonical":"เพื่อ","kind":"LINK","source":"R24_PROJECT_RESOURCE"}
+{"type":"sense","id":"r24.purpose.link","lexeme":"r24.purpose","status":"GROUNDED","concept":"PURPOSE","definition":"เชื่อมเหตุการณ์กับกิจกรรมที่มุ่งหมาย"}
+{"type":"form","surface":"เพื่อ","sense":"r24.purpose.link","register":"UNMARKED"}

@@ -1,0 +1,1661 @@
+{
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "-q",
+    "tests.test_thai_pilot_snapshot_graph_repair",
+    "tests.test_thai_pilot_normative_exact_wire",
+    "tests.test_thai_pilot_diagnostic_publication_separation",
+    "tests.test_thai_pilot_graph_authority_detached_selection",
+    "tests.test_thai_pilot_q2_provenance",
+    "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures"
+  ],
+  "methods": [
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_valid_sparse_lattice_keeps_unknown_runs_and_boundaries",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_duplicate_registration_for_the_same_record_remains_ineligible",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_fgi_p01_foreign_registration_cannot_veto_valid_projection",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b01_historical_reference_isolation",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b04_snapshot_identity_is_distinct_from_effective_fingerprint",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b05_compiler_issued_entries_and_exact_role_complement_frame",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b06_foreign_owner_and_evidence_cannot_win",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b08_component_transposition_preserves_aggregate_not_authority",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b09_canonical_reordering_and_shared_raw_groups",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b10_partial_understanding_retains_licensed_independent_focus",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b11_shared_partial_keeps_exact_owner_in_both_orders",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b12_multiframe_abstention_keeps_valid_per_frame_proofs",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b14_cache_cold_warm_keeps_only_exact_owned_paths",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b15_cross_snapshot_cache_rejects_stale_positive_and_empty",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b16_session_and_turn_provenance_is_not_transferable",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b17_publication_grant_and_realizer_use_same_exact_frame",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_01_frame_wrapper_does_not_create_assessment_proposal",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_02_diagnostic_owner_has_no_receipt",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_03_planner_authority_is_invariant_under_wrapper_and_diagnostic_owner",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_04_result_authority_is_invariant_under_wrapper_and_diagnostic_capture",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_05_foreign_and_path_only_events_cannot_realize",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_07_rejected_typed_assessment_retains_diagnostic_without_publication",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_08_mixed_typed_assessment_preserves_authorized_partial_projection",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_12_event_publication_grant_owns_the_realized_frame",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_13_owned_event_frame_cannot_publish_with_an_unowned_act",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_14_bound_source_cannot_use_unbound_event_preview",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticPublicationPublicPipelineTests.test_dap_09_native_event_and_independent_assessment_publish",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticPublicationPublicPipelineTests.test_dap_10_native_graph_ambiguity_retains_both_admitted_alternatives",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticPublicationPublicPipelineTests.test_dap_11_public_intake_rejects_wrapped_graph_fault_and_preserves_valid_competitor",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_detached_capture_keeps_valid_exact_candidate",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_foreign_only_detached_result_has_no_selected_frame_or_realization",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_mixed_capture_keeps_valid_projection_in_both_candidate_orders",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_path_issuance_cannot_replace_complete_admission",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_planner_rejects_owner_with_path_issuance_but_no_admission",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_rejected_foreign_candidate_cannot_be_captured_as_selectable",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_direct_issuer_checks_nested_operand_evidence",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_equal_witness_cannot_replace_original_same_owner_authority",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_foreign_issued_proof_cannot_move_between_analyses",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_foreign_predicate_cannot_rebind_a_current_proof",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_fresh_edge_cannot_adopt_foreign_proof_and_evidence",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_repeated_same_owner_issuance_is_idempotent",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_same_owner_native_issuance",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_fixture_rejects_equal_entries_from_a_different_snapshot",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_keeps_candidate_frame_evidence_and_realizer_identity",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_path_uses_exact_compiler_entries_from_one_snapshot",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a01_public_roles_use_bundled_lexical_authority",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c16_punctuation_controls_and_unassigned_tail",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_f01_coordinate_only_without_frozen_ownership_helpers",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_h01_shared_partial_keeps_registered_owners_in_both_orders",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements",
+      "PASS"
+    ]
+  ],
+  "subtests": [
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='missing start')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='missing successor')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='empty bucket')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='wrong bucket type')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='wrong edge start')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='edge ends inside protected token')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='invalid alternate edge')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='edge beyond final offset')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_fgi_p01_foreign_registration_cannot_veto_valid_projection (valid_index=0)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_fgi_p01_foreign_registration_cannot_veto_valid_projection (valid_index=1)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='DESTINATION', fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='DESTINATION', fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='ORIGIN', fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='ORIGIN', fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='THEME', fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='THEME', fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b01_historical_reference_isolation (provenance='SYNTHETIC_TYPED_FIXTURE', arm='current source and normative suite')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b01_historical_reference_isolation (provenance='SYNTHETIC_TYPED_FIXTURE', arm='unmounted root')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b01_historical_reference_isolation (arm='authenticated historical execution')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='PUBLIC_PIPELINE', arm='legacy diagnostic')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='MUTATED_EVIDENCE', arm='diagnostic without live registry')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='proposed codec round trip')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='invalid UTF-8')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='unknown schema')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='duplicate key')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='unknown state')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='accepted without witness')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='exported authority')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='PUBLIC_PIPELINE', arm='licensed independent focus')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='PUBLIC_PIPELINE', arm='per-check report')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='MUTATED_EVIDENCE', arm='missing issued owner and blocked checks')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='MUTATED_EVIDENCE', arm='wrong assessment sense')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='MUTATED_EVIDENCE', arm='wrong assessment sense exposes S rejection')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='MUTATED_EVIDENCE', arm='missing boundary blocks publication')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='MUTATED_EVIDENCE', arm='B failure retains local S and C')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='MUTATED_EVIDENCE', arm='denied role leaves independently grounded S')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='MUTATED_EVIDENCE', arm='rejected label cannot suppress the independent peer')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b03_independent_s_r_b_c_validation (provenance='MUTATED_EVIDENCE', arm='predicate cannot fill its own argument')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b04_snapshot_identity_is_distinct_from_effective_fingerprint (provenance='PUBLIC_PIPELINE', arm='same resource bundle, different effective permission')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b04_snapshot_identity_is_distinct_from_effective_fingerprint (provenance='PUBLIC_PIPELINE', arm='fingerprint captures overlay')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b04_snapshot_identity_is_distinct_from_effective_fingerprint (provenance='PUBLIC_PIPELINE', arm='recompiled graph keeps fingerprint, not identity')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b04_snapshot_identity_is_distinct_from_effective_fingerprint (provenance='MUTATED_EVIDENCE', arm='untrusted snapshot replay')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b05_compiler_issued_entries_and_exact_role_complement_frame (provenance='PUBLIC_PIPELINE', arm='five exact compiler Entries')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b05_compiler_issued_entries_and_exact_role_complement_frame (provenance='MUTATED_EVIDENCE', arm='equal-valued Entry')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b05_compiler_issued_entries_and_exact_role_complement_frame (provenance='MUTATED_EVIDENCE', arm='cloned Lexeme')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b06_foreign_owner_and_evidence_cannot_win (provenance='REAL_LEXICAL_INJECTED', arm='valid record')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b06_foreign_owner_and_evidence_cannot_win (provenance='MUTATED_EVIDENCE', arm='equal-semantic foreign owner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b06_foreign_owner_and_evidence_cannot_win (provenance='MUTATED_EVIDENCE', arm='foreign Relation record')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b06_foreign_owner_and_evidence_cannot_win (provenance='MUTATED_EVIDENCE', arm='foreign evidence at intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b06_foreign_owner_and_evidence_cannot_win (provenance='MUTATED_EVIDENCE', arm='foreign evidence at intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='PUBLIC_PIPELINE', arm='licensed OOV and leading layout')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='PUBLIC_PIPELINE', arm='coverage proof belongs to whole view')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='PUBLIC_PIPELINE', arm='neutral punctuation alongside Unknown and whitespace')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='MUTATED_EVIDENCE', arm='shortened', stage='forced publication')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='MUTATED_EVIDENCE', arm='gap', stage='forced publication')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='MUTATED_EVIDENCE', arm='deleted', stage='forced publication')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='MUTATED_EVIDENCE', arm='outside-Act tail', stage='forced publication')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='MUTATED_EVIDENCE', arm='missing coverage retains local S')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='MUTATED_EVIDENCE', arm='invalid coverage cannot win', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b07_whole_textview_source_coverage (provenance='MUTATED_EVIDENCE', arm='invalid coverage cannot win', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b08_component_transposition_preserves_aggregate_not_authority (provenance='PUBLIC_PIPELINE', arm='owned coordinates')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b08_component_transposition_preserves_aggregate_not_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='repeated occurrences')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b08_component_transposition_preserves_aggregate_not_authority (provenance='MUTATED_EVIDENCE', arm='equal-span forged origins')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b09_canonical_reordering_and_shared_raw_groups (provenance='PUBLIC_PIPELINE', arm='canonical Thai reorder')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b09_canonical_reordering_and_shared_raw_groups (provenance='SYNTHETIC_TYPED_FIXTURE', arm='closed group and naturally unavailable split')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b09_canonical_reordering_and_shared_raw_groups (provenance='MUTATED_EVIDENCE', arm='forged canonical component order')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b10_partial_understanding_retains_licensed_independent_focus (provenance='PUBLIC_PIPELINE', arm='licensed independent focus', fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b10_partial_understanding_retains_licensed_independent_focus (provenance='PUBLIC_PIPELINE', arm='licensed independent focus', fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b10_partial_understanding_retains_licensed_independent_focus (provenance='PUBLIC_PIPELINE', arm='bare OOV does not create authority')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b10_partial_understanding_retains_licensed_independent_focus (provenance='MUTATED_EVIDENCE', arm='move cue to another issued period')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b11_shared_partial_keeps_exact_owner_in_both_orders (provenance='REAL_LEXICAL_INJECTED', arm='fixed shared projection', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b11_shared_partial_keeps_exact_owner_in_both_orders (provenance='REAL_LEXICAL_INJECTED', arm='fixed shared projection', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b11_shared_partial_keeps_exact_owner_in_both_orders (provenance='MUTATED_EVIDENCE', arm='copied projection owner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b11_shared_partial_keeps_exact_owner_in_both_orders (provenance='MUTATED_EVIDENCE', arm='unauthorized role does not create ambiguity', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b11_shared_partial_keeps_exact_owner_in_both_orders (provenance='MUTATED_EVIDENCE', arm='unauthorized role does not create ambiguity', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b11_shared_partial_keeps_exact_owner_in_both_orders (provenance='PUBLIC_PIPELINE', arm='two genuinely licensed competing roles')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b12_multiframe_abstention_keeps_valid_per_frame_proofs (provenance='PUBLIC_PIPELINE', arm='single selected focus still answers')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b12_multiframe_abstention_keeps_valid_per_frame_proofs (provenance='PUBLIC_PIPELINE', arm='two proofs without safe composition')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b12_multiframe_abstention_keeps_valid_per_frame_proofs (provenance='PUBLIC_PIPELINE', arm='typed per-Frame S retained even without a grant')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b12_multiframe_abstention_keeps_valid_per_frame_proofs (provenance='MUTATED_EVIDENCE', arm='do not lose independently valid peer')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='resource-only control', valency=False, complement=False, fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='resource-only control', valency=False, complement=False, fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='resource-only control', valency=False, complement=True, fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='resource-only control', valency=False, complement=True, fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='resource-only control', valency=True, complement=False, fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='resource-only control', valency=True, complement=False, fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='resource-only control', valency=True, complement=True, fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='resource-only control', valency=True, complement=True, fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='MUTATED_EVIDENCE', arm='denied graph reissued path', fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='prior proof remains bound', fragment_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='MUTATED_EVIDENCE', arm='denied graph reissued path', fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b13_resource_only_licensing_and_reissued_denied_path (provenance='PUBLIC_PIPELINE', arm='prior proof remains bound', fragment_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b14_cache_cold_warm_keeps_only_exact_owned_paths (provenance='REAL_LEXICAL_INJECTED', arm='same path and policy hit')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b14_cache_cold_warm_keeps_only_exact_owned_paths (provenance='MUTATED_EVIDENCE', arm='copied path')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b14_cache_cold_warm_keeps_only_exact_owned_paths (provenance='MUTATED_EVIDENCE', arm='changed parent policy')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b14_cache_cold_warm_keeps_only_exact_owned_paths (provenance='PUBLIC_PIPELINE', arm='native independent assessment')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b15_cross_snapshot_cache_rejects_stale_positive_and_empty (provenance='REAL_LEXICAL_INJECTED', arm='fresh then warm in same snapshot', bundle='different digest')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b15_cross_snapshot_cache_rejects_stale_positive_and_empty (provenance='MUTATED_EVIDENCE', arm='stale positive', bundle='different digest')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b15_cross_snapshot_cache_rejects_stale_positive_and_empty (provenance='MUTATED_EVIDENCE', arm='stale empty', bundle='different digest')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b15_cross_snapshot_cache_rejects_stale_positive_and_empty (provenance='REAL_LEXICAL_INJECTED', arm='fresh then warm in same snapshot', bundle='same digest')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b15_cross_snapshot_cache_rejects_stale_positive_and_empty (provenance='MUTATED_EVIDENCE', arm='stale positive', bundle='same digest')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b15_cross_snapshot_cache_rejects_stale_positive_and_empty (provenance='MUTATED_EVIDENCE', arm='stale empty', bundle='same digest')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b16_session_and_turn_provenance_is_not_transferable (provenance='PUBLIC_PIPELINE', arm='current owner and session')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b16_session_and_turn_provenance_is_not_transferable (provenance='MUTATED_EVIDENCE', arm='foreign session')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b16_session_and_turn_provenance_is_not_transferable (provenance='MUTATED_EVIDENCE', arm='reset generation')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b16_session_and_turn_provenance_is_not_transferable (provenance='MUTATED_EVIDENCE', arm='later attempt')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b16_session_and_turn_provenance_is_not_transferable (provenance='MUTATED_EVIDENCE', arm='equal turn, separate invocation')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b17_publication_grant_and_realizer_use_same_exact_frame (provenance='PUBLIC_PIPELINE', arm='one exact selected Frame')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b17_publication_grant_and_realizer_use_same_exact_frame (provenance='PUBLIC_PIPELINE', arm='typed publication grant')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b17_publication_grant_and_realizer_use_same_exact_frame (provenance='MUTATED_EVIDENCE', arm='foreign equivalent Frame')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b17_publication_grant_and_realizer_use_same_exact_frame (provenance='MUTATED_EVIDENCE', arm='missing owner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b17_publication_grant_and_realizer_use_same_exact_frame (provenance='MUTATED_EVIDENCE', arm='missing boundary')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b17_publication_grant_and_realizer_use_same_exact_frame (provenance='MUTATED_EVIDENCE', arm='typed rejected publication has no grant')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (provenance='SYNTHETIC_TYPED_FIXTURE', arm='coordinate only')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (provenance='PUBLIC_PIPELINE', arm='genuine licensed control')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (provenance='SYNTHETIC_TYPED_FIXTURE', role='THEME', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (provenance='SYNTHETIC_TYPED_FIXTURE', role='THEME', stage='handoff')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (provenance='SYNTHETIC_TYPED_FIXTURE', role='ORIGIN', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (provenance='SYNTHETIC_TYPED_FIXTURE', role='ORIGIN', stage='handoff')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (provenance='SYNTHETIC_TYPED_FIXTURE', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (provenance='SYNTHETIC_TYPED_FIXTURE', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (arm='historical reference lane')",
+      "SKIP"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_01_frame_wrapper_does_not_create_assessment_proposal (frame='event')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_01_frame_wrapper_does_not_create_assessment_proposal (frame='empty assessment wrapper')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_03_planner_authority_is_invariant_under_wrapper_and_diagnostic_owner (wrapped=False, diagnostic_owner=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_03_planner_authority_is_invariant_under_wrapper_and_diagnostic_owner (wrapped=False, diagnostic_owner=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_03_planner_authority_is_invariant_under_wrapper_and_diagnostic_owner (wrapped=True, diagnostic_owner=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_03_planner_authority_is_invariant_under_wrapper_and_diagnostic_owner (wrapped=True, diagnostic_owner=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_04_result_authority_is_invariant_under_wrapper_and_diagnostic_capture (wrapped=False, detached_capture=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_04_result_authority_is_invariant_under_wrapper_and_diagnostic_capture (wrapped=False, detached_capture=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_04_result_authority_is_invariant_under_wrapper_and_diagnostic_capture (wrapped=True, detached_capture=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_04_result_authority_is_invariant_under_wrapper_and_diagnostic_capture (wrapped=True, detached_capture=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_05_foreign_and_path_only_events_cannot_realize (case='foreign', handoff='planner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_05_foreign_and_path_only_events_cannot_realize (case='foreign', handoff='result')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_05_foreign_and_path_only_events_cannot_realize (case='coverage', handoff='planner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_05_foreign_and_path_only_events_cannot_realize (case='coverage', handoff='result')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate (case='missing graph claim', invalid_first=False, handoff='planner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate (case='missing graph claim', invalid_first=False, handoff='result')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate (case='missing graph claim', invalid_first=True, handoff='planner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate (case='missing graph claim', invalid_first=True, handoff='result')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate (case='foreign lexical path', invalid_first=False, handoff='planner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate (case='foreign lexical path', invalid_first=False, handoff='result')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate (case='foreign lexical path', invalid_first=True, handoff='planner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_06_mixed_detached_event_preserves_only_authorized_candidate (case='foreign lexical path', invalid_first=True, handoff='result')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_07_rejected_typed_assessment_retains_diagnostic_without_publication (handoff='planner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_07_rejected_typed_assessment_retains_diagnostic_without_publication (handoff='result')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_08_mixed_typed_assessment_preserves_authorized_partial_projection (invalid_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_08_mixed_typed_assessment_preserves_authorized_partial_projection (invalid_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_14_bound_source_cannot_use_unbound_event_preview (candidate_offered=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticAdmissionPublicationTests.test_dap_14_bound_source_cannot_use_unbound_event_preview (candidate_offered=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticPublicationPublicPipelineTests.test_dap_09_native_event_and_independent_assessment_publish (case='event')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticPublicationPublicPipelineTests.test_dap_09_native_event_and_independent_assessment_publish (case='assessment')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticPublicationPublicPipelineTests.test_dap_11_public_intake_rejects_wrapped_graph_fault_and_preserves_valid_competitor (offer='invalid only')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticPublicationPublicPipelineTests.test_dap_11_public_intake_rejects_wrapped_graph_fault_and_preserves_valid_competitor (offer='valid first')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_diagnostic_publication_separation.DiagnosticPublicationPublicPipelineTests.test_dap_11_public_intake_rejects_wrapped_graph_fault_and_preserves_valid_competitor (offer='invalid first')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_mixed_capture_keeps_valid_projection_in_both_candidate_orders (foreign_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_mixed_capture_keeps_valid_projection_in_both_candidate_orders (foreign_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders (source_is_foundation=True, foreign_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders (source_is_foundation=True, foreign_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders (source_is_foundation=False, foreign_first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders (source_is_foundation=False, foreign_first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_repeated_same_owner_issuance_is_idempotent (repeat=1)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_repeated_same_owner_issuance_is_idempotent (repeat=2)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_keeps_candidate_frame_evidence_and_realizer_identity (slot='subject')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_keeps_candidate_frame_evidence_and_realizer_identity (slot='copula')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_keeps_candidate_frame_evidence_and_realizer_identity (slot='role_head')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_keeps_candidate_frame_evidence_and_realizer_identity (slot='negation')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_keeps_candidate_frame_evidence_and_realizer_identity (slot='quality')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_path_uses_exact_compiler_entries_from_one_snapshot (sense='s.009')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_path_uses_exact_compiler_entries_from_one_snapshot (sense='s.120')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_path_uses_exact_compiler_entries_from_one_snapshot (sense='s.134')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_path_uses_exact_compiler_entries_from_one_snapshot (sense='s.055')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_q2_provenance.Q2ProvenanceTests.test_q2_path_uses_exact_compiler_entries_from_one_snapshot (sense='fixture.q2')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a01_public_roles_use_bundled_lexical_authority (role='DESTINATION', first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a01_public_roles_use_bundled_lexical_authority (role='DESTINATION', first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a01_public_roles_use_bundled_lexical_authority (role='ORIGIN', first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a01_public_roles_use_bundled_lexical_authority (role='ORIGIN', first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a01_public_roles_use_bundled_lexical_authority (role='THEME', first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a01_public_roles_use_bundled_lexical_authority (role='THEME', first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='DESTINATION/ORIGIN', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='DESTINATION/ORIGIN', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='DESTINATION/ORIGIN', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='DESTINATION/ORIGIN', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='ORIGIN/THEME', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='ORIGIN/THEME', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='ORIGIN/THEME', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='ORIGIN/THEME', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='THEME/DESTINATION', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='THEME/DESTINATION', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='THEME/DESTINATION', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a02_relabelled_roles_fail_before_arbitration (variant='THEME/DESTINATION', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='DESTINATION/missing', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='DESTINATION/missing', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='DESTINATION/missing', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='DESTINATION/missing', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='DESTINATION/foreign instance', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='DESTINATION/foreign instance', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='DESTINATION/foreign instance', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='DESTINATION/foreign instance', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='ORIGIN/missing', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='ORIGIN/missing', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='ORIGIN/missing', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='ORIGIN/missing', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='ORIGIN/foreign instance', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='ORIGIN/foreign instance', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='ORIGIN/foreign instance', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='ORIGIN/foreign instance', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='THEME/missing', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='THEME/missing', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='THEME/missing', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='THEME/missing', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='THEME/foreign instance', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='THEME/foreign instance', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='THEME/foreign instance', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a03_missing_or_borrowed_predicate (variant='THEME/foreign instance', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/foreign spans', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/foreign spans', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/foreign spans', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/foreign spans', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/foreign constituent', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/foreign constituent', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/foreign constituent', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/foreign constituent', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/missing argument', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/missing argument', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/missing argument', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/missing argument', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/incomplete argument', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/incomplete argument', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/incomplete argument', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='DESTINATION/incomplete argument', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/foreign spans', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/foreign spans', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/foreign spans', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/foreign spans', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/foreign constituent', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/foreign constituent', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/foreign constituent', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/foreign constituent', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/missing argument', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/missing argument', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/missing argument', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/missing argument', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/incomplete argument', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/incomplete argument', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/incomplete argument', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='ORIGIN/incomplete argument', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/foreign spans', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/foreign spans', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/foreign spans', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/foreign spans', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/foreign constituent', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/foreign constituent', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/foreign constituent', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/foreign constituent', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/missing argument', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/missing argument', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/missing argument', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/missing argument', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/incomplete argument', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/incomplete argument', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/incomplete argument', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a04_direct_and_nested_argument_evidence_must_be_owned_and_complete (variant='THEME/incomplete argument', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation (stage='B1', variant='public owner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation (stage='handoff', variant='frame')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation (stage='handoff', variant='endpoint')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation (stage='handoff', variant='relation')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation (variant='foreign relation', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation (variant='foreign relation', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation (variant='foreign relation', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a05_foreign_candidate_frame_act_and_relation (variant='foreign relation', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='DESTINATION', stage='public owner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='DESTINATION', stage='intake')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='DESTINATION', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='DESTINATION', stage='handoff')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='ORIGIN', stage='public owner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='ORIGIN', stage='intake')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='ORIGIN', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='ORIGIN', stage='handoff')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='THEME', stage='public owner')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='THEME', stage='intake')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='THEME', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_a06_snapshotless_origin_cannot_register_or_realize (role='THEME', stage='handoff')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (stage='public', first=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/gap', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/gap', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/gap', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/gap', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/truncated', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/truncated', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/truncated', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/truncated', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/deleted', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/deleted', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/deleted', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='after/deleted', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (stage='public', first=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/gap', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/gap', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/gap', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/gap', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/truncated', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/truncated', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/truncated', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/truncated', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/deleted', stage='B1')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/deleted', stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/deleted', stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c15_partial_focus_preserves_source_on_either_side (variant='before/deleted', stage='unopposed')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c16_punctuation_controls_and_unassigned_tail (stage='public', punctuation='!')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c16_punctuation_controls_and_unassigned_tail (stage='public', punctuation='?')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c16_punctuation_controls_and_unassigned_tail (stage='intake', order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_c16_punctuation_controls_and_unassigned_tail (stage='intake', order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_f01_coordinate_only_without_frozen_ownership_helpers (span=(8, 9))",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_f01_coordinate_only_without_frozen_ownership_helpers (span=(9, 12))",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_h01_shared_partial_keeps_registered_owners_in_both_orders (stage='actual grammar and registration')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_h01_shared_partial_keeps_registered_owners_in_both_orders (stage='shared projection', order='AB', primary_is_a=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_h01_shared_partial_keeps_registered_owners_in_both_orders (stage='shared projection', order='AB', primary_is_a=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_h01_shared_partial_keeps_registered_owners_in_both_orders (stage='shared projection', order='BA', primary_is_a=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_h01_shared_partial_keeps_registered_owners_in_both_orders (stage='shared projection', order='BA', primary_is_a=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='public', first=False, order='AB', active=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='public', first=False, order='AB', active=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='B1 trace', first=False, order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='public', first=False, order='BA', active=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='public', first=False, order='BA', active=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='B1 trace', first=False, order='BA')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='public', first=True, order='AB', active=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='public', first=True, order='AB', active=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='B1 trace', first=True, order='AB')",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='public', first=True, order='BA', active=False)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='public', first=True, order='BA', active=True)",
+      "PASS"
+    ],
+    [
+      "tests.test_thai_pilot_r36_s2_p0_nonfrozen_fixtures.NonFrozenAuthorityFixtureTests.test_nf_r06_equal_read_entry_with_and_without_bundled_complements (stage='B1 trace', first=True, order='BA')",
+      "PASS"
+    ]
+  ],
+  "failures": [],
+  "errors": [],
+  "skip_records": [
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b01_historical_reference_isolation (arm='authenticated historical execution')",
+      "BLOCKED_DEPENDENCY: no Owner-designated isolated Historical Reference Runtime"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='proposed codec round trip')",
+      "BLOCKED_DEPENDENCY: normative diagnostic v1 codec is not available"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='invalid UTF-8')",
+      "BLOCKED_DEPENDENCY: normative diagnostic v1 codec is not available"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='unknown schema')",
+      "BLOCKED_DEPENDENCY: normative diagnostic v1 codec is not available"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='duplicate key')",
+      "BLOCKED_DEPENDENCY: normative diagnostic v1 codec is not available"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='unknown state')",
+      "BLOCKED_DEPENDENCY: normative diagnostic v1 codec is not available"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='accepted without witness')",
+      "BLOCKED_DEPENDENCY: normative diagnostic v1 codec is not available"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b02_diagnostic_round_trip_does_not_rehydrate_authority (provenance='SYNTHETIC_TYPED_FIXTURE', arm='exported authority')",
+      "BLOCKED_DEPENDENCY: normative diagnostic v1 codec is not available"
+    ],
+    [
+      "tests.test_thai_pilot_normative_exact_wire.NormativeExactWireTests.test_b18_frozen_coordinate_witness_and_normative_f02_denial (arm='historical reference lane')",
+      "BLOCKED_DEPENDENCY: historical Frozen replay requires an Owner-designated reference"
+    ]
+  ],
+  "count": {
+    "methods": 65,
+    "passed": 62,
+    "subtests": 332,
+    "subtest_pass": 323,
+    "failures": 0,
+    "errors": 0,
+    "skips": 9
+  },
+  "exact_id_comparison": {
+    "removed": [],
+    "added": []
+  },
+  "exit_status": 0
+}

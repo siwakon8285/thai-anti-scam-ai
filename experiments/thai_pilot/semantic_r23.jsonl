@@ -1,0 +1,16 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.r23"}
+{"type":"source","id":"R23_PROJECT_RESOURCE","version":"R23","license":"Project-authored; project terms","origin":"Thai question range, benefactive roles and nominal classifiers","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"r23.range","canonical":"บ้าง","kind":"QUESTION_RANGE","source":"R23_PROJECT_RESOURCE"}
+{"type":"sense","id":"r23.range.set","lexeme":"r23.range","status":"GROUNDED","concept":"OPEN_SET","definition":"ขยายคำถามให้เปิดรับคำตอบหลายรายการ"}
+{"type":"form","surface":"บ้าง","sense":"r23.range.set","register":"UNMARKED"}
+{"type":"lexeme","id":"r23.benefactive","canonical":"ให้","kind":"BENEFACTIVE","source":"R23_PROJECT_RESOURCE"}
+{"type":"sense","id":"r23.benefactive.person","lexeme":"r23.benefactive","status":"GROUNDED","concept":"BENEFICIARY","definition":"นำหน้าผู้ที่ได้รับประโยชน์จากการกระทำ"}
+{"type":"form","surface":"ให้","sense":"r23.benefactive.person","register":"UNMARKED"}
+{"type":"lexeme","id":"r23.piece","canonical":"ชิ้น","kind":"CLASSIFIER","source":"R23_PROJECT_RESOURCE"}
+{"type":"sense","id":"r23.piece.count","lexeme":"r23.piece","status":"GROUNDED","concept":"PIECE","definition":"หน่วยนับสิ่งของเป็นชิ้น"}
+{"type":"form","surface":"ชิ้น","sense":"r23.piece.count","register":"UNMARKED"}
+{"type":"sense","id":"r23.volume.count","lexeme":"p.177","status":"GROUNDED","concept":"VOLUME","arguments":["p.043","p.153"],"definition":"หน่วยนับหนังสือและสมุด"}
+{"type":"form","surface":"เล่ม","sense":"r23.volume.count","register":"UNMARKED","source":"R23_PROJECT_RESOURCE"}
+{"type":"lexeme","id":"r23.vessel","canonical":"ใบ","kind":"CLASSIFIER","source":"R23_PROJECT_RESOURCE"}
+{"type":"sense","id":"r23.vessel.count","lexeme":"r23.vessel","status":"GROUNDED","concept":"VESSEL","arguments":["p.158"],"definition":"หน่วยนับแก้วหรือภาชนะตามทางอ่านนี้"}
+{"type":"form","surface":"ใบ","sense":"r23.vessel.count","register":"UNMARKED"}

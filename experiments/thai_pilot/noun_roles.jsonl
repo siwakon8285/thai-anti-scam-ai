@@ -1,0 +1,10 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.noun-roles.1"}
+{"type":"source","id":"NOUN_ROLES_PROJECT_RESOURCE","version":"1","license":"Project-authored; project terms","origin":"Thai nominal classification and counted argument contrasts","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"noun-roles.car","canonical":"รถยนต์","kind":"NOUN","source":"NOUN_ROLES_PROJECT_RESOURCE"}
+{"type":"sense","id":"noun-roles.car.sense","lexeme":"noun-roles.car","status":"GROUNDED","concept":"รถยนต์"}
+{"type":"form","surface":"รถยนต์","sense":"noun-roles.car.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"noun-roles.cat","canonical":"แมว","kind":"NOUN","source":"NOUN_ROLES_PROJECT_RESOURCE"}
+{"type":"sense","id":"noun-roles.cat.sense","lexeme":"noun-roles.cat","status":"GROUNDED","concept":"แมว"}
+{"type":"form","surface":"แมว","sense":"noun-roles.cat.sense","register":"UNMARKED"}
+{"type":"relation","concept":"รถยนต์","relation":"IS_A","target":"ยานพาหนะ"}
+{"type":"relation","concept":"แมว","relation":"IS_A","target":"สัตว์"}

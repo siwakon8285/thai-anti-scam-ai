@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_opaque_project_slots_require_named_and_asserted_operands (tests.test_task_022_session_memory.SemanticSessionMemoryTests.test_opaque_project_slots_require_named_and_asserted_operands)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_session_memory.py", line 228, in test_opaque_project_slots_require_named_and_asserted_operands
+    self.assertIs(turn.state.memory, state.memory)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Store(version=SessionVersion(session_id='project-scope', generation=0, revision=1), principal='speaker', max_facts=128, facts=(Fact(key=FactKey(owner='speaker', entity='ac2f290f9675c210b38dbfb46abb414c9f92f210f9d263a3e555600ed00ad9f2', predicate='GOAL'), origin=TurnKey(session_id='project-scope', generation=0, attempt=1), revision=1, temporal=None, epistemic='ASSERTED', prior_origin=None),), last_write=1) is not Store(version=SessionVersion(session_id='project-scope', generation=0, revision=0), principal='speaker', max_facts=128, facts=(), last_write=0)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.652s
+
+FAILED (failures=1)

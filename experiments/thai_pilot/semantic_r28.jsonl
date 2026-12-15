@@ -1,0 +1,23 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.r28"}
+{"type":"source","id":"R28_PROJECT_RESOURCE","version":"R28","license":"Project-authored; project terms","origin":"Thai count classifiers, beneficiary roles and quantity questions","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"r28.animal","canonical":"สัตว์","kind":"NOUN","source":"R28_PROJECT_RESOURCE"}
+{"type":"sense","id":"r28.animal.sense","lexeme":"r28.animal","status":"GROUNDED","concept":"สัตว์"}
+{"type":"form","surface":"สัตว์","sense":"r28.animal.sense","register":"UNMARKED","source":"R28_PROJECT_RESOURCE"}
+{"type":"lexeme","id":"r28.animal-count","canonical":"ตัว","kind":"CLASSIFIER","source":"R28_PROJECT_RESOURCE"}
+{"type":"sense","id":"r28.animal-count.sense","lexeme":"r28.animal-count","status":"GROUNDED","concept":"ANIMAL_COUNT","arguments":["class.ANIMAL"]}
+{"type":"form","surface":"ตัว","sense":"r28.animal-count.sense","register":"UNMARKED","source":"R28_PROJECT_RESOURCE"}
+{"type":"lexeme","id":"r28.vehicle-count","canonical":"คัน","kind":"CLASSIFIER","source":"R28_PROJECT_RESOURCE"}
+{"type":"sense","id":"r28.vehicle-count.sense","lexeme":"r28.vehicle-count","status":"GROUNDED","concept":"VEHICLE_COUNT","arguments":["class.VEHICLE"]}
+{"type":"form","surface":"คัน","sense":"r28.vehicle-count.sense","register":"UNMARKED","source":"R28_PROJECT_RESOURCE"}
+{"type":"lexeme","id":"r28.familiar","canonical":"จ้า","kind":"PARTICLE","source":"R28_PROJECT_RESOURCE"}
+{"type":"sense","id":"r28.familiar.sense","lexeme":"r28.familiar","status":"GROUNDED","concept":"FINAL"}
+{"type":"form","surface":"จ้า","sense":"r28.familiar.sense","register":"FAMILIAR","source":"R28_PROJECT_RESOURCE"}
+{"type":"sense","id":"r28.help.sense","lexeme":"p.175","status":"GROUNDED","concept":"HELP","arguments":["BARE_BENEFICIARY"]}
+{"type":"form","surface":"ช่วย","sense":"r28.help.sense","register":"UNMARKED","source":"R28_PROJECT_RESOURCE"}
+{"type":"lexeme","id":"r28.remain","canonical":"เหลือ","kind":"REMAIN","source":"R28_PROJECT_RESOURCE"}
+{"type":"sense","id":"r28.remain.sense","lexeme":"r28.remain","status":"GROUNDED","concept":"REMAIN"}
+{"type":"form","surface":"เหลือ","sense":"r28.remain.sense","register":"UNMARKED","source":"R28_PROJECT_RESOURCE"}
+{"type":"lexeme","id":"r28.how-much","canonical":"เท่าไหร่","kind":"WH_QUANTITY","source":"R28_PROJECT_RESOURCE"}
+{"type":"sense","id":"r28.how-much.sense","lexeme":"r28.how-much","status":"GROUNDED","concept":"QUANTITY"}
+{"type":"form","surface":"เท่าไหร่","sense":"r28.how-much.sense","register":"CASUAL","source":"R28_PROJECT_RESOURCE"}
+{"type":"form","surface":"เท่าไร","sense":"r28.how-much.sense","register":"UNMARKED","variant":"STANDARD_QUANTITY_FORM","source":"R28_PROJECT_RESOURCE"}

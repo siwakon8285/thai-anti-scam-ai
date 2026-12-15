@@ -1,0 +1,19 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"experimental.r19"}
+{"type":"source","id":"R19_LOCAL_EXPERIMENT","version":"R19","license":"Project-authored; project terms","origin":"Public R19 project-owned lexical transfer experiment with a synthetic ambiguity control","review":"SYNTHETIC"}
+{"type":"lexeme","id":"exp.r19.research","canonical":"ศึกษาค้นคว้า","kind":"VERB","source":"R19_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"exp.r19.research.0","lexeme":"exp.r19.research","status":"GROUNDED","definition":"ศึกษาและค้นข้อมูล","concept":"LEARN"}
+{"type":"form","surface":"ศึกษาค้นคว้า","sense":"exp.r19.research.0","register":"UNMARKED"}
+{"type":"lexeme","id":"exp.r19.record","canonical":"จดบันทึก","kind":"VERB","source":"R19_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"exp.r19.record.0","lexeme":"exp.r19.record","status":"GROUNDED","definition":"เขียนหรือบันทึกข้อมูล","concept":"WRITE","arguments":["ACTOR","THEME"]}
+{"type":"form","surface":"จดบันทึก","sense":"exp.r19.record.0","register":"UNMARKED"}
+{"type":"lexeme","id":"exp.r19.jog","canonical":"วิ่งเหยาะ","kind":"VERB","source":"R19_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"exp.r19.jog.0","lexeme":"exp.r19.jog","status":"GROUNDED","definition":"วิ่งด้วยก้าวสั้นหรือเบา","concept":"RUN"}
+{"type":"form","surface":"วิ่งเหยาะ","sense":"exp.r19.jog.0","register":"UNMARKED"}
+{"type":"lexeme","id":"exp.r19.ambiguous","canonical":"ซูแนบ","kind":"VERB","source":"R19_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"exp.r19.ambiguous.0","lexeme":"exp.r19.ambiguous","status":"GROUNDED","definition":"ความหมายสมมติหนึ่งสำหรับทดสอบ ambiguity","concept":"READ","arguments":["ACTOR","THEME"]}
+{"type":"form","surface":"ซูแนบ","sense":"exp.r19.ambiguous.0","register":"UNMARKED"}
+{"type":"sense","id":"exp.r19.ambiguous.1","lexeme":"exp.r19.ambiguous","status":"GROUNDED","definition":"ความหมายสมมติสองสำหรับทดสอบ ambiguity","concept":"RUN"}
+{"type":"form","surface":"ซูแนบ","sense":"exp.r19.ambiguous.1","register":"UNMARKED"}
+{"type":"lexeme","id":"exp.r19.unknown","canonical":"ปะลิม","kind":"VERB","source":"R19_LOCAL_EXPERIMENT"}
+{"type":"sense","id":"exp.r19.unknown.0","lexeme":"exp.r19.unknown","status":"LEXICAL_ONLY","definition":"รายการสมมติที่ไม่มีความหมายรับรอง"}
+{"type":"form","surface":"ปะลิม","sense":"exp.r19.unknown.0","register":"UNMARKED"}

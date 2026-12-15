@@ -1,0 +1,85 @@
+{
+  "schema": "thai-project-concept-graph.1",
+  "version": "r15.1",
+  "provenance": "R15_PROJECT_GRAPH",
+  "review": "PROJECT_REVIEWED",
+  "edges": [
+    {
+      "concept": "จักรยาน",
+      "relation": "IS_A",
+      "target": "ยานพาหนะ"
+    },
+    {
+      "concept": "รถราง",
+      "relation": "IS_A",
+      "target": "ยานพาหนะโดยสาร"
+    },
+    {
+      "concept": "โทรศัพท์",
+      "relation": "IS_A",
+      "target": "อุปกรณ์"
+    },
+    {
+      "concept": "ขัน",
+      "relation": "IS_A",
+      "target": "ภาชนะ"
+    },
+    {
+      "concept": "น้ำขิง",
+      "relation": "IS_A",
+      "target": "น้ำสมุนไพร"
+    },
+    {
+      "concept": "น้ำสมุนไพร",
+      "relation": "IS_A",
+      "target": "เครื่องดื่ม"
+    },
+    {
+      "concept": "โยเกิร์ต",
+      "relation": "IS_A",
+      "target": "อาหาร"
+    },
+    {
+      "concept": "ดวงตา",
+      "relation": "RELATED",
+      "target": "ขาของร่างกาย"
+    },
+    {
+      "concept": "ยานพาหนะโดยสาร",
+      "relation": "IS_A",
+      "target": "ยานพาหนะ"
+    }
+  ],
+  "slots": [
+    {
+      "predicate": "EAT",
+      "role": "THEME",
+      "concept": "อาหาร"
+    },
+    {
+      "predicate": "DRINK",
+      "role": "THEME",
+      "concept": "เครื่องดื่ม"
+    },
+    {
+      "predicate": "WASH",
+      "role": "THEME",
+      "concept": "ภาชนะ"
+    },
+    {
+      "predicate": "USE",
+      "role": "THEME",
+      "concept": "อุปกรณ์"
+    },
+    {
+      "predicate": "BOARD",
+      "role": "THEME",
+      "concept": "ยานพาหนะโดยสาร"
+    },
+    {
+      "predicate": "MOVE",
+      "role": "DESTINATION",
+      "concept": "สถานที่"
+    }
+  ]
+}

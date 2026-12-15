@@ -471,7 +471,7 @@ def _reply(
     return template
 
 
-def _prepare_transition(raw_text: str, text: str, state: SessionState, turn_id: str) -> TransitionResult:
+def _prepare_transition(raw_text: str, text: str, state: SessionState, turn_id: str, *, delegate=None) -> TransitionResult:
     reading = _interpret(text)
     span = reading.name_span
     name = None if span is None else text[slice(*span)]
@@ -499,9 +499,9 @@ def _prepare_transition(raw_text: str, text: str, state: SessionState, turn_id: 
         prior,
         Outcome.WRITE if writes else Outcome.KEEP,
     )
-    return TransitionResult(
-        state.version, SessionResult(status, _reply(status, reason, raw_text, next_state, name), evidence), next_state,
-    )
+    response = (delegate() if status == Status.DELEGATED and delegate is not None
+                else _reply(status, reason, raw_text, next_state, name))
+    return TransitionResult(state.version, SessionResult(status, response, evidence), next_state)
 
 
 def _validate_transition(result: TransitionResult, state: SessionState, text: str, turn_id: str) -> None:

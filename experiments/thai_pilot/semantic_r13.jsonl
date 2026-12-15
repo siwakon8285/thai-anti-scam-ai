@@ -1,0 +1,14 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.r13"}
+{"type":"source","id":"R13_PROJECT_RESOURCE","version":"R13","license":"Project-authored; project terms","origin":"R13 everyday objects, food and destinations","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"r13.bread","canonical":"ขนมปัง","kind":"NOUN","source":"R13_PROJECT_RESOURCE"}
+{"type":"lexeme","id":"r13.tea","canonical":"น้ำชา","kind":"NOUN","source":"R13_PROJECT_RESOURCE"}
+{"type":"lexeme","id":"r13.park","canonical":"สวนสาธารณะ","kind":"NOUN","source":"R13_PROJECT_RESOURCE"}
+{"type":"sense","id":"r13.bread.food","lexeme":"r13.bread","status":"GROUNDED","concept":"ขนมปัง"}
+{"type":"sense","id":"r13.tea.drink","lexeme":"r13.tea","status":"GROUNDED","concept":"น้ำชา"}
+{"type":"sense","id":"r13.park.place","lexeme":"r13.park","status":"GROUNDED","concept":"สวนสาธารณะ"}
+{"type":"form","surface":"ขนมปัง","sense":"r13.bread.food","register":"UNMARKED"}
+{"type":"form","surface":"น้ำชา","sense":"r13.tea.drink","register":"UNMARKED"}
+{"type":"form","surface":"สวนสาธารณะ","sense":"r13.park.place","register":"UNMARKED"}
+{"type":"complement","predicate":"EAT","theme":"ขนมปัง","result":"EAT"}
+{"type":"complement","predicate":"DRINK","theme":"น้ำชา","result":"DRINK"}
+{"type":"place","concept":"สวนสาธารณะ"}

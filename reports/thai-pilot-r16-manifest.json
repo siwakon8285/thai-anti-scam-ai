@@ -1,0 +1,23 @@
+{
+  "schema": "thai-pilot-owner-receipt.1",
+  "pilot": "thai-pilot.r16.1",
+  "protocol": "thai-pilot-evaluation.3",
+  "criteria": "docs/thai-pilot-r9-contract.md#inspection-และ-owner-evaluation",
+  "pilot_resource_sha256": "b717a8254ed9d9b1761d167187423a6abde9aac82dd15073d2e9801fc32f0f16",
+  "production_baseline_sha256": "4569fb5355c46847b55a0c053efcd8d1b427ed28258f713a15f8c0404f0a1a26",
+  "indexes": {
+    "princeton_noun": "1999384d0edb95464a4c2ef9c5791ce0416b0e456d025eb178e719939baa3a45",
+    "thai_wordnet": "04fd43159741bf8d1217cdbe29b4e17383ab9a33f4c49e7c271336c59d0adf43",
+    "pythainlp_words": "a4a4aebfdd07eac35988d7c9d479e0970c0f98eb1c244168707b12dec9ec87a3",
+    "project_lexical_snapshot": "84a03fd179e7c89f23c61b73668b6798f4a5c11947d85ca1dd51f2f71a82494b"
+  },
+  "notices": [
+    "experiments/thai_pilot/third_party/princeton_wordnet/LICENSE",
+    "experiments/thai_pilot/third_party/thai_wordnet/LICENSE"
+  ],
+  "verified_environment": {
+    "python": "3.14.8",
+    "os": "Darwin",
+    "arch": "arm64"
+  }
+}

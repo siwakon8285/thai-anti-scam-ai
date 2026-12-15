@@ -1,0 +1,6245 @@
+{
+  "python": "3.14.8",
+  "schema": "thai-lexical-kb.1",
+  "fingerprints": {
+    "A": "d93bc62bafcf8698653785e299ca6659a2fd948a22734222abd02c22cc44a73c",
+    "B": "617874a1c1257432de11539ef9c0b596c130a8a8358324ba2857e21f414489b0",
+    "related": "34a6f1d34441db7024ecdc4552ede08c40d6d7492868c75642b07f0da9c219bb",
+    "C": "30cf1ba26178529d170b4fc604f610de0cb202b78407e6b92a80b7d1a33458b1"
+  },
+  "cases": [
+    {
+      "id": "V1",
+      "family": "vehicle",
+      "group": "construction",
+      "input": "นั่นใช่รถยนต์",
+      "expected": [
+        "UNSUPPORTED",
+        "CLASSIFY+"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "รถยนต์"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY+",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "DISTAL",
+            "object": "รถยนต์",
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                7,
+                13
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นั่น",
+              "DEMONSTRATIVE",
+              "copula.distal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "รถยนต์",
+              "NOUN",
+              "noun-roles.car.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนั้นเป็นรถยนต์"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "V2",
+      "family": "vehicle",
+      "group": "construction",
+      "input": "เขามีรถยนต์ ๓ คัน",
+      "expected": [
+        "POSSESS:3:คัน",
+        "POSSESS:3:คัน"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:3:คัน",
+        "selected": [
+          1
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "รถยนต์",
+            "quantity": [
+              3,
+              "คัน"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                14,
+                17
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "รถยนต์",
+            "synset": "pwn:3.0:02958343-n",
+            "predicate": "POSSESS",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02958343-n",
+                "symbol": "@",
+                "target": "pwn:3.0:03791235-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:03791235-n",
+                "symbol": "@",
+                "target": "pwn:3.0:04170037-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:04170037-n",
+                "symbol": "@",
+                "target": "pwn:3.0:04576211-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:04576211-n",
+                "symbol": "@",
+                "target": "pwn:3.0:04524313-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "รถยนต์",
+              "NOUN",
+              "omw-tha:pwn3.0:02958343-n:รถยนต์",
+              "GRAPH_INFERRED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "๓",
+              "OPAQUE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "คัน",
+              "CLASSIFIER",
+              "r28.vehicle-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีรถยนต์ 3 คัน"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:3:คัน",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "รถยนต์",
+            "quantity": [
+              3,
+              "คัน"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                14,
+                17
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "รถยนต์",
+                "relation": "IS_A",
+                "target": "ยานพาหนะ"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "รถยนต์",
+              "NOUN",
+              "noun-roles.car.sense",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "๓",
+              "OPAQUE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "คัน",
+              "CLASSIFIER",
+              "r28.vehicle-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีรถยนต์ 3 คัน"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "V3",
+      "family": "vehicle",
+      "group": "construction",
+      "input": "นี่ไม่ใช่รถยนต์. เขามีรถยนต์สามคัน",
+      "expected": [
+        "UNSUPPORTED",
+        "CLASSIFY-+POSSESS:3:คัน"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "รถยนต์",
+          "รถยนต์"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-+POSSESS:3:คัน",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "รถยนต์",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                15
+              ],
+              [
+                15,
+                16
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "รถยนต์",
+            "quantity": [
+              3,
+              "คัน"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                17,
+                20
+              ],
+              [
+                20,
+                22
+              ],
+              [
+                22,
+                28
+              ],
+              [
+                28,
+                31
+              ],
+              [
+                31,
+                34
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "รถยนต์",
+                "relation": "IS_A",
+                "target": "ยานพาหนะ"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "รถยนต์",
+              "NOUN",
+              "noun-roles.car.sense",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "รถยนต์",
+              "NOUN",
+              "noun-roles.car.sense",
+              "GROUNDED"
+            ],
+            [
+              "สาม",
+              "CARDINAL_WORD",
+              "r29.r29.number3.sense",
+              "GROUNDED"
+            ],
+            [
+              "คัน",
+              "CLASSIFIER",
+              "r28.vehicle-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY",
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือสิ่งนี้ไม่ใช่รถยนต์ และคนที่พูดถึงมีรถยนต์ 3 คัน"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "A1",
+      "family": "animal",
+      "group": "construction",
+      "input": "นี่ใช่แมว",
+      "expected": [
+        "UNSUPPORTED",
+        "CLASSIFY+"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "แมว"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY+",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "แมว",
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "แมว",
+              "NOUN",
+              "noun-roles.cat.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนี้เป็นแมว"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "A2",
+      "family": "animal",
+      "group": "construction",
+      "input": "เขาได้แมวมาสี่ตัว",
+      "expected": [
+        "ACQUIRE:4:ตัว",
+        "ACQUIRE:4:ตัว"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE:4:ตัว",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "แมว",
+            "quantity": [
+              4,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                14,
+                17
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "แมว",
+            "synset": "pwn:3.0:02121620-n",
+            "predicate": "ACQUIRE",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02121620-n",
+                "symbol": "@",
+                "target": "pwn:3.0:02120997-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:02120997-n",
+                "symbol": "@",
+                "target": "pwn:3.0:02075296-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:02075296-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01886756-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01886756-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01861778-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01861778-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01471682-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01471682-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01466257-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01466257-n",
+                "symbol": "@",
+                "target": "pwn:3.0:00015388-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          },
+          {
+            "surface": "แมว",
+            "synset": "pwn:3.0:02121808-n",
+            "predicate": "ACQUIRE",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02121808-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01317541-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01317541-n",
+                "symbol": "@",
+                "target": "pwn:3.0:00015388-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "แมว",
+              "NOUN",
+              "omw-tha:pwn3.0:02121620-n:แมว",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สี่",
+              "CARDINAL_WORD",
+              "r29.r29.number4.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับแมว 4 ตัว"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE:4:ตัว",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "แมว",
+            "quantity": [
+              4,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                14,
+                17
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "แมว",
+                "relation": "IS_A",
+                "target": "สัตว์"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "แมว",
+              "NOUN",
+              "noun-roles.cat.sense",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สี่",
+              "CARDINAL_WORD",
+              "r29.r29.number4.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับแมว 4 ตัว"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "A3",
+      "family": "animal",
+      "group": "construction",
+      "input": "เขาได้แมวมาสี่ตัว. นั่นไม่ใช่แมว",
+      "expected": [
+        "UNSUPPORTED",
+        "ACQUIRE:4:ตัว+CLASSIFY-"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "แมว",
+          "แมว"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE:4:ตัว+CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "แมว",
+            "quantity": [
+              4,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                14,
+                17
+              ],
+              [
+                17,
+                18
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "แมว",
+                "relation": "IS_A",
+                "target": "สัตว์"
+              }
+            ]
+          },
+          {
+            "predicate": "CLASSIFY",
+            "actor": "DISTAL",
+            "object": "แมว",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                19,
+                23
+              ],
+              [
+                23,
+                26
+              ],
+              [
+                26,
+                29
+              ],
+              [
+                29,
+                32
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "แมว",
+              "NOUN",
+              "noun-roles.cat.sense",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สี่",
+              "CARDINAL_WORD",
+              "r29.r29.number4.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "นั่น",
+              "DEMONSTRATIVE",
+              "copula.distal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "แมว",
+              "NOUN",
+              "noun-roles.cat.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE",
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับแมว 4 ตัว และสิ่งนั้นไม่ใช่แมว"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "P1",
+      "family": "publication",
+      "group": "transfer",
+      "input": "นั่นใช่หนังสือ",
+      "expected": [
+        "CLASSIFY+",
+        "CLASSIFY+"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY+",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "DISTAL",
+            "object": "หนังสือ",
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                7,
+                14
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นั่น",
+              "DEMONSTRATIVE",
+              "copula.distal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "หนังสือ",
+              "NOUN",
+              "s.043",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนั้นเป็นหนังสือ"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY+",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "DISTAL",
+            "object": "หนังสือ",
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                7,
+                14
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นั่น",
+              "DEMONSTRATIVE",
+              "copula.distal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "หนังสือ",
+              "NOUN",
+              "s.043",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนั้นเป็นหนังสือ"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "P2",
+      "family": "publication",
+      "group": "transfer",
+      "input": "เขามีสมุดสามเล่ม",
+      "expected": [
+        "POSSESS:3:เล่ม",
+        "POSSESS:3:เล่ม"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:3:เล่ม",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "สมุด",
+            "quantity": [
+              3,
+              "เล่ม"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                9
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                12,
+                16
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "สมุด",
+              "NOUN",
+              "s.153",
+              "GROUNDED"
+            ],
+            [
+              "สาม",
+              "CARDINAL_WORD",
+              "r29.r29.number3.sense",
+              "GROUNDED"
+            ],
+            [
+              "เล่ม",
+              "CLASSIFIER",
+              "r23.volume.count",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีสมุด 3 เล่ม"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:3:เล่ม",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "สมุด",
+            "quantity": [
+              3,
+              "เล่ม"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                9
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                12,
+                16
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "สมุด",
+              "NOUN",
+              "s.153",
+              "GROUNDED"
+            ],
+            [
+              "สาม",
+              "CARDINAL_WORD",
+              "r29.r29.number3.sense",
+              "GROUNDED"
+            ],
+            [
+              "เล่ม",
+              "CLASSIFIER",
+              "r23.volume.count",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีสมุด 3 เล่ม"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "P3",
+      "family": "publication",
+      "group": "transfer",
+      "input": "นี่ไม่ใช่สมุด. เขาได้หนังสือมาสองเล่ม",
+      "expected": [
+        "CLASSIFY-+ACQUIRE:2:เล่ม",
+        "CLASSIFY-+ACQUIRE:2:เล่ม"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-+ACQUIRE:2:เล่ม",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "สมุด",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "หนังสือ",
+            "quantity": [
+              2,
+              "เล่ม"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                15,
+                18
+              ],
+              [
+                18,
+                21
+              ],
+              [
+                21,
+                28
+              ],
+              [
+                28,
+                30
+              ],
+              [
+                30,
+                33
+              ],
+              [
+                33,
+                37
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "สมุด",
+              "NOUN",
+              "s.153",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "หนังสือ",
+              "NOUN",
+              "s.043",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "เล่ม",
+              "CLASSIFIER",
+              "r23.volume.count",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY",
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือสิ่งนี้ไม่ใช่สมุด และคนที่พูดถึงได้รับหนังสือ 2 เล่ม"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-+ACQUIRE:2:เล่ม",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "สมุด",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "หนังสือ",
+            "quantity": [
+              2,
+              "เล่ม"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                15,
+                18
+              ],
+              [
+                18,
+                21
+              ],
+              [
+                21,
+                28
+              ],
+              [
+                28,
+                30
+              ],
+              [
+                30,
+                33
+              ],
+              [
+                33,
+                37
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "สมุด",
+              "NOUN",
+              "s.153",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "หนังสือ",
+              "NOUN",
+              "s.043",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "เล่ม",
+              "CLASSIFIER",
+              "r23.volume.count",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY",
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือสิ่งนี้ไม่ใช่สมุด และคนที่พูดถึงได้รับหนังสือ 2 เล่ม"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "D1",
+      "family": "device",
+      "group": "transfer",
+      "input": "นี่ไม่ใช่โทรศัพท์",
+      "expected": [
+        "CLASSIFY-",
+        "CLASSIFY-"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "โทรศัพท์",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                17
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "โทรศัพท์",
+              "NOUN",
+              "r15.phone.device",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนี้ไม่ใช่โทรศัพท์"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "โทรศัพท์",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                17
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "โทรศัพท์",
+              "NOUN",
+              "r15.phone.device",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนี้ไม่ใช่โทรศัพท์"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "D2",
+      "family": "device",
+      "group": "transfer",
+      "input": "เขาได้โทรศัพท์",
+      "expected": [
+        "ACQUIRE",
+        "ACQUIRE"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "โทรศัพท์",
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                14
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "โทรศัพท์",
+              "NOUN",
+              "r15.phone.device",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_ENTITY",
+        "response": "เข้าใจครับ สิ่งที่ได้รับคือโทรศัพท์"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "โทรศัพท์",
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                14
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "โทรศัพท์",
+              "NOUN",
+              "r15.phone.device",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_ENTITY",
+        "response": "เข้าใจครับ สิ่งที่ได้รับคือโทรศัพท์"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "D3",
+      "family": "device",
+      "group": "boundary",
+      "input": "เขาได้โทรศัพท์มาสองเครื่อง",
+      "expected": [
+        "UNSUPPORTED",
+        "UNSUPPORTED"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "เครื่อง"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "เครื่อง"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "D4",
+      "family": "device",
+      "group": "transfer",
+      "input": "นี่ไม่ใช่โทรศัพท์. เขาได้โทรศัพท์",
+      "expected": [
+        "CLASSIFY-+ACQUIRE",
+        "CLASSIFY-+ACQUIRE"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-+ACQUIRE",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "โทรศัพท์",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                17
+              ],
+              [
+                17,
+                18
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "โทรศัพท์",
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                19,
+                22
+              ],
+              [
+                22,
+                25
+              ],
+              [
+                25,
+                33
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "โทรศัพท์",
+              "NOUN",
+              "r15.phone.device",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "โทรศัพท์",
+              "NOUN",
+              "r15.phone.device",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY",
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือสิ่งนี้ไม่ใช่โทรศัพท์ และคนที่พูดถึงได้รับโทรศัพท์"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-+ACQUIRE",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "โทรศัพท์",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                17
+              ],
+              [
+                17,
+                18
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "โทรศัพท์",
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                19,
+                22
+              ],
+              [
+                22,
+                25
+              ],
+              [
+                25,
+                33
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "โทรศัพท์",
+              "NOUN",
+              "r15.phone.device",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "โทรศัพท์",
+              "NOUN",
+              "r15.phone.device",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY",
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือสิ่งนี้ไม่ใช่โทรศัพท์ และคนที่พูดถึงได้รับโทรศัพท์"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "E1",
+      "family": "animal",
+      "group": "boundary",
+      "input": "นี่ไม่ใช่ช้าง",
+      "expected": [
+        "UNSUPPORTED",
+        "UNSUPPORTED"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "ง"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "ง"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "E2",
+      "family": "animal",
+      "group": "transfer",
+      "input": "เขาได้ช้างมาสองตัว",
+      "expected": [
+        "ACQUIRE:2:ตัว",
+        "ACQUIRE:2:ตัว"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE:2:ตัว",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "ช้าง",
+            "quantity": [
+              2,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                15
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "ช้าง",
+            "synset": "pwn:3.0:02503517-n",
+            "predicate": "ACQUIRE",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02503517-n",
+                "symbol": "@",
+                "target": "pwn:3.0:02453108-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:02453108-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01886756-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01886756-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01861778-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01861778-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01471682-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01471682-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01466257-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01466257-n",
+                "symbol": "@",
+                "target": "pwn:3.0:00015388-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ช้าง",
+              "NOUN",
+              "omw-tha:pwn3.0:02503517-n:ช้าง",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับช้าง 2 ตัว"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE:2:ตัว",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "ช้าง",
+            "quantity": [
+              2,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                15
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "ช้าง",
+            "synset": "pwn:3.0:02503517-n",
+            "predicate": "ACQUIRE",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02503517-n",
+                "symbol": "@",
+                "target": "pwn:3.0:02453108-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:02453108-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01886756-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01886756-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01861778-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01861778-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01471682-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01471682-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01466257-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01466257-n",
+                "symbol": "@",
+                "target": "pwn:3.0:00015388-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ช้าง",
+              "NOUN",
+              "omw-tha:pwn3.0:02503517-n:ช้าง",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับช้าง 2 ตัว"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "E3",
+      "family": "animal",
+      "group": "transfer",
+      "input": "เขามีช้างสามตัว",
+      "expected": [
+        "POSSESS:3:ตัว",
+        "POSSESS:3:ตัว"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:3:ตัว",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "ช้าง",
+            "quantity": [
+              3,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                9
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                12,
+                15
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "ช้าง",
+            "synset": "pwn:3.0:02503517-n",
+            "predicate": "POSSESS",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02503517-n",
+                "symbol": "@",
+                "target": "pwn:3.0:02453108-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:02453108-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01886756-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01886756-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01861778-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01861778-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01471682-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01471682-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01466257-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01466257-n",
+                "symbol": "@",
+                "target": "pwn:3.0:00015388-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "ช้าง",
+              "NOUN",
+              "omw-tha:pwn3.0:02503517-n:ช้าง",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "สาม",
+              "CARDINAL_WORD",
+              "r29.r29.number3.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีช้าง 3 ตัว"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:3:ตัว",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "ช้าง",
+            "quantity": [
+              3,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                9
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                12,
+                15
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "ช้าง",
+            "synset": "pwn:3.0:02503517-n",
+            "predicate": "POSSESS",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02503517-n",
+                "symbol": "@",
+                "target": "pwn:3.0:02453108-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:02453108-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01886756-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01886756-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01861778-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01861778-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01471682-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01471682-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01466257-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01466257-n",
+                "symbol": "@",
+                "target": "pwn:3.0:00015388-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "ช้าง",
+              "NOUN",
+              "omw-tha:pwn3.0:02503517-n:ช้าง",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "สาม",
+              "CARDINAL_WORD",
+              "r29.r29.number3.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีช้าง 3 ตัว"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "E4",
+      "family": "animal",
+      "group": "transfer",
+      "input": "เขาได้ช้างมาสองตัว. นี่ไม่ใช่สมุด",
+      "expected": [
+        "ACQUIRE:2:ตัว+CLASSIFY-",
+        "ACQUIRE:2:ตัว+CLASSIFY-"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE:2:ตัว+CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "ช้าง",
+            "quantity": [
+              2,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                15
+              ],
+              [
+                15,
+                18
+              ],
+              [
+                18,
+                19
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "สมุด",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                20,
+                23
+              ],
+              [
+                23,
+                26
+              ],
+              [
+                26,
+                29
+              ],
+              [
+                29,
+                33
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "ช้าง",
+            "synset": "pwn:3.0:02503517-n",
+            "predicate": "ACQUIRE",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02503517-n",
+                "symbol": "@",
+                "target": "pwn:3.0:02453108-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:02453108-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01886756-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01886756-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01861778-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01861778-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01471682-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01471682-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01466257-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01466257-n",
+                "symbol": "@",
+                "target": "pwn:3.0:00015388-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ช้าง",
+              "NOUN",
+              "omw-tha:pwn3.0:02503517-n:ช้าง",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "สมุด",
+              "NOUN",
+              "s.153",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE",
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับช้าง 2 ตัว และสิ่งนี้ไม่ใช่สมุด"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "ACQUIRE:2:ตัว+CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "ช้าง",
+            "quantity": [
+              2,
+              "ตัว"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                15
+              ],
+              [
+                15,
+                18
+              ],
+              [
+                18,
+                19
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "สมุด",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                20,
+                23
+              ],
+              [
+                23,
+                26
+              ],
+              [
+                26,
+                29
+              ],
+              [
+                29,
+                33
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "ช้าง",
+            "synset": "pwn:3.0:02503517-n",
+            "predicate": "ACQUIRE",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:02503517-n",
+                "symbol": "@",
+                "target": "pwn:3.0:02453108-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:02453108-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01886756-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01886756-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01861778-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01861778-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01471682-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01471682-n",
+                "symbol": "@",
+                "target": "pwn:3.0:01466257-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              },
+              {
+                "concept": "pwn:3.0:01466257-n",
+                "symbol": "@",
+                "target": "pwn:3.0:00015388-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ช้าง",
+              "NOUN",
+              "omw-tha:pwn3.0:02503517-n:ช้าง",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "สมุด",
+              "NOUN",
+              "s.153",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "ACQUIRE",
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงได้รับช้าง 2 ตัว และสิ่งนี้ไม่ใช่สมุด"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "B1",
+      "family": "beverage",
+      "group": "transfer",
+      "input": "นี่ไม่ใช่ชาเย็น",
+      "expected": [
+        "CLASSIFY-",
+        "CLASSIFY-"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "ชาเย็น",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                15
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "ชาเย็น",
+              "NOUN",
+              "r14.iced_tea.noun",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนี้ไม่ใช่ชาเย็น"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "ชาเย็น",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                15
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "ชาเย็น",
+              "NOUN",
+              "r14.iced_tea.noun",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนี้ไม่ใช่ชาเย็น"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "B2",
+      "family": "beverage",
+      "group": "transfer",
+      "input": "เขามีชาเย็นสองขวด",
+      "expected": [
+        "POSSESS:2:ขวด",
+        "POSSESS:2:ขวด"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:2:ขวด",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "ชาเย็น",
+            "quantity": [
+              2,
+              "ขวด"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                14,
+                17
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "ชาเย็น",
+                "relation": "IS_A",
+                "target": "เครื่องดื่มเย็น"
+              },
+              {
+                "concept": "เครื่องดื่มเย็น",
+                "relation": "IS_A",
+                "target": "เครื่องดื่ม"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "ชาเย็น",
+              "NOUN",
+              "r14.iced_tea.noun",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ขวด",
+              "CLASSIFIER",
+              "r29.p.178.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีชาเย็น 2 ขวด"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:2:ขวด",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "ชาเย็น",
+            "quantity": [
+              2,
+              "ขวด"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                14,
+                17
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "ชาเย็น",
+                "relation": "IS_A",
+                "target": "เครื่องดื่มเย็น"
+              },
+              {
+                "concept": "เครื่องดื่มเย็น",
+                "relation": "IS_A",
+                "target": "เครื่องดื่ม"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "ชาเย็น",
+              "NOUN",
+              "r14.iced_tea.noun",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ขวด",
+              "CLASSIFIER",
+              "r29.p.178.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีชาเย็น 2 ขวด"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "B3",
+      "family": "beverage",
+      "group": "transfer",
+      "input": "นี่ไม่ใช่ชาเย็น. เขาได้ชาเย็นมาสองขวด",
+      "expected": [
+        "CLASSIFY-+ACQUIRE:2:ขวด",
+        "CLASSIFY-+ACQUIRE:2:ขวด"
+      ],
+      "A": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-+ACQUIRE:2:ขวด",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "ชาเย็น",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                15
+              ],
+              [
+                15,
+                16
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "ชาเย็น",
+            "quantity": [
+              2,
+              "ขวด"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                17,
+                20
+              ],
+              [
+                20,
+                23
+              ],
+              [
+                23,
+                29
+              ],
+              [
+                29,
+                31
+              ],
+              [
+                31,
+                34
+              ],
+              [
+                34,
+                37
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "ชาเย็น",
+                "relation": "IS_A",
+                "target": "เครื่องดื่มเย็น"
+              },
+              {
+                "concept": "เครื่องดื่มเย็น",
+                "relation": "IS_A",
+                "target": "เครื่องดื่ม"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "ชาเย็น",
+              "NOUN",
+              "r14.iced_tea.noun",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ชาเย็น",
+              "NOUN",
+              "r14.iced_tea.noun",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ขวด",
+              "CLASSIFIER",
+              "r29.p.178.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY",
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือสิ่งนี้ไม่ใช่ชาเย็น และคนที่พูดถึงได้รับชาเย็น 2 ขวด"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-+ACQUIRE:2:ขวด",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "ชาเย็น",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                15
+              ],
+              [
+                15,
+                16
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "ACQUIRE",
+            "actor": "THIRD_PARTY",
+            "object": "ชาเย็น",
+            "quantity": [
+              2,
+              "ขวด"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                17,
+                20
+              ],
+              [
+                20,
+                23
+              ],
+              [
+                23,
+                29
+              ],
+              [
+                29,
+                31
+              ],
+              [
+                31,
+                34
+              ],
+              [
+                34,
+                37
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "ชาเย็น",
+                "relation": "IS_A",
+                "target": "เครื่องดื่มเย็น"
+              },
+              {
+                "concept": "เครื่องดื่มเย็น",
+                "relation": "IS_A",
+                "target": "เครื่องดื่ม"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "ชาเย็น",
+              "NOUN",
+              "r14.iced_tea.noun",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ชาเย็น",
+              "NOUN",
+              "r14.iced_tea.noun",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ขวด",
+              "CLASSIFIER",
+              "r29.p.178.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY",
+          "ACQUIRE"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือสิ่งนี้ไม่ใช่ชาเย็น และคนที่พูดถึงได้รับชาเย็น 2 ขวด"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "N1",
+      "family": "vehicle",
+      "group": "negative",
+      "input": "เขาได้รถยนต์มาสองตัว",
+      "expected": [
+        "NO_ASSERTION",
+        "NO_ASSERTION"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "รถยนต์"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ],
+        "unknown": [],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "N2",
+      "family": "publication",
+      "group": "negative",
+      "input": "เขาได้หนังสือมาสองคัน",
+      "expected": [
+        "NO_ASSERTION",
+        "NO_ASSERTION"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ],
+        "unknown": [],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ],
+        "unknown": [],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "N3",
+      "family": "animal",
+      "group": "negative",
+      "input": "เขาดื่มช้าง",
+      "expected": [
+        "NO_ASSERTION",
+        "NO_ASSERTION"
+      ],
+      "A": {
+        "status": "PARTIAL",
+        "label": "PARTIAL:DO_ACTIVITY",
+        "selected": [
+          0
+        ],
+        "issues": [
+          "UNKNOWN_COMPLEMENT"
+        ],
+        "unknown": [
+          "ง"
+        ],
+        "frames": [
+          {
+            "predicate": "DO_ACTIVITY",
+            "actor": "THIRD_PARTY",
+            "object": null,
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                7,
+                10
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ดื่ม",
+              "VERB",
+              "s.144",
+              "GROUNDED"
+            ],
+            [
+              "ช้า",
+              "MANNER",
+              "r19.slow.sense",
+              "GROUNDED"
+            ],
+            [
+              "ง",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "DO_ACTIVITY"
+        ],
+        "exact_grants": true,
+        "strategy": "CLARIFY",
+        "response": "คำว่า «ง» ตรงนี้หมายถึงอะไรครับ?"
+      },
+      "B": {
+        "status": "PARTIAL",
+        "label": "PARTIAL:DO_ACTIVITY",
+        "selected": [
+          0
+        ],
+        "issues": [
+          "UNKNOWN_COMPLEMENT"
+        ],
+        "unknown": [
+          "ง"
+        ],
+        "frames": [
+          {
+            "predicate": "DO_ACTIVITY",
+            "actor": "THIRD_PARTY",
+            "object": null,
+            "quantity": null,
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                7,
+                10
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ดื่ม",
+              "VERB",
+              "s.144",
+              "GROUNDED"
+            ],
+            [
+              "ช้า",
+              "MANNER",
+              "r19.slow.sense",
+              "GROUNDED"
+            ],
+            [
+              "ง",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "DO_ACTIVITY"
+        ],
+        "exact_grants": true,
+        "strategy": "CLARIFY",
+        "response": "คำว่า «ง» ตรงนี้หมายถึงอะไรครับ?"
+      },
+      "replay_equal": true,
+      "passed": false,
+      "adjudicated": true
+    },
+    {
+      "id": "N4",
+      "family": "animal",
+      "group": "negative",
+      "input": "เขาได้ลามาสองตัว",
+      "expected": [
+        "AMBIGUOUS",
+        "AMBIGUOUS"
+      ],
+      "A": {
+        "status": "AMBIGUOUS",
+        "label": "AMBIGUOUS",
+        "selected": [
+          0,
+          1
+        ],
+        "issues": [
+          "AMBIGUOUS_PARSE"
+        ],
+        "unknown": [],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ลา",
+              "NOUN",
+              "omw-tha:pwn3.0:02389346-n:ลา",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ],
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ลามา",
+              "NOUN",
+              "omw-tha:pwn3.0:02437616-n:ลามา",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true,
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "CLARIFY_PHRASE",
+        "response": "วลีนี้อ่านได้หลายแบบครับ ช่วยขยายความว่าสิ่งที่กล่าวถึงคืออะไร?"
+      },
+      "B": {
+        "status": "AMBIGUOUS",
+        "label": "AMBIGUOUS",
+        "selected": [
+          0,
+          1
+        ],
+        "issues": [
+          "AMBIGUOUS_PARSE"
+        ],
+        "unknown": [],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ลา",
+              "NOUN",
+              "omw-tha:pwn3.0:02389346-n:ลา",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ],
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ได้",
+              "ACQUIRE",
+              "s.123",
+              "GROUNDED"
+            ],
+            [
+              "ลามา",
+              "NOUN",
+              "omw-tha:pwn3.0:02437616-n:ลามา",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ตัว",
+              "CLASSIFIER",
+              "r28.animal-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true,
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "CLARIFY_PHRASE",
+        "response": "วลีนี้อ่านได้หลายแบบครับ ช่วยขยายความว่าสิ่งที่กล่าวถึงคืออะไร?"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "N5",
+      "family": "oov",
+      "group": "negative",
+      "input": "ซซซ",
+      "expected": [
+        "NO_ASSERTION",
+        "NO_ASSERTION"
+      ],
+      "A": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "ซซซ"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "ซซซ"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "N6",
+      "family": "oov",
+      "group": "negative",
+      "input": "เขาไม่ใช่ครู. ผมอ่านปุ้มมา",
+      "expected": [
+        "PARTIAL:CLASSIFY-",
+        "PARTIAL:CLASSIFY-"
+      ],
+      "A": {
+        "status": "PARTIAL",
+        "label": "PARTIAL:CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [
+          "UNRESOLVED_ARGUMENT"
+        ],
+        "unknown": [
+          "ผมอ่านปุ้มมา"
+        ],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "THIRD_PARTY",
+            "object": "ครู",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                12,
+                13
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "ครู",
+              "ROLE_NOUN",
+              "s.133",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "ผม",
+              "PERSON",
+              "s.008",
+              "GROUNDED"
+            ],
+            [
+              "อ่าน",
+              "VERB",
+              "s.025",
+              "GROUNDED"
+            ],
+            [
+              "ปุ้",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "ม",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือคนที่พูดถึงไม่ใช่ครู"
+      },
+      "B": {
+        "status": "PARTIAL",
+        "label": "PARTIAL:CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [
+          "UNRESOLVED_ARGUMENT"
+        ],
+        "unknown": [
+          "ผมอ่านปุ้มมา"
+        ],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "THIRD_PARTY",
+            "object": "ครู",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                12,
+                13
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "ครู",
+              "ROLE_NOUN",
+              "s.133",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "ผม",
+              "PERSON",
+              "s.008",
+              "GROUNDED"
+            ],
+            [
+              "อ่าน",
+              "VERB",
+              "s.025",
+              "GROUNDED"
+            ],
+            [
+              "ปุ้",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "ม",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือคนที่พูดถึงไม่ใช่ครู"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "N7",
+      "family": "oov",
+      "group": "negative",
+      "input": "ผมอ่านปุ้มมา. เขาไม่ใช่ครู",
+      "expected": [
+        "PARTIAL:CLASSIFY-",
+        "PARTIAL:CLASSIFY-"
+      ],
+      "A": {
+        "status": "PARTIAL",
+        "label": "PARTIAL:CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [
+          "UNRESOLVED_ARGUMENT"
+        ],
+        "unknown": [
+          "ผมอ่านปุ้มมา"
+        ],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "THIRD_PARTY",
+            "object": "ครู",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                14,
+                17
+              ],
+              [
+                17,
+                20
+              ],
+              [
+                20,
+                23
+              ],
+              [
+                23,
+                26
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "ผม",
+              "PERSON",
+              "s.008",
+              "GROUNDED"
+            ],
+            [
+              "อ่าน",
+              "VERB",
+              "s.025",
+              "GROUNDED"
+            ],
+            [
+              "ปุ้",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "ม",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "ครู",
+              "ROLE_NOUN",
+              "s.133",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือคนที่พูดถึงไม่ใช่ครู"
+      },
+      "B": {
+        "status": "PARTIAL",
+        "label": "PARTIAL:CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [
+          "UNRESOLVED_ARGUMENT"
+        ],
+        "unknown": [
+          "ผมอ่านปุ้มมา"
+        ],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "THIRD_PARTY",
+            "object": "ครู",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                14,
+                17
+              ],
+              [
+                17,
+                20
+              ],
+              [
+                20,
+                23
+              ],
+              [
+                23,
+                26
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "ผม",
+              "PERSON",
+              "s.008",
+              "GROUNDED"
+            ],
+            [
+              "อ่าน",
+              "VERB",
+              "s.025",
+              "GROUNDED"
+            ],
+            [
+              "ปุ้",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "ม",
+              "UNKNOWN",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "มา",
+              "ASPECT",
+              "s.065",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "ครู",
+              "ROLE_NOUN",
+              "s.133",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือคนที่พูดถึงไม่ใช่ครู"
+      },
+      "replay_equal": true,
+      "passed": true
+    },
+    {
+      "id": "N8",
+      "family": "vehicle",
+      "group": "related",
+      "input": "เขามีรถยนต์สามคัน",
+      "expected": "UNSUPPORTED",
+      "actual": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ],
+        "unknown": [],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": null,
+      "passed": true
+    },
+    {
+      "id": "N9",
+      "family": "vehicle",
+      "group": "related",
+      "input": "นี่ไม่ใช่รถยนต์",
+      "expected": "CLASSIFY-",
+      "actual": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "รถยนต์",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                15
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "รถยนต์",
+              "NOUN",
+              "noun-roles.car.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนี้ไม่ใช่รถยนต์"
+      },
+      "B": null,
+      "passed": true
+    },
+    {
+      "id": "N10",
+      "family": "animal",
+      "group": "no_graph",
+      "input": "เขาได้ช้างมาสองตัว",
+      "expected": "NO_ASSERTION",
+      "actual": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "ง"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "B": null,
+      "passed": true
+    },
+    {
+      "id": "N11",
+      "family": "vehicle",
+      "group": "no_graph",
+      "input": "เขามีรถยนต์สามคัน",
+      "expected": "POSSESS:3:คัน",
+      "actual": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:3:คัน",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "รถยนต์",
+            "quantity": [
+              3,
+              "คัน"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                14,
+                17
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "รถยนต์",
+                "relation": "IS_A",
+                "target": "ยานพาหนะ"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "รถยนต์",
+              "NOUN",
+              "noun-roles.car.sense",
+              "GROUNDED"
+            ],
+            [
+              "สาม",
+              "CARDINAL_WORD",
+              "r29.r29.number3.sense",
+              "GROUNDED"
+            ],
+            [
+              "คัน",
+              "CLASSIFIER",
+              "r28.vehicle-count.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีรถยนต์ 3 คัน"
+      },
+      "B": null,
+      "passed": true
+    },
+    {
+      "id": "R1",
+      "family": "beverage",
+      "group": "recipe",
+      "input": "นี่ไม่ใช่น้ำเปล่า",
+      "expected": "CLASSIFY-",
+      "actual": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "น้ำเปล่า",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                17
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "น้ำเปล่า",
+              "NOUN",
+              "transfer.water.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_CLASSIFICATION",
+        "response": "เข้าใจครับ ที่บอกคือสิ่งนี้ไม่ใช่น้ำเปล่า"
+      },
+      "B": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "เปล่า"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "passed": true
+    },
+    {
+      "id": "R2",
+      "family": "beverage",
+      "group": "recipe",
+      "input": "เขามีน้ำเปล่าสองขวด",
+      "expected": "POSSESS:2:ขวด",
+      "actual": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:2:ขวด",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "น้ำเปล่า",
+            "quantity": [
+              2,
+              "ขวด"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                13
+              ],
+              [
+                13,
+                16
+              ],
+              [
+                16,
+                19
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "น้ำเปล่า",
+                "relation": "IS_A",
+                "target": "เครื่องดื่ม"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "น้ำเปล่า",
+              "NOUN",
+              "transfer.water.sense",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ขวด",
+              "CLASSIFIER",
+              "r29.p.178.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีน้ำเปล่า 2 ขวด"
+      },
+      "B": {
+        "status": "SUPPORTED",
+        "label": "POSSESS:2:ขวด",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "น้ำเปล่า",
+            "quantity": [
+              2,
+              "ขวด"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                13
+              ],
+              [
+                13,
+                16
+              ],
+              [
+                16,
+                19
+              ]
+            ],
+            "class_evidence": []
+          }
+        ],
+        "proof": [
+          {
+            "surface": "น้ำเปล่า",
+            "synset": "pwn:3.0:07936263-n",
+            "predicate": "POSSESS",
+            "role": "THEME",
+            "path": [
+              {
+                "concept": "pwn:3.0:07936263-n",
+                "symbol": "@",
+                "target": "pwn:3.0:07881800-n",
+                "provenance": "PRINCETON_WORDNET_3.0_DATA_NOUN"
+              }
+            ]
+          }
+        ],
+        "lexical_paths": [
+          [
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "น้ำเปล่า",
+              "NOUN",
+              "omw-tha:pwn3.0:07936263-n:น้ำเปล่า",
+              "GRAPH_INFERRED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ขวด",
+              "CLASSIFIER",
+              "r29.p.178.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_QUANTITY",
+        "response": "เข้าใจครับ ที่เล่าคือคนที่พูดถึงมีน้ำเปล่า 2 ขวด"
+      },
+      "passed": false,
+      "adjudicated": true
+    },
+    {
+      "id": "R3",
+      "family": "beverage",
+      "group": "recipe",
+      "input": "นี่ไม่ใช่น้ำเปล่า. เขามีน้ำเปล่าสองขวด",
+      "expected": "CLASSIFY-+POSSESS:2:ขวด",
+      "actual": {
+        "status": "SUPPORTED",
+        "label": "CLASSIFY-+POSSESS:2:ขวด",
+        "selected": [
+          0
+        ],
+        "issues": [],
+        "unknown": [],
+        "frames": [
+          {
+            "predicate": "CLASSIFY",
+            "actor": "PROXIMAL",
+            "object": "น้ำเปล่า",
+            "quantity": null,
+            "polarity": "NEGATIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                9,
+                17
+              ],
+              [
+                17,
+                18
+              ]
+            ],
+            "class_evidence": []
+          },
+          {
+            "predicate": "POSSESS",
+            "actor": "THIRD_PARTY",
+            "object": "น้ำเปล่า",
+            "quantity": [
+              2,
+              "ขวด"
+            ],
+            "polarity": "POSITIVE",
+            "scope": "DIRECT",
+            "modality": "ASSERTED",
+            "evidence": [
+              [
+                19,
+                22
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                24,
+                32
+              ],
+              [
+                32,
+                35
+              ],
+              [
+                35,
+                38
+              ]
+            ],
+            "class_evidence": [
+              {
+                "concept": "น้ำเปล่า",
+                "relation": "IS_A",
+                "target": "เครื่องดื่ม"
+              }
+            ]
+          }
+        ],
+        "proof": [],
+        "lexical_paths": [
+          [
+            [
+              "นี่",
+              "DEMONSTRATIVE",
+              "copula.proximal.sense",
+              "GROUNDED"
+            ],
+            [
+              "ไม่",
+              "NEG",
+              "s.055",
+              "GROUNDED"
+            ],
+            [
+              "ใช่",
+              "CLASSIFICATION_COPULA",
+              "copula.chai.sense",
+              "GROUNDED"
+            ],
+            [
+              "น้ำเปล่า",
+              "NOUN",
+              "transfer.water.sense",
+              "GROUNDED"
+            ],
+            [
+              ".",
+              "PUNCTUATION",
+              "",
+              "GROUNDED"
+            ],
+            [
+              " ",
+              "SPACE",
+              "",
+              "GROUNDED"
+            ],
+            [
+              "เขา",
+              "PERSON",
+              "s.010",
+              "GROUNDED"
+            ],
+            [
+              "มี",
+              "POSSESS",
+              "s.122",
+              "GROUNDED"
+            ],
+            [
+              "น้ำเปล่า",
+              "NOUN",
+              "transfer.water.sense",
+              "GROUNDED"
+            ],
+            [
+              "สอง",
+              "CARDINAL_WORD",
+              "r29.r29.number2.sense",
+              "GROUNDED"
+            ],
+            [
+              "ขวด",
+              "CLASSIFIER",
+              "r29.p.178.sense",
+              "GROUNDED"
+            ]
+          ]
+        ],
+        "admitted": [
+          true
+        ],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [
+          "CLASSIFY",
+          "POSSESS"
+        ],
+        "exact_grants": true,
+        "strategy": "ACKNOWLEDGE_COMPOSITE",
+        "response": "เข้าใจครับ ที่เล่าคือสิ่งนี้ไม่ใช่น้ำเปล่า และคนที่พูดถึงมีน้ำเปล่า 2 ขวด"
+      },
+      "B": {
+        "status": "UNSUPPORTED",
+        "label": "UNSUPPORTED",
+        "selected": [],
+        "issues": [
+          "UNKNOWN_OR_OPAQUE_SPAN"
+        ],
+        "unknown": [
+          "เปล่า",
+          "เปล่า"
+        ],
+        "frames": [],
+        "proof": [],
+        "lexical_paths": [],
+        "admitted": [],
+        "owned_frames": true,
+        "exact_graph": true,
+        "grants": [],
+        "exact_grants": true,
+        "strategy": "UNSUPPORTED",
+        "response": "ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+      },
+      "passed": true
+    },
+    {
+      "id": "N12",
+      "group": "schema",
+      "expected": "invalid_concept_relation",
+      "actual": "invalid_concept_relation",
+      "passed": true
+    }
+  ],
+  "evidence_checks": {
+    "vehicle_precedence": true,
+    "cat_precedence": true,
+    "elephant_graph_survives": true,
+    "transitive_beverage_class": true,
+    "unknowns_preserved": true
+  }
+}

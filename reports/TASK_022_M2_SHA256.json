@@ -1,0 +1,57 @@
+{
+  "baseline": "H-199 protected paths plus H-200 runtime hashes",
+  "protected_paths_compared": 218,
+  "unchanged_protected_paths": 213,
+  "changed_runtime": {
+    "experiments/thai_pilot/experimental_context.py": {
+      "before": "325254b064b85ef74ece3ffd3a2c70cd6d7c1775a3ba81caeb3ac2e5972a3c68",
+      "after": "03c5eb1366d3925d9c002b6a305d6737164fe61a78c9388fad9e13f0917f3aaa"
+    },
+    "experiments/thai_pilot/grammar.py": {
+      "before": "36795e8aae562cb01b340bb0b7c11020cd26105368098f3bfa105378f32f208b",
+      "after": "2a8b53ba208363a6f5387d2cf92aed593b42f6f28694cd8449f647090fa49eb2"
+    },
+    "experiments/thai_pilot/planner.py": {
+      "before": "3ce1dfb9435b6c705314618e839c9da4e1774f54853aa9b45e85be56d13e9fe8",
+      "after": "d96d5ff3ded58d4a30cb6278d586efaae7d8c4462fef44408f86adde0e311533"
+    },
+    "experiments/thai_pilot/sufficiency.py": {
+      "before": "e25e436a7413bb3af63479710d4cf992fc0bea0241c05e127698669a7bcf82b2",
+      "after": "4bbb6e03249b4d172ba09434f4ecd35be4d7e25096e23a5160a7aeb5bda75dc6"
+    },
+    "scripts/experiments/owner_human_evaluation_r2.py": {
+      "before": "b78b428c6aac49728f60f7f8d79b232c2a0a9f6d7c8eb5d64994a0d2383305a5",
+      "after": "5613d412d1e9fc96a2772c3500d836e71c97fe2b8af54b0baf8f528de25968a9"
+    },
+    "experiments/thai_pilot/continuity.py": {
+      "before": null,
+      "after": "a26fdd59e207fe9f7a3576112af429ad64dc39c1df7098a9c46d356e366ae237"
+    },
+    "experiments/thai_pilot/continuity.jsonl": {
+      "before": null,
+      "after": "197427eb7cb629181cf0ff8cbaa27eff303b69dd7e6fe1f5ebb83c00267b7fc2"
+    }
+  },
+  "documentation_and_new_oracle": {
+    "README.md": "556e4af2939aac692701cac165ec4bc03c9bbb5f94ad138083e66aca13f033e8",
+    "DESIGN.md": "fa23fa6561b67db2bc2300afb6bb20715d56d01335f93b033dfa84a7d470ab6f",
+    "docs/task-022-m2-semantic-continuity.md": "b8350b12de3994c809f616f9e8e1f291a3809ff231ecbfc20bedb72a9279b86e",
+    "tests/test_task_022_m2_continuity.py": "11443702c1a4e4d5fbc4d632b51960787176c38f74d5f52f1cd783ec84634e75"
+  },
+  "evidence": {
+    "reports/TASK_022_M2_AFTER.json": "079400e58ed306134c6347eca4782d2adaf3563e6e1de809b101702db5436e68",
+    "reports/TASK_022_M2_BEFORE.json": "79bd444f4dd1edb3549f427a8b465dfa03fe7f47af4d0e0c4fbc2598161dbef3",
+    "reports/TASK_022_M2_FOCUSED.txt": "9255646b76cefe4c7caa449e92aa6c1a0ada413805ca30469f0e80b79d6dcd79",
+    "reports/TASK_022_M2_INPUT_AFTER.json": "99d1611aaa86885939509302b4691aa74331e4a81641528136cde7e7a3560ab8",
+    "reports/TASK_022_M2_INPUT_BEFORE.json": "8bcbac17a0116530f3878d9053c1f498a446d6cb29ad3b9ea5bd53da6b34a20f",
+    "reports/TASK_022_M2_INPUT_CHECK.md": "d756594b349edb0f49ec81ca0f41bf3baaabd476422fd1a8d84a957852bc7057",
+    "reports/TASK_022_M2_LIVE.txt": "27f8c5a65d59406c2ab3c183055d20692f8b4a02c8072a7949e417c173a0c0f2",
+    "reports/TASK_022_M2_OWNER_RUNNER.txt": "179c3459f5886fae6225005b40d3f720a457b45769178dcee3c3bfae5f39a0c3",
+    "reports/TASK_022_M2_RED.txt": "7bb321e5b3e236bb25c939ff1dda0299aafa9c500a3bded971af9d58760866b8",
+    "reports/TASK_022_M2_REGRESSION.json": "3ff2889f21ee404ae0aed3ed1c44e21db0a37ffc3078dac7d5bff4a549e98fa9",
+    "reports/TASK_022_M2_REGRESSION_CHECK.md": "699829a8335d83418cdc75b121e761dd0c179b4953d41ee1b94b34e48f889f58",
+    "reports/TASK_022_M2_RUNTIME.diff": "946c90e5d7775baed2aaf907536f7ca7f0bfe28e25c5463519f9469a0e13d6c6",
+    "reports/TASK_022_M2_SEMANTIC_CONTINUITY.md": "bdc97e83f8ec7baf97bc5d14a20ac4061fa3e3eee4ca098b3f64bb51768f972b",
+    "reports/TASK_022_M2_TRANSFER.json": "c86de45c4141cbfdb7673da79d6aa033e0902c438436dafbbce2805a83274d22"
+  }
+}

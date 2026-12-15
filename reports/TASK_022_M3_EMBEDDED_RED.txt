@@ -1,0 +1,20 @@
+test_preference_keeps_the_embedded_activity_roles (tests.test_task_022_m3_everyday.EverydayConversationTests.test_preference_keeps_the_embedded_activity_roles) ... ERROR
+
+======================================================================
+ERROR: test_preference_keeps_the_embedded_activity_roles (tests.test_task_022_m3_everyday.EverydayConversationTests.test_preference_keeps_the_embedded_activity_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 104, in test_preference_keeps_the_embedded_activity_roles
+    turn = self.check_event("ผมชอบอ่านหนังสือที่บ้านกับเพื่อน", "READ", "SPEAKER", None, "PREFERRED",
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            {"LOCATION": "บ้าน", "COMPANION": "เพื่อน"}, "ACKNOWLEDGE_PREFERENCE")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 26, in check_event
+    self.assertEqual({item.role: item.label for item in frame.event.attachments}, roles)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'attachments'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.685s
+
+FAILED (errors=1)

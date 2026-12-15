@@ -1,0 +1,3 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"experiment.r21"}
+{"type":"source","id":"R21_LOCAL_TRANSFER","version":"R21","license":"Project-authored; project terms","origin":"Public colloquial pronoun transfer control","review":"PROJECT_REVIEWED"}
+{"type":"form","surface":"เอ็ง","sense":"s.009","register":"FAMILIAR","variant":"FAMILIAR_ADDRESSEE","source":"R21_LOCAL_TRANSFER"}

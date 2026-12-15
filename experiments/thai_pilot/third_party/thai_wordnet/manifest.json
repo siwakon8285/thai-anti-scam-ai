@@ -1,0 +1,38 @@
+{
+  "schema": "thai-omw-lemmas.1",
+  "source_id": "OMW_THA_NICT",
+  "repository_release": "v2.0",
+  "revision": "f75be19ec590da12a7a5665e361690b5badb7a25",
+  "source_format": "OMW 1.0 lemma table",
+  "wordnet_version": "3.0",
+  "license": "NICT Thai WordNet license",
+  "copyright": "2011 NICT",
+  "review": "OWNER_APPROVED_ASSOCIATION_ONLY",
+  "artifacts": {
+    "wn-data-tha.tab": {
+      "url": "https://raw.githubusercontent.com/omwn/omw-data/f75be19ec590da12a7a5665e361690b5badb7a25/wns/tha/wn-data-tha.tab",
+      "bytes": 5089930,
+      "sha256": "33445c39f9329130012e8013113023b42c630bbcbb61d49434d86bbdb2c710cf"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/omwn/omw-data/f75be19ec590da12a7a5665e361690b5badb7a25/wns/tha/LICENSE",
+      "bytes": 1748,
+      "sha256": "b3c0ce7a086f7b57ecba69751e8b00371de00c49eba8ca4676fcce43bf2af552"
+    },
+    "citation.bib": {
+      "url": "https://raw.githubusercontent.com/omwn/omw-data/f75be19ec590da12a7a5665e361690b5badb7a25/wns/tha/citation.bib",
+      "bytes": 772,
+      "sha256": "30b26a9b1f0e32b4f3fda30e5eb27bc8d8dd46b5149e4ba2dd8f4557b0d39c52"
+    }
+  },
+  "counts": {
+    "records": 95517,
+    "rejected": 5,
+    "duplicates": 0,
+    "senses": 95512,
+    "words": 82499,
+    "synsets": 73346,
+    "explicit_relations": 0
+  },
+  "index_sha256": "04fd43159741bf8d1217cdbe29b4e17383ab9a33f4c49e7c271336c59d0adf43"
+}

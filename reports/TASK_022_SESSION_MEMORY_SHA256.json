@@ -1,0 +1,46 @@
+{
+  "method": "Aggregate over sorted Pilot and Core Python paths (UTF-8 path, NUL, binary SHA-256)",
+  "runtime_before": "5682ea51bd2bf9d42c29a7c5a26fd1b4a56799157cb8af4a0825f6b2ee1d92e5",
+  "runtime_after": "683b42dd7f6dd73cfd545612c7960e8bf0fc98e6446cba3369ade31725f087e2",
+  "changed_python_files": {
+    "experiments/thai_pilot/experimental_context.py": {
+      "before": "a61b63171202692d22da707f77cbf26f9a7fe91284ceefad283ca47904adecee",
+      "after": "5928faf45e91b464b6ecff1b810491c38a1dcc0f84e80b8116fffd75285b4c02"
+    },
+    "experiments/thai_pilot/interactive.py": {
+      "before": "126b268c294f34573b05ff17eef620be70d0ec40b2eb8106bae7d1565032c4f9",
+      "after": "61a40a5fec25b57b1453136717e2e3110065624b535d42993ebf54173f6cf4de"
+    },
+    "experiments/thai_pilot/memory_language.py": {
+      "before": "05025bb081db201e8c5c2ce6b4fc3834f58f3a2140024d839e2ae14f6cb41aec",
+      "after": "c6f223bf8fd8afc6b6bda908d93a4445b03a8db0feebd8e1749a8ed08609281c"
+    },
+    "experiments/thai_pilot/phrases.py": {
+      "before": "a006ce89610907160fccc5e246d20ebea41e909900bc1a4014ff458a04eeeed6",
+      "after": "1235810c0294e1bcc588b95fd298e20f7daab8d72cf7c208c07a4b42c5872e82"
+    },
+    "experiments/thai_pilot/planner.py": {
+      "before": "1e01d2a3068a1955696fcce928249384f4fc8ff65b9a117b7c087da4df92bf02",
+      "after": "bd89ee8b30095f0988ccc28d543fdbce701a4f865e06d36aeb45b621f37f49c9"
+    },
+    "experiments/thai_pilot/structured_memory.py": {
+      "before": "e7df21b1eeccd802fb0a30efa12eced32d093f25b2923f71f489c0634ca8fbc8",
+      "after": "4534f33e7b7f12955d0fd7955efc75c4f09771c3e0f08e0f910ffd82b49dca19"
+    },
+    "tests/test_task_022_session_memory.py": {
+      "before": null,
+      "after": "5ce0c157f66629f1f094bc21148422053f48304baad63bacb8fb440121702b2d"
+    }
+  },
+  "evidence": {
+    "reports/TASK_022_SESSION_MEMORY_PROJECT_TEST_FIRST.txt": "9f58fa37180960c6ff05f900c7638d29772cbc53c60b1b8e8a7b2f1c352fd490",
+    "reports/TASK_022_SESSION_MEMORY_PUBLIC_AFTER.json": "f66aa1d1d9cf659aed211df8f8859b763e009d348c8ed8001e40925874c53b64",
+    "reports/TASK_022_SESSION_MEMORY_PUBLIC_BEFORE.json": "05bbf0e0c4b5cd727ab369184b22136e2cebb76b40c50ee56ac1d2484758f37f",
+    "reports/TASK_022_SESSION_MEMORY_REGRESSION_AFTER.json": "e01e1b445d070060b52970131137c1a5a5dc01fe3db36e6c64fa0e0763419e79",
+    "reports/TASK_022_SESSION_MEMORY_REGRESSION_BEFORE.json": "868c677227bfaba50984bb7eac3e4b9ed2c5a2f8c120b85e1a2b28246c360a59",
+    "reports/TASK_022_SESSION_MEMORY_REGRESSION_FINAL.json": "600c628bd2b4dd37aab76d8c80a296e4db97faa075930c08a2500c18081c8419",
+    "reports/TASK_022_SESSION_MEMORY_SCOPE_TEST_FIRST.txt": "1241329ad82be84855a388073b99bcb45302ee4639654983009900c3baf14168",
+    "reports/TASK_022_SESSION_MEMORY_SUPPLEMENTAL_TEST_FIRST.txt": "ca4bee3d19f7849f9b51643820daadbe4aaf77f4eb49f249a65d35f0d44f8c23",
+    "reports/TASK_022_SESSION_MEMORY_TEST_FIRST.txt": "f368b41f0a978eb448b5be172b21da5260d9bcb60859be2d68dbf4c6b286ae2b"
+  }
+}

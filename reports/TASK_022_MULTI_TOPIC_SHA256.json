@@ -1,0 +1,51 @@
+{
+  "hash_scheme": "SHA-256 of UTF-8 sorted path, NUL, binary file SHA-256 for Pilot, Core and Owner Track source paths",
+  "before": "11c62456afe95b786ed410f3e7e7cf09fd55f0fb84f81bf7f7e1d04e0c1bfd2c",
+  "after": "613d9f2c75475db38622ff2fa9a0a85ca0ace3c87b624af0de1d5a7a776f6e22",
+  "changed_manifest_entries": {
+    "DESIGN.md": {
+      "before": "f8390585dc5c14d0fc0ffe2767725b0f3d1ed909b2937c7450bdbaf6ef398357",
+      "after": "7afac7fce36250f79d6e178ae9902ab2dc1544702ab39903cc575eaf5ac3b5b8"
+    },
+    "README.md": {
+      "before": "74bb6ba0da8b280c2862eec5c23f0a9fa3af906cf94713bfc7e9b74e81f7e414",
+      "after": "0028d9d5bd996d85ef4c872baab81b1f9846b3ab911e5d2a7d86fe237736bb6d"
+    },
+    "experiments/thai_pilot/experimental_context.py": {
+      "before": "5928faf45e91b464b6ecff1b810491c38a1dcc0f84e80b8116fffd75285b4c02",
+      "after": "6d075893b1433b4284420b54e1dc28c14ee0e58e10674b8d9089c2dbb4332198"
+    },
+    "experiments/thai_pilot/memory_language.py": {
+      "before": "c6f223bf8fd8afc6b6bda908d93a4445b03a8db0feebd8e1749a8ed08609281c",
+      "after": "82fe271b597ee213e9d747aff4143b14b08cf45bfb12a764b23b522e3c027101"
+    },
+    "experiments/thai_pilot/planner.py": {
+      "before": "bd89ee8b30095f0988ccc28d543fdbce701a4f865e06d36aeb45b621f37f49c9",
+      "after": "3ce1dfb9435b6c705314618e839c9da4e1774f54853aa9b45e85be56d13e9fe8"
+    },
+    "experiments/thai_pilot/structured_memory.py": {
+      "before": "4534f33e7b7f12955d0fd7955efc75c4f09771c3e0f08e0f910ffd82b49dca19",
+      "after": "dc360c00a58b8e608d2c57172005e896c59a92fcad6da3ed85ae38d013e3bc05"
+    },
+    "scripts/experiments/owner_human_evaluation_r2.py": {
+      "before": "4c85afcf3333f77bd0878988431386d099bb795a5ee1d5a3e25ebec6ae055221",
+      "after": "3049d1bdc7a7f0a6066731475fb467a1f97f9c04ee4b1f840fdeaf95e851674b"
+    },
+    "tests/test_task_022_multi_topic.py": {
+      "before": "d45db646032a35ce20c8e320030699ca60274810a19e13e74672062647c7b421",
+      "after": "1fa6b297081b106fcbd71e7905471ab803ffa3a286aafcafa7b98a1383113867"
+    }
+  },
+  "evidence": {
+    "reports/TASK_022_MULTI_TOPIC_CONTINUITY_RED.txt": "d0a22fc666bdb1a57b8558ebce76c50ffbd9319769db0b578ac323f499f5c13b",
+    "reports/TASK_022_MULTI_TOPIC_PUBLIC_AFTER.json": "d4f8faff9e39fc6c9ff5da3277879a333a3c5cb14e05f821925b0e40b46891cf",
+    "reports/TASK_022_MULTI_TOPIC_PUBLIC_BEFORE.json": "effa6e4237d828fcfb064b252a55de1a2485a4ffff1389a998312aa69a473538",
+    "reports/TASK_022_MULTI_TOPIC_RED.txt": "a144068cdcf8d63cb634f76f7a0ea121bb9d0441fafb62c7ee2a914d62a1b73a",
+    "reports/TASK_022_MULTI_TOPIC_REGRESSION_AFTER.json": "a0570641b06892c2db27c50ba89235b5e86f896ebd346b670b0b1a2ad7de52d2",
+    "reports/TASK_022_MULTI_TOPIC_REGRESSION_BEFORE.json": "e0a12d84735187a1263e51edfb9b31a7b4b90b038185a590b9c1fa95518e5219",
+    "reports/TASK_022_MULTI_TOPIC_RUNTIME.diff": "85fb69ba15015a33dc6706c6f65bd6ef60002a472f827bc444ce6100e429f85a",
+    "reports/TASK_022_MULTI_TOPIC_SCOPE_RED.txt": "fbab4aed7c2e3ab042a1977e68bf432cc036529950accd20cd71dfaa2a7f02c9",
+    "docs/task-022-multi-topic-contract.md": "999b6ed4d55aeaa937ebb9001660351bdc10b556ff7b418969823ff93c41f11d",
+    "docs/task-022-integrated-contextual-conversation-contract.md": "a82545a7f9000dffc34dd0e796088a18d5e801057fa42c40bdacd7c38db16c45"
+  }
+}

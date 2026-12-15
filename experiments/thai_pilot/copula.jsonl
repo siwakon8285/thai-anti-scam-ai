@@ -1,0 +1,14 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.copula.1"}
+{"type":"source","id":"COPULA_PROJECT_RESOURCE","version":"1","license":"Project-authored; project terms","origin":"Thai classification, identification and polarity response","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"copula.chai","canonical":"ใช่","kind":"CLASSIFICATION_COPULA","source":"COPULA_PROJECT_RESOURCE"}
+{"type":"sense","id":"copula.chai.sense","lexeme":"copula.chai","status":"GROUNDED","concept":"IDENTITY_CLASS","arguments":["ACTOR","VALUE"]}
+{"type":"form","surface":"ใช่","sense":"copula.chai.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"copula.proximal","canonical":"นี่","kind":"DEMONSTRATIVE","source":"COPULA_PROJECT_RESOURCE"}
+{"type":"sense","id":"copula.proximal.sense","lexeme":"copula.proximal","status":"GROUNDED","concept":"PROXIMAL"}
+{"type":"form","surface":"นี่","sense":"copula.proximal.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"copula.distal","canonical":"นั่น","kind":"DEMONSTRATIVE","source":"COPULA_PROJECT_RESOURCE"}
+{"type":"sense","id":"copula.distal.sense","lexeme":"copula.distal","status":"GROUNDED","concept":"DISTAL"}
+{"type":"form","surface":"นั่น","sense":"copula.distal.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"copula.doctor","canonical":"หมอ","kind":"ROLE_NOUN","source":"COPULA_PROJECT_RESOURCE"}
+{"type":"sense","id":"copula.doctor.sense","lexeme":"copula.doctor","status":"GROUNDED","concept":"หมอ"}
+{"type":"form","surface":"หมอ","sense":"copula.doctor.sense","register":"UNMARKED"}

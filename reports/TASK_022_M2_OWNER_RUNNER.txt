@@ -1,0 +1,163 @@
+R2 B · Pilot Opt-in Multi-turn · r2-b-1
+:help :reset :new :summary :quit :fail-next
+
+FIELD           | VALUE
+----------------|------
+CASE            | 1
+TRACK           | "B"
+SESSION         | "r2-b-1"
+TURN            | 1
+INPUT           | 'เจอกันครับ'
+STATUS          | "AMBIGUOUS"
+ACTS            | EMPTY
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | EMPTY
+PLAN            | "CLARIFY"
+RESPONSE        | "หมายถึงบอกลา หรือคุยเรื่องนัดพบครับ?"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "หมายถึงบอกลา หรือคุยเรื่องนัดพบครับ?"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | {"id": "t1-q1", "shape": "OPEN", "predicate": "CLARIFY_DETAIL"}
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | ["AMBIGUOUS_PARSE"]
+LEXICAL         | {"total": 4, "preview": [{"surface": "เจอ", "transform": "EMPTY", "canonical": "เจอ", "kind": "VERB", "concept": "MEET", "status": "GROUNDED", "sense_id": "s.037", "span_nfc": [0, 3]}, {"surface": "เจอกัน", "transform": "EMPTY", "canonical": "เจอกัน", "kind": "MEET", "concept": "MEET", "status": "GROUNDED", "sense_id": "s.036", "span_nfc": [0, 6]}, {"surface": "กัน", "transform": "EMPTY", "canonical": "กัน", "kind": "RECIPROCAL", "concept": "RECIPROCAL", "status": "GROUNDED", "sense_id": "s.038", "span_nfc": [3, 6]}, {"surface": "ครับ", "transform": "EMPTY", "canonical": "ครับ", "kind": "PARTICLE", "concept": "FINAL", "status": "GROUNDED", "sense_id": "s.081", "span_nfc": [6, 10]}]}
+CANDIDATES      | {"total": 2, "selected_indices": [0, 1], "preview": [{"rules": ["SOCIAL_MEETING"], "frames": [{"predicate": "MEET", "concept": "MEET", "polarity": "POSITIVE", "negates": "EMPTY", "modality": "INTENDED", "scope": "DIRECT", "time": "EMPTY", "aspect": "EMPTY", "quantity": "EMPTY"}]}, {"rules": ["SOCIAL_CLOSE"], "frames": "EMPTY"}]}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "เจอกันครับ", "runtime_input": "เจอกันครับ", "normalized": "เจอกันครับ", "conversation_normalized": "เจอกันครับ", "pilot_raw": "เจอกันครับ", "pilot_nfc": "เจอกันครับ"}
+DIALOGUE_LINK   | NOT_EXPOSED
+
+FIELD           | VALUE
+----------------|------
+CASE            | 2
+TRACK           | "B"
+SESSION         | "r2-b-1"
+TURN            | 2
+INPUT           | 'บอกลาครับ'
+STATUS          | "SUPPORTED"
+ACTS            | [{"function": "CLOSE", "span": [0, 5], "antecedent_turn_id": "EMPTY"}]
+FRAMES          | EMPTY
+ROLES           | EMPTY
+RELATIONS       | EMPTY
+UNKNOWN         | EMPTY
+PLAN            | "CLOSE"
+RESPONSE        | "แล้วเจอกันนะครับ"
+CONTEXT         | "t1"
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "แล้วเจอกันนะครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | EMPTY
+LEXICAL         | {"total": 2, "preview": [{"surface": "บอกลา", "transform": "EMPTY", "canonical": "บอกลา", "kind": "CLOSE", "concept": "CLOSE", "status": "GROUNDED", "sense_id": "m2.close.sense", "span_nfc": [0, 5]}, {"surface": "ครับ", "transform": "EMPTY", "canonical": "ครับ", "kind": "PARTICLE", "concept": "FINAL", "status": "GROUNDED", "sense_id": "s.081", "span_nfc": [5, 9]}]}
+CANDIDATES      | {"total": 1, "selected_indices": [0], "preview": [{"rules": ["SOCIAL_CLOSE"], "frames": "EMPTY"}]}
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | EMPTY
+INPUT_TRACE     | {"raw": "บอกลาครับ", "runtime_input": "บอกลาครับ", "normalized": "บอกลาครับ", "conversation_normalized": "บอกลาครับ", "pilot_raw": "บอกลาครับ", "pilot_nfc": "บอกลาครับ"}
+DIALOGUE_LINK   | {"kind": "CLARIFICATION_ANSWER", "source_turn": "t1", "interpretation": "CLOSE", "source_spans": [[0, 6]], "answer_spans": [[0, 5]], "source_rules": ["SOCIAL_CLOSE"], "answer_rules": ["SOCIAL_CLOSE"], "question_id": "t1-q1"}
+
+FIELD           | VALUE
+----------------|------
+CASE            | 3
+TRACK           | "B"
+SESSION         | "r2-b-1"
+TURN            | 3
+INPUT           | 'ผมชื่อผา'
+STATUS          | NOT_EXPOSED
+ACTS            | NOT_EXPOSED
+FRAMES          | NOT_EXPOSED
+ROLES           | NOT_EXPOSED
+RELATIONS       | NOT_EXPOSED
+UNKNOWN         | NOT_EXPOSED
+PLAN            | "NAME"
+RESPONSE        | "ยินดีที่ได้รู้จักครับ คุณผา"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "ยินดีที่ได้รู้จักครับ คุณผา"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | NOT_EXPOSED
+LEXICAL         | NOT_EXPOSED
+CANDIDATES      | NOT_EXPOSED
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | NOT_EXPOSED
+INPUT_TRACE     | {"raw": "ผมชื่อผา", "runtime_input": "ผมชื่อผา", "normalized": "ผมชื่อผา", "conversation_normalized": "ผมชื่อผา", "pilot_raw": "NOT_EXPOSED", "pilot_nfc": "NOT_EXPOSED"}
+DIALOGUE_LINK   | NOT_EXPOSED
+
+FIELD           | VALUE
+----------------|------
+CASE            | 4
+TRACK           | "B"
+SESSION         | "r2-b-1"
+TURN            | 4
+INPUT           | 'ผมชื่ออะไร'
+STATUS          | NOT_EXPOSED
+ACTS            | NOT_EXPOSED
+FRAMES          | NOT_EXPOSED
+ROLES           | NOT_EXPOSED
+RELATIONS       | NOT_EXPOSED
+UNKNOWN         | NOT_EXPOSED
+PLAN            | "NAME"
+RESPONSE        | "คุณบอกให้ผมเรียกคุณว่า ผา ครับ"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "คุณบอกให้ผมเรียกคุณว่า ผา ครับ"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | NOT_EXPOSED
+LEXICAL         | NOT_EXPOSED
+CANDIDATES      | NOT_EXPOSED
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | NOT_EXPOSED
+INPUT_TRACE     | {"raw": "ผมชื่ออะไร", "runtime_input": "ผมชื่ออะไร", "normalized": "ผมชื่ออะไร", "conversation_normalized": "ผมชื่ออะไร", "pilot_raw": "NOT_EXPOSED", "pilot_nfc": "NOT_EXPOSED"}
+DIALOGUE_LINK   | NOT_EXPOSED
+:new · r2-b-2
+
+FIELD           | VALUE
+----------------|------
+CASE            | 5
+TRACK           | "B"
+SESSION         | "r2-b-2"
+TURN            | 1
+INPUT           | 'ผมชื่ออะไร'
+STATUS          | NOT_EXPOSED
+ACTS            | NOT_EXPOSED
+FRAMES          | NOT_EXPOSED
+ROLES           | NOT_EXPOSED
+RELATIONS       | NOT_EXPOSED
+UNKNOWN         | NOT_EXPOSED
+PLAN            | "NAME"
+RESPONSE        | "ผมยังไม่ทราบชื่อของคุณครับ ลองแนะนำตัวให้ผมรู้จักได้เลย"
+CONTEXT         | EMPTY
+PUBLICATION     | "PUBLISHED"
+ERROR           | EMPTY
+DELIVERED       | "ผมยังไม่ทราบชื่อของคุณครับ ลองแนะนำตัวให้ผมรู้จักได้เลย"
+ACCEPTANCE      | NOT_EXPOSED
+PENDING         | NOT_EXPOSED
+ROUTE           | NOT_EXPOSED
+INTENT          | NOT_EXPOSED
+ISSUES          | NOT_EXPOSED
+LEXICAL         | NOT_EXPOSED
+CANDIDATES      | NOT_EXPOSED
+MEMORY          | {"op": "EMPTY", "status": "NO_CHANGE", "validation": "NO_CHANGE"}
+RESOLVED_FRAMES | EMPTY
+PLAN_AUTHORIZATION | NOT_EXPOSED
+INPUT_TRACE     | {"raw": "ผมชื่ออะไร", "runtime_input": "ผมชื่ออะไร", "normalized": "ผมชื่ออะไร", "conversation_normalized": "ผมชื่ออะไร", "pilot_raw": "NOT_EXPOSED", "pilot_nfc": "NOT_EXPOSED"}
+DIALOGUE_LINK   | NOT_EXPOSED

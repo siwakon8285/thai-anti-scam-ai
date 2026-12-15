@@ -1,0 +1,7 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.r20"}
+{"type":"source","id":"R20_VARIATION_RESOURCE","version":"R20","license":"Project-authored; project terms","origin":"Reviewed informal Thai politeness forms and homographic surface observation","review":"PROJECT_REVIEWED"}
+{"type":"form","surface":"ค้าบ","sense":"s.081","register":"CASUAL","variant":"POLITENESS_VARIANT","source":"R20_VARIATION_RESOURCE"}
+{"type":"form","surface":"คร้าบ","sense":"s.081","register":"CASUAL","variant":"POLITENESS_VARIANT","source":"R20_VARIATION_RESOURCE"}
+{"type":"lexeme","id":"r20.tight","canonical":"คับ","kind":"QUALITY","source":"R20_VARIATION_RESOURCE"}
+{"type":"sense","id":"r20.tight.lexical","lexeme":"r20.tight","status":"LEXICAL_ONLY","definition":"แน่นหรือมีพื้นที่ไม่พอ เช่น รองเท้าคับ"}
+{"type":"form","surface":"คับ","sense":"r20.tight.lexical","register":"UNMARKED"}

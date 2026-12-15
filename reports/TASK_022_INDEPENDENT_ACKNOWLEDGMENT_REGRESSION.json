@@ -1,0 +1,5306 @@
+{
+  "python": "3.14.8",
+  "command": "PYTHONHASHSEED=0 <CPython 3.14.8> -B -m unittest -q <selection>",
+  "selection": [
+    "tests.test_thai_pilot_noun_roles",
+    "tests.test_thai_pilot_copula",
+    "tests.test_thai_pilot_r30_graph",
+    "tests.test_thai_pilot_graph_proof_ownership",
+    "tests.test_thai_pilot_graph_authority_detached_selection",
+    "tests.test_thai_pilot_snapshot_graph_repair",
+    "tests.test_thai_pilot_r35",
+    "tests.test_thai_pilot_r15",
+    "tests.test_thai_pilot_r22",
+    "tests.test_thai_pilot_r28",
+    "tests.test_thai_pilot_concept_classifier",
+    "tests.test_thai_pilot_r23",
+    "tests.test_thai_pilot_r24",
+    "tests.test_thai_pilot_r25",
+    "tests.test_thai_pilot_r26",
+    "tests.test_thai_pilot_r29",
+    "tests.test_thai_pilot_r32",
+    "tests.test_thai_pilot_quantity_integrity",
+    "tests.test_thai_pilot_independent_findings",
+    "tests.test_thai_pilot_r36_s1",
+    "tests.test_thai_pilot_r36_s2_phase1",
+    "tests.test_thai_pilot_r36_s2_final_integrity",
+    "tests.test_thai_pilot_independent_acknowledgment"
+  ],
+  "baselines": {
+    "reports/TASK_022_QUANTITY_FRAME_INTEGRITY_REGRESSION.json": "5f6c2bb4ade2343803bbaeacd520924fefbcf4424187706e53473969cd40e9be",
+    "reports/TASK_022_NOUN_AFTER_IDS.json": "1d87d2dcc0c24fc7e8ac534c7a30637ffab9d41ed4f0b4833e128d5a34516455"
+  },
+  "methods": 209,
+  "failures": 38,
+  "errors": 4,
+  "skips": 3,
+  "exit": 1,
+  "matched_primary": 506,
+  "matched_additional": 349,
+  "new_records": 22,
+  "deltas": [],
+  "events": [
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_independent_planner_and_publication_guards",
+      "FAIL",
+      "AssertionError: 'เหนื่อยมาก' not found in 'ผมยังยืนยันความหมายส่วนที่กำลังประเมินไม่ได้ครับ'"
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_independent_planner_uses_frames_not_input_words",
+      "FAIL",
+      "AssertionError: 'คุณมีสมุด 3 เล่ม' not found in 'ผมยังยืนยันความหมายส่วนที่กำลังประเมินไม่ได้ครับ'"
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_independent_planner_and_published_memory_authority",
+      "FAIL",
+      "AssertionError: 0 != 1"
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_independent_phrase_tree_realization",
+      "FAIL",
+      "AssertionError: 'สมุดของแม่ของคุณ' not found in 'ผมยังยืนยันความหมายส่วนที่กำลังประเมินไม่ได้ครับ'"
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_response_preserves_modifiers_when_actor_is_omitted",
+      "FAIL",
+      "AssertionError: 'สมุดใหม่ 2 เล่ม' not found in 'ผมยังยืนยันความหมายส่วนที่กำลังประเมินไม่ได้ครับ'"
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_planner_does_not_recover_frame_from_surface",
+      "FAIL",
+      ""
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a02_retains_unconfirmed_local_evidence_after_required_path_limit",
+      "ERROR",
+      "ValueError: not enough values to unpack (expected 1, got 0)"
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_multi_frame_regression_keeps_per_frame_proof_and_abstains",
+      "ERROR",
+      "AttributeError: 'NoneType' object has no attribute 'frame'"
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_accepts_matching_owner_control",
+      "FAIL",
+      ""
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_equal_candidates_are_bound_before_semantic_coalescing",
+      "FAIL",
+      "+ ('SUPPORTED', 'COMPLETE')"
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_rejects_stale_owner",
+      "FAIL",
+      ""
+    ],
+    [
+      "failure_record",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_accepts_same_clause_control",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_issued_quantity_does_not_accept_foreign_project_evidence",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_preserved_lexical_and_wordnet_routes_and_negative_controls",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_classifier_and_wordnet_theme_coexist_in_both_clause_orders",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_paths_license_counted_possession_and_acquisition",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_quantity_and_classification_have_independent_grants",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_unlicensed_relations_and_duplicate_edges_do_not_add_compatibility",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_copula.CopulaTests.test_classification_and_legacy_role_contrast",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_copula.CopulaTests.test_contrast_shares_only_an_omitted_actor",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_copula.CopulaTests.test_independent_classification_preserves_unresolved_fragment_in_both_orders",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_copula.CopulaTests.test_nested_or_unlicensed_readings_do_not_assert_a_class",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_copula.CopulaTests.test_polar_responses_do_not_supply_a_missing_proposition",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_copula.CopulaTests.test_questions_identification_and_cross_nominal_transfer",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_copula.CopulaTests.test_resource_only_transfer_after_grammar_is_fixed",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_detached_capture_keeps_valid_exact_candidate",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_foreign_only_detached_result_has_no_selected_frame_or_realization",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_mixed_capture_keeps_valid_projection_in_both_candidate_orders",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_path_issuance_cannot_replace_complete_admission",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_planner_rejects_owner_with_path_issuance_but_no_admission",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_rejected_foreign_candidate_cannot_be_captured_as_selectable",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_direct_issuer_checks_nested_operand_evidence",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_equal_witness_cannot_replace_original_same_owner_authority",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_foreign_issued_proof_cannot_move_between_analyses",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_foreign_predicate_cannot_rebind_a_current_proof",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_fresh_edge_cannot_adopt_foreign_proof_and_evidence",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_repeated_same_owner_issuance_is_idempotent",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_same_owner_native_issuance",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_counted_merge_preserves_real_proofs_from_original_readings",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_different_snapshot_proof_is_rejected_in_a_b_and_b_a",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_exact_outer_graph_proof_cannot_launder_foreign_nested_evidence",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_foreign_synset_cannot_change_a_complete_ambiguity_or_publish_alone",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_graph_cache_keeps_issuer_identity_cold_and_warm_across_snapshots",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_graph_cutoff_retains_exact_valid_reading_without_foreign_proof",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_public_owned_proofs_preserve_both_graph_alternatives",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_same_value_foreign_analysis_proof_is_rejected_in_both_offer_orders",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_session_cannot_publish_with_a_proof_from_another_session",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_ambiguous_peer_gets_no_grant_in_either_order",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_current_session_does_not_carry_grants_or_claims_to_next_turn",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_foreign_frame_or_missing_boundary_cannot_be_published",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_older_snapshot_keeps_policy_and_can_explicitly_opt_in",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_partial_limit_and_unlicensed_connection_keep_existing_behavior",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_supported_pairs_publish_each_exact_frame_in_source_order",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_gba_01_native_graph_backed_assessment",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_gba_02_native_graph_event_control",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_pub_01_confirmation_frame_authorization",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_pub_02_purpose_frame_authorization",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_01_local_evidence_cannot_license_opposite_phase",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_02_native_phase_controls",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_independent_clauses_keep_classification_and_acquisition_in_both_orders",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_noun_only_ablation_and_unrelated_graph_theme",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_d1_diagnostic_projection_neither_grants_nor_removes_authority",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_p0_existing_counted_constructions_keep_their_grants",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q1_missing_nominal_structure_has_no_quantity_grant",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q3_quantity_uses_complete_owned_cardinal",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q4_foreign_frame_and_snapshot_path_are_rejected",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r15.R15Tests.test_modality_and_planner_on_same_frame",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r15.R15Tests.test_relation_directions_and_budget",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r15.R15Tests.test_selected_grounding_and_external_alternatives",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r15.R15Tests.test_spelling_boundary_raw_and_no_overcorrection",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.ContextAndMemoryTests.test_capability_uses_only_published_clarification",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.ContextAndMemoryTests.test_existing_cause_projection_and_failed_short_write",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.ContextAndMemoryTests.test_failure_ownership_scope_name_reset",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.ContextAndMemoryTests.test_foreign_stale_key_rejected_before_write",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.ContextAndMemoryTests.test_owned_memory_quantity_attribute_and_correction",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.ContextAndMemoryTests.test_processing_failure_cannot_publish_or_commit",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.ContextAndMemoryTests.test_reference_requires_matching_unit_or_explicit_choice",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.RetryTests.test_attachment_budget_returns_no_partial_winner",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.RetryTests.test_exact_known_attachment_across_families",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.RetryTests.test_exact_segmentation_and_sense_candidates_use_evidence",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r22.RetryTests.test_spelling_sense_and_exact_guards",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_attention_is_not_an_assertion",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_classified_quantities_and_authorization",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_complete_and_partial_elaboration",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_exhaustion_and_exact_negative_controls",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_final_provenance_and_context_boundary",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_independent_planner_and_publication_guards",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_orphan_mark_and_anchored_particle",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_question_range_and_incomplete_requests",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_same_runtime_with_local_noun_resource",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_boundary_recomposition_across_families",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_independent_planner_uses_frames_not_input_words",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_mixed_chain_and_question_strategy",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_motion_destination_and_origin",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_partial_role_and_scope",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_purpose_controls_actor_without_asserting_outcome",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_resource_only_place_and_activity_transfer",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_typed_unresolved_role_has_no_write_authority",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_compound_and_negative_scope",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_independent_planner_and_published_memory_authority",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_mixed_motion_preserves_components_and_scope",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_mixed_verbal_theme_does_not_assert_an_object",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_place_and_activity_reuse_one_headed_phrase",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_quantified_phrase_can_have_a_modifier_and_owner",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_resource_only_full_and_component_transfer",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_standalone_partial_has_no_grounded_place",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_atomic_publication_and_no_owner_inference",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_common_partial_keeps_competing_constituents",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_headless_modifier_preserves_role_without_place_class",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_independent_phrase_tree_realization",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_nested_argument_survives_event_to_preference_projection",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_nested_possessor_in_three_constructions",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_relational_label_survives_surface_realization",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_resource_only_recursive_transfer",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_scope_negative_and_depth_budget",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_authorization_guards_including_reserved_name",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_authorized_read_only_arithmetic",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_beneficiary_and_ability_contrast",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_classifier_graph_evidence_and_unknown_entity",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_particles_preserve_scope_and_intent",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_post_theme_quantity_progress",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_resource_only_classifier_transfer",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_spacing_with_identical_initial_context",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_acquisition_uses_counted_graph_role_and_aspect_attachment",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_bottle_classifier_uses_existing_slots",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_number_controls_and_spacing",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_number_prefix_does_not_remove_unresolved_nominal",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_publication_preserves_existing_authority",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_quantity_word_transfer_and_evidence",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_resource_only_transfer_through_quantity_and_realization",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_response_preserves_modifiers_when_actor_is_omitted",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_compatible_synsets_still_compete",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_grounded_binding_and_reviewed_mapping_keep_precedence",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_lexical_only_does_not_remove_preexisting_slot_proofs",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_publication_keeps_diagnostic_only_data_out_of_memory",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_ambiguous_actor_blocks_direct_projection",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_closed_focus_and_scoped_affect_both_survive",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_planner_does_not_recover_frame_from_surface",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_publication_and_memory_are_independent",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_resource_only_crosses_composition_boundary",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_spacing_spelling_and_boundary_contrasts",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_two_fragments_remain_distinct",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f10_scope_predicate_clause_classifier_and_budget",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f2_f5_two_proofs_and_event_time_survive",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f7_and_f8_resource_only_transfer",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f9_public_api_keeps_the_two_meanings_and_proof",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_publication_keeps_accepted_plan_and_memory_boundaries",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f10_no_proof_borrowing_in_same_clause",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3a_shared_proposition_is_available_to_typed_planner",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_real_f9_candidates_reach_existing_proof_arbitration_in_both_orders",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_s1_admission_rejects_quality_borrowed_at_the_same_span",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_s1_conflicts_survive_both_candidate_orders",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_same_span_graph_proof_cannot_move_between_real_owners",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a02_real_late_graph_limit_after_lexical_admission",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a02_required_path_limit_does_not_publish_a_supported_frame",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a02_retains_unconfirmed_local_evidence_after_required_path_limit",
+      "ERROR",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a03_f9_preserves_owned_lexical_and_graph_alternatives",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a03_legacy_ambiguity_is_invariant_to_reading_order",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_existing_planner_on_a_typed_negative_quality_frame",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_ambiguous_plan_keeps_publication_and_memory_boundaries",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_publication_outcomes_and_memory_permission",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_spelling_and_reporter_contrasts_do_not_add_unsupported_claims",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_controlled_meaning_changes",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_spacing_preserves_semantics_and_moves_evidence",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_statement_checker_rejects_declarative_value_slot",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_legacy_assessment_fragment",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_legacy_questions_keep_questioned_frames",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_legacy_scoped_positive_controls",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_observed_homographs_retain_licensing",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_outer_negation_with_modified_role_stays_out_of_scope",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s01_legacy_json_projection",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s01_legacy_json_to_typed_frame",
+      "SKIP",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_typed_assessment_preserves_scope_and_optional_nulls",
+      "SKIP",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_wire_preserves_assessment_and_its_selected_owner",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s03_invalid_schema_scope_and_evidence_ownership_are_rejected",
+      "SKIP",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_candidate_with_foreign_or_incomplete_boundary_cannot_hide_valid_reading",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_cause_matches_grammar_clause_roles_and_uses_licensed_cue",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_connected_clauses_without_registered_relation_do_not_compete",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_equivalent_registered_owners_keep_own_evidence_and_distinct_claims_stay_ambiguous",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_multi_frame_regression_keeps_per_frame_proof_and_abstains",
+      "ERROR",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission",
+      "ERROR",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_resource_only_link_and_quality_licensing",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_visible_endpoint_acts_do_not_replace_required_relation_proof",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m06_reorder_keeps_selection_source_and_plan",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_accepts_matching_owner_control",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_equal_candidates_are_bound_before_semantic_coalescing",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_rejects_equal_cross_owner_evidence_and_missing_owner",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_rejects_stale_owner",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_accepts_same_clause_control",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_partial_evidence_stays_inside_its_clause",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_rejects_cross_clause_sources",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_t10_decoy_is_not_offered_as_owner",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_t10_opt_in_plan_uses_actual_turn_and_retains_diagnostic_wire",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_t10_preserves_owned_pq_and_frozen_basis",
+      "FAIL",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_t10_qualified_role_binds_a_different_licensed_sense",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_valid_sparse_lattice_keeps_unknown_runs_and_boundaries",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_duplicate_registration_for_the_same_record_remains_ineligible",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_fgi_p01_foreign_registration_cannot_veto_valid_projection",
+      "PASS",
+      ""
+    ],
+    [
+      "method",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations",
+      "PASS",
+      ""
+    ],
+    [
+      "skip_record",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s01_legacy_json_to_typed_frame",
+      "SKIP",
+      "S1 typed diagnostic reader and binding are absent on verified R35"
+    ],
+    [
+      "skip_record",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_typed_assessment_preserves_scope_and_optional_nulls",
+      "SKIP",
+      "S1 typed diagnostic reader and binding are absent on verified R35"
+    ],
+    [
+      "skip_record",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s03_invalid_schema_scope_and_evidence_ownership_are_rejected",
+      "SKIP",
+      "S1 typed diagnostic reader and binding are absent on verified R35"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_issued_quantity_does_not_accept_foreign_project_evidence (id='N4', evidence='copied')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_issued_quantity_does_not_accept_foreign_project_evidence (id='N4', evidence='foreign_snapshot')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_issued_quantity_does_not_accept_foreign_project_evidence (id='N4', evidence='missing')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_issued_quantity_does_not_accept_foreign_project_evidence (id='N4', evidence='wrong_amount')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_preserved_lexical_and_wordnet_routes_and_negative_controls (text='เขามีซซซสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_preserved_lexical_and_wordnet_routes_and_negative_controls (text='เขามีแมวสามตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_preserved_lexical_and_wordnet_routes_and_negative_controls (text='เขาได้จักรยานมาสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_preserved_lexical_and_wordnet_routes_and_negative_controls (text='เขาได้รถยนต์มาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_preserved_lexical_and_wordnet_routes_and_negative_controls (text='เขาได้ลามาสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_preserved_lexical_and_wordnet_routes_and_negative_controls (text='เขาได้หนังสือมาสองเล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_preserved_lexical_and_wordnet_routes_and_negative_controls (text='เขาได้โทรศัพท์มาสองเครื่อง')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_classifier_and_wordnet_theme_coexist_in_both_clause_orders (id='T5', order=('เขามีจักรยานสามคัน', 'เขาได้ช้างมาสองตัว'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_classifier_and_wordnet_theme_coexist_in_both_clause_orders (id='T5', order=('เขาได้ช้างมาสองตัว', 'เขามีจักรยานสามคัน'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_paths_license_counted_possession_and_acquisition (id='G1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_paths_license_counted_possession_and_acquisition (id='G2')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_paths_license_counted_possession_and_acquisition (id='T1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_paths_license_counted_possession_and_acquisition (id='T2')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_paths_license_counted_possession_and_acquisition (id='T4')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_quantity_and_classification_have_independent_grants (id='G3', order=('นี่ไม่ใช่จักรยาน', 'เขาได้จักรยานมาสองคัน'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_project_quantity_and_classification_have_independent_grants (id='G3', order=('เขาได้จักรยานมาสองคัน', 'นี่ไม่ใช่จักรยาน'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_unlicensed_relations_and_duplicate_edges_do_not_add_compatibility (id='N3', relation='INSTANCE_OF')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_concept_classifier.ConceptClassifierTests.test_unlicensed_relations_and_duplicate_edges_do_not_add_compatibility (id='N3', relation='RELATED')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_classification_and_legacy_role_contrast (text='คุณไม่ใช่ครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_classification_and_legacy_role_contrast (text='เขาไม่เป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_classification_and_legacy_role_contrast (text='เขาไม่ใช่ครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_classification_and_legacy_role_contrast (text='เขาไม่ใช่หมอ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_classification_and_legacy_role_contrast (text='เขาไม่ได้เป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_contrast_shares_only_an_omitted_actor (explicit='')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_contrast_shares_only_an_omitted_actor (explicit='ผม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_independent_classification_preserves_unresolved_fragment_in_both_orders (order=('ผมอ่านปุ้มมา', 'เขาไม่ใช่ครู'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_independent_classification_preserves_unresolved_fragment_in_both_orders (order=('เขาไม่ใช่ครู', 'ผมอ่านปุ้มมา'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_nested_or_unlicensed_readings_do_not_assert_a_class (text='นี่ไม่ใช่รถยนต์')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_nested_or_unlicensed_readings_do_not_assert_a_class (text='ผมพูดว่า\"เขาไม่ใช่ครู\"')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_nested_or_unlicensed_readings_do_not_assert_a_class (text='ผมไม่ได้บอกว่าเขาไม่ใช่ครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_nested_or_unlicensed_readings_do_not_assert_a_class (text='เขาไม่ใช่')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_nested_or_unlicensed_readings_do_not_assert_a_class (text='เขาไม่ใช่แค่ครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_nested_or_unlicensed_readings_do_not_assert_a_class (text='ไม่ใช่ครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_nested_or_unlicensed_readings_do_not_assert_a_class (text='ไม่ใช่ว่าเขาไม่เก่ง')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_polar_responses_do_not_supply_a_missing_proposition (text='ใช่ครับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_polar_responses_do_not_supply_a_missing_proposition (text='ใช่ค่ะ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_polar_responses_do_not_supply_a_missing_proposition (text='ไม่ใช่')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_polar_responses_do_not_supply_a_missing_proposition (text='ไม่ใช่ครับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_questions_identification_and_cross_nominal_transfer (text='คุณใช่ครูไหม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_questions_identification_and_cross_nominal_transfer (text='คุณไม่ใช่ผม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_questions_identification_and_cross_nominal_transfer (text='ฉันไม่ใช่นักเรียน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_questions_identification_and_cross_nominal_transfer (text='นั่นใช่สมุดไหม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_questions_identification_and_cross_nominal_transfer (text='นี่ไม่ใช่หนังสือ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_resource_only_transfer_after_grammar_is_fixed (overlay_first=False, enabled=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_resource_only_transfer_after_grammar_is_fixed (overlay_first=False, enabled=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_resource_only_transfer_after_grammar_is_fixed (overlay_first=True, enabled=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_copula.CopulaTests.test_resource_only_transfer_after_grammar_is_fixed (overlay_first=True, enabled=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_mixed_capture_keeps_valid_projection_in_both_candidate_orders (foreign_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphDetachedSelectionTests.test_mixed_capture_keeps_valid_projection_in_both_candidate_orders (foreign_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders (source_is_foundation=False, foreign_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders (source_is_foundation=False, foreign_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders (source_is_foundation=True, foreign_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_mixed_owner_witness_preserves_both_snapshots_in_both_offer_orders (source_is_foundation=True, foreign_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_repeated_same_owner_issuance_is_idempotent (repeat=1)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_authority_detached_selection.GraphIssuerAuthorityTests.test_repeated_same_owner_issuance_is_idempotent (repeat=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_different_snapshot_proof_is_rejected_in_a_b_and_b_a (source_is_foundation=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_different_snapshot_proof_is_rejected_in_a_b_and_b_a (source_is_foundation=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_foreign_synset_cannot_change_a_complete_ambiguity_or_publish_alone (valid_alternatives_present=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_foreign_synset_cannot_change_a_complete_ambiguity_or_publish_alone (valid_alternatives_present=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_same_value_foreign_analysis_proof_is_rejected_in_both_offer_orders (foreign_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_graph_proof_ownership.GraphProofOwnershipTests.test_same_value_foreign_analysis_proof_is_rejected_in_both_offer_orders (foreign_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_ambiguous_peer_gets_no_grant_in_either_order (order=('นี่ไม่ใช่สมุด', 'เขาได้ลามาสองตัว'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_ambiguous_peer_gets_no_grant_in_either_order (order=('เขาได้ลามาสองตัว', 'นี่ไม่ใช่สมุด'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_ambiguous_peer_gets_no_grant_in_either_order (order=('เขาได้ลามาสองตัว', 'เขาไม่ดี'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_ambiguous_peer_gets_no_grant_in_either_order (order=('เขาไม่ดี', 'เขาได้ลามาสองตัว'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_foreign_frame_or_missing_boundary_cannot_be_published (relations=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_foreign_frame_or_missing_boundary_cannot_be_published (relations=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_partial_limit_and_unlicensed_connection_keep_existing_behavior (text='ผมไปร้านกาแฟมา. เขาไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_partial_limit_and_unlicensed_connection_keep_existing_behavior (text='เขาไม่ดี เพราะผมเป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_partial_limit_and_unlicensed_connection_keep_existing_behavior (text='เขาไม่ดี และผมเป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_partial_limit_and_unlicensed_connection_keep_existing_behavior (text='เขาไม่ดี. ซซซ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_partial_limit_and_unlicensed_connection_keep_existing_behavior (text='เขาไม่ดี. ผมไปร้านกาแฟมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_partial_limit_and_unlicensed_connection_keep_existing_behavior (text='เขาไม่ดี. เขาได้รถยนต์มาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_supported_pairs_publish_each_exact_frame_in_source_order (order=(('ผมเป็นครู', 'คุณเป็นครู'), ('เขาไม่ดี', '«ไม่ดี»')))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_supported_pairs_publish_each_exact_frame_in_source_order (order=(('เขาได้รถยนต์มาสองคัน', 'ได้รับรถยนต์ 2 คัน'), ('เขาไม่ดี', '«ไม่ดี»')))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_supported_pairs_publish_each_exact_frame_in_source_order (order=(('เขาไม่ดี', '«ไม่ดี»'), ('ผมเป็นครู', 'คุณเป็นครู')))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_acknowledgment.IndependentAcknowledgmentTests.test_supported_pairs_publish_each_exact_frame_in_source_order (order=(('เขาไม่ดี', '«ไม่ดี»'), ('เขาได้รถยนต์มาสองคัน', 'ได้รับรถยนต์ 2 คัน')))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_gba_01_native_graph_backed_assessment (order='A/B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_gba_01_native_graph_backed_assessment (order='B/A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='actor', case='omitted')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='actor', case='present')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='amount', case='omitted')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='amount', case='present')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='object', case='omitted')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='object', case='present')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='relation', case='omitted')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='relation', case='present')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='time', case='omitted')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_grd_01_asserted_fields_grounded_in_frames (field='time', case='present')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer (order='A/B', projection='A+B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer (order='A/B', projection='A-only')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer (order='A/B', projection='B-only')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer (order='A/B', projection='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer (order='B/A', projection='A+B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer (order='B/A', projection='A-only')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer (order='B/A', projection='B-only')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_iso_01_keep_valid_candidate_when_projection_contains_rejected_peer (order='B/A', projection='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_pub_01_confirmation_frame_authorization (check='exact-realizer-frame')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_pub_01_confirmation_frame_authorization (check='meaning')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_pub_02_purpose_frame_authorization (check='exact-realizer-frame')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_pub_02_purpose_frame_authorization (check='meaning')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_01_local_evidence_cannot_license_opposite_phase (handoff='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_01_local_evidence_cannot_license_opposite_phase (handoff='grammar-seam')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_01_local_evidence_cannot_license_opposite_phase (handoff='planner')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_01_local_evidence_cannot_license_opposite_phase (handoff='public-intake')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_01_local_evidence_cannot_license_opposite_phase (handoff='public-publication')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_01_local_evidence_cannot_license_opposite_phase (handoff='registration')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_02_native_phase_controls (phase='START')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_aud_sem_02_native_phase_controls (phase='STOP')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาได้รถยนต์มาสองคัน', 'เขาไม่ดี'), field='object', order='invalid-first', boundary='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาได้รถยนต์มาสองคัน', 'เขาไม่ดี'), field='object', order='invalid-first', boundary='public')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาได้รถยนต์มาสองคัน', 'เขาไม่ดี'), field='object', order='valid-first', boundary='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาได้รถยนต์มาสองคัน', 'เขาไม่ดี'), field='object', order='valid-first', boundary='public')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาได้รถยนต์มาสองคัน', 'เขาไม่ดี'), field='quantity', order='invalid-first', boundary='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาได้รถยนต์มาสองคัน', 'เขาไม่ดี'), field='quantity', order='invalid-first', boundary='public')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาได้รถยนต์มาสองคัน', 'เขาไม่ดี'), field='quantity', order='valid-first', boundary='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาได้รถยนต์มาสองคัน', 'เขาไม่ดี'), field='quantity', order='valid-first', boundary='public')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาไม่ดี', 'เขาได้รถยนต์มาสองคัน'), field='object', order='invalid-first', boundary='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาไม่ดี', 'เขาได้รถยนต์มาสองคัน'), field='object', order='invalid-first', boundary='public')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาไม่ดี', 'เขาได้รถยนต์มาสองคัน'), field='object', order='valid-first', boundary='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาไม่ดี', 'เขาได้รถยนต์มาสองคัน'), field='object', order='valid-first', boundary='public')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาไม่ดี', 'เขาได้รถยนต์มาสองคัน'), field='quantity', order='invalid-first', boundary='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาไม่ดี', 'เขาได้รถยนต์มาสองคัน'), field='quantity', order='invalid-first', boundary='public')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาไม่ดี', 'เขาได้รถยนต์มาสองคัน'), field='quantity', order='valid-first', boundary='capture')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_independent_findings.IndependentFindingsTests.test_gsc_01_graph_semantics_preserve_valid_peer (clauses=('เขาไม่ดี', 'เขาได้รถยนต์มาสองคัน'), field='quantity', order='valid-first', boundary='public')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders (noun='รถยนต์', overlay_first=False, enabled=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders (noun='รถยนต์', overlay_first=False, enabled=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders (noun='รถยนต์', overlay_first=True, enabled=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders (noun='รถยนต์', overlay_first=True, enabled=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders (noun='แมว', overlay_first=False, enabled=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders (noun='แมว', overlay_first=False, enabled=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders (noun='แมว', overlay_first=True, enabled=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_classification_and_counted_theme_keep_semantics_in_both_snapshot_orders (noun='แมว', overlay_first=True, enabled=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_independent_clauses_keep_classification_and_acquisition_in_both_orders (order=('นี่ไม่ใช่รถยนต์', 'เขาได้รถยนต์มาสองคัน'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_independent_clauses_keep_classification_and_acquisition_in_both_orders (order=('เขาได้รถยนต์มาสองคัน', 'นี่ไม่ใช่รถยนต์'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='นี่ไม่ใช่หนังสือ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='นี่ไม่ใช่โทรศัพท์')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='รถยนต์เป็นสิ่งที่เขาได้รับมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='เขามีแมวสามคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='เขาได้รถยนต์')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='เขาได้รถยนต์มา แต่สิ่งนี้ไม่ใช่รถยนต์')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='เขาได้รถยนต์มาสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='เขาได้หนังสือมาสองเล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='เขาได้โทรศัพท์มาสองเครื่อง')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='ใช่ครับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_lexical_controls_and_unlicensed_constructions (text='ไม่ใช่ครับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_noun_only_ablation_and_unrelated_graph_theme (overlay=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_noun_only_ablation_and_unrelated_graph_theme (overlay=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_noun_only_ablation_and_unrelated_graph_theme (text='เขามีแมวสามตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_noun_roles.NounRoleTests.test_noun_only_ablation_and_unrelated_graph_theme (text='เขาได้รถยนต์มาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_d1_diagnostic_projection_neither_grants_nor_removes_authority (records=0)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_d1_diagnostic_projection_neither_grants_nor_removes_authority (records=3)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_p0_existing_counted_constructions_keep_their_grants (text='เขาทำขนมสองชิ้น')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_p0_existing_counted_constructions_keep_their_grants (text='เขามีสมุดของเขา ๒ เล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_p0_existing_counted_constructions_keep_their_grants (text='เขาได้ช้างมาสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_p0_existing_counted_constructions_keep_their_grants (text='เขาได้น้ำขิงมาสองขวด')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q1_missing_nominal_structure_has_no_quantity_grant (quantity=(2, 'ขวด'), phrase_kept=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q1_missing_nominal_structure_has_no_quantity_grant (quantity=(2, 'ขวด'), phrase_kept=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q1_missing_nominal_structure_has_no_quantity_grant (quantity=(9, 'ขวด'), phrase_kept=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q1_missing_nominal_structure_has_no_quantity_grant (quantity=(9, 'ขวด'), phrase_kept=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขามีสมุดสองเล่ม', operand='cardinal')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขามีสมุดสองเล่ม', quantity=(2, 'คัน'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขามีสมุดสองเล่ม', quantity=(9, 'เล่ม'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขาได้ช้างมาสองตัว', operand='cardinal')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขาได้ช้างมาสองตัว', quantity=(2, 'คัน'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขาได้ช้างมาสองตัว', quantity=(9, 'ตัว'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขาได้น้ำขิงมาสองขวด', operand='cardinal')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขาได้น้ำขิงมาสองขวด', quantity=(2, 'คัน'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_quantity_integrity.QuantityIntegrityTests.test_q2_amount_classifier_and_cardinal_must_match_issued_operands (text='เขาได้น้ำขิงมาสองขวด', quantity=(9, 'ขวด'))",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณดื่มน้ำผลไม้ไหม', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณดื่มน้ำผลไม้ไหม', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณดื่มน้ำผลไม้ไหม', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณดื่มน้ำผลไม้ไหม', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณดื่มน้ำผลไม้ไหม', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณอยากไปสนามบินไหม', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณอยากไปสนามบินไหม', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณอยากไปสนามบินไหม', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณอยากไปสนามบินไหม', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='คุณอยากไปสนามบินไหม', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันมีจักรยาน', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันมีจักรยาน', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันมีจักรยาน', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันมีจักรยาน', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันมีจักรยาน', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันใช้โทรศัพท์', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันใช้โทรศัพท์', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันใช้โทรศัพท์', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันใช้โทรศัพท์', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันใช้โทรศัพท์', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากได้ก๋วยเตี๋ยว', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากได้ก๋วยเตี๋ยว', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากได้ก๋วยเตี๋ยว', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากได้ก๋วยเตี๋ยว', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากได้ก๋วยเตี๋ยว', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากไปพิพิธภัณฑ์', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากไปพิพิธภัณฑ์', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากไปพิพิธภัณฑ์', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากไปพิพิธภัณฑ์', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='ฉันไม่อยากไปพิพิธภัณฑ์', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่กินโยเกิร์ต', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่กินโยเกิร์ต', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่กินโยเกิร์ต', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่กินโยเกิร์ต', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่กินโยเกิร์ต', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่ดื่มชาเย็็นแล้ว', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่ดื่มชาเย็็นแล้ว', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่ดื่มชาเย็็นแล้ว', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่ดื่มชาเย็็นแล้ว', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พี่ดื่มชาเย็็นแล้ว', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พ่อดื่มน้้ำชาแล้ว', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พ่อดื่มน้้ำชาแล้ว', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พ่อดื่มน้้ำชาแล้ว', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พ่อดื่มน้้ำชาแล้ว', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='พ่อดื่มน้้ำชาแล้ว', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='หนูชื่อจักรยาน ๓', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='หนูชื่อจักรยาน ๓', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='หนูชื่อจักรยาน ๓', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='หนูชื่อจักรยาน ๓', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='หนูชื่อจักรยาน ๓', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขากินน้ำขิง', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขากินน้ำขิง', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขากินน้ำขิง', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขากินน้ำขิง', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขากินน้ำขิง', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาขึ้นรถราง', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาขึ้นรถราง', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาขึ้นรถราง', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาขึ้นรถราง', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาขึ้นรถราง', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาดื่มน้ำขิง', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาดื่มน้ำขิง', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาดื่มน้ำขิง', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาดื่มน้ำขิง', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาดื่มน้ำขิง', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขามีตาไหม', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขามีตาไหม', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขามีตาไหม', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขามีตาไหม', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขามีตาไหม', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาล้างขัน', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาล้างขัน', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาล้างขัน', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาล้างขัน', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='เขาล้างขัน', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='โทรศัพท์', profile='A')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='โทรศัพท์', profile='B')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='โทรศัพท์', profile='C')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='โทรศัพท์', profile='D')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r15.R15Tests.test_profiles_against_frozen_oracle (text='โทรศัพท์', profile='E')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r22.RetryTests.test_exact_known_attachment_across_families (text='ฉันหยุดวิ่งสองชั่วโมง')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r22.RetryTests.test_exact_known_attachment_across_families (text='ฉันเริ่มทำงานเร็ว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r22.RetryTests.test_exact_known_attachment_across_families (text='ฉันเริ่มอ่านช้า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_classified_quantities_and_authorization (text='ฉันมีสมุด 2 เล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_classified_quantities_and_authorization (text='ผมมีขนม5ชิ้น')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_classified_quantities_and_authorization (text='ผมได้ขนมมา5ชิ้น')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_classified_quantities_and_authorization (text='เขามีหนังสือ ๐ เล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_orphan_mark_and_anchored_particle (text='กินไีรดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_orphan_mark_and_anchored_particle (text='ทำไีรได้')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_orphan_mark_and_anchored_particle (text='วันนี้เหนื่ยครั')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_orphan_mark_and_anchored_particle (text='เพราะผมขี้เกรียจครั')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_question_range_and_incomplete_requests (text='คุณอ่านอะไรได้บ้าง')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_question_range_and_incomplete_requests (text='ทำอะไรให้ผมหน่อย')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_question_range_and_incomplete_requests (text='ทำอะไรได้บ้าง')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r23.SemanticCompositionR23.test_question_range_and_incomplete_requests (text='อ่านอะไรให้เขาหน่อย')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_boundary_recomposition_across_families (text='ฉันไปตลาดมาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_boundary_recomposition_across_families (text='ผมได้ขนมมา5ชิ้นดีใจมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_boundary_recomposition_across_families (text='วันนี้ผมไปทำงานมาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_boundary_recomposition_across_families (text='เขาไปอ่านหนังสือมาสนุก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_motion_destination_and_origin (text='ฉันไปตลาดมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_motion_destination_and_origin (text='เขาไปห้องสมุดมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_motion_destination_and_origin (text='เมื่อวานผมมาจากสถานีแล้ว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_resource_only_place_and_activity_transfer (text='ฉันไปศาลาอ่านหนังสือมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_resource_only_place_and_activity_transfer (text='ผมไปศาลาอ่านหนังสือมาสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_resource_only_place_and_activity_transfer (text='เขาไปร่ำเรียนมาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r24.CompositionR24Tests.test_resource_only_place_and_activity_transfer (text='เขาไปศาลาอ่านหนังสือเพื่อร่ำเรียน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_mixed_motion_preserves_components_and_scope (text='ฉันมาจากร้านหนังสือแล้วดีใจมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_mixed_motion_preserves_components_and_scope (text='ผมไปร้านกาแฟมาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_mixed_verbal_theme_does_not_assert_an_object (text='ผมอ่านคู่มือกาแฟมาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_mixed_verbal_theme_does_not_assert_an_object (text='เขากินข้าวหน้าปลาแล้วสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_place_and_activity_reuse_one_headed_phrase (text='ฉันไปบ้านเก่ามาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_place_and_activity_reuse_one_headed_phrase (text='ผมอ่านหนังสือเก่าของเขา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_quantified_phrase_can_have_a_modifier_and_owner (text='ฉันมีสมุดใหม่ 2 เล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_quantified_phrase_can_have_a_modifier_and_owner (text='ผมได้แก้วเก่ามา๓ใบ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_quantified_phrase_can_have_a_modifier_and_owner (text='เขาอ่านหนังสือใหม่ของผม 2 เล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_resource_only_full_and_component_transfer (text='ฉันไปศาลาพักมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_resource_only_full_and_component_transfer (text='ผมมีชามไม้ใหม่ 2 ชิ้น')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_resource_only_full_and_component_transfer (text='เขาไปศาลาพักใหม่มาสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r25.PhraseR25Tests.test_resource_only_full_and_component_transfer (text='เขาไปศาลาพักใหม่เพื่ออ่านหนังสือ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_headless_modifier_preserves_role_without_place_class (text='ผมไปโรงเรียนอนุบาลใหม่มาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_headless_modifier_preserves_role_without_place_class (text='เขาไปร้านน้ำชาเก่ามาสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_nested_possessor_in_three_constructions (text='ฉันมีสมุดใหม่ของพี่ของเพื่อนของเขา 2 เล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_nested_possessor_in_three_constructions (text='ฉันไปบ้านเก่าของแม่ของผมมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_nested_possessor_in_three_constructions (text='ผมอ่านหนังสือของพี่ของเขา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_resource_only_recursive_transfer (text='ฉันไปศาลาชุมชนเก่าของพี่ของเขามาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_resource_only_recursive_transfer (text='ผมมีตุ๊กตาผ้าใหม่ของเพื่อนของแม่ของผม 2 ชิ้น')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r26.RecursiveR26Tests.test_resource_only_recursive_transfer (text='ผมไปศาลาชุมชนของพี่ของเขาเพื่ออ่านหนังสือ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_resource_only_classifier_transfer (text='ฉันมีจิ้งจอกหิมะ๒ตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_resource_only_classifier_transfer (text='ผมได้จักรยานทดลองมา ๒คัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r28.FlexibilityR28Tests.test_resource_only_classifier_transfer (text='เขามีจักรยานทดลอง2 คัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_acquisition_uses_counted_graph_role_and_aspect_attachment (text='ผมได้รถยนต์สองคันมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_acquisition_uses_counted_graph_role_and_aspect_attachment (text='ผมได้แมวมาสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_acquisition_uses_counted_graph_role_and_aspect_attachment (text='เขาได้รถยนต์มา 2 คัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_acquisition_uses_counted_graph_role_and_aspect_attachment (text='เขาได้แมว 2 ตัวมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_number_prefix_does_not_remove_unresolved_nominal (surface='สองแคว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_number_prefix_does_not_remove_unresolved_nominal (surface='สามพราน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_number_prefix_does_not_remove_unresolved_nominal (surface='ห้าง')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_quantity_word_transfer_and_evidence (text='ฉันมีสมุดยี่สิบเอ็ดเล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_quantity_word_transfer_and_evidence (text='ผมมีขนมสองชิ้น')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_quantity_word_transfer_and_evidence (text='ผมมีสมุดศูนย์เล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_quantity_word_transfer_and_evidence (text='ผมมีแก้วเก้าสิบเก้าใบ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_quantity_word_transfer_and_evidence (text='เขาอ่านหนังสือไปสิบสองเล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_resource_only_transfer_through_quantity_and_realization (text='ฉันมีน้ำเบอร์รีทดลองสองขวด')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_resource_only_transfer_through_quantity_and_realization (text='ผมดื่มน้ำเบอร์รีทดลองไปสิบสองขวด')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r29.FoundationR29Tests.test_resource_only_transfer_through_quantity_and_realization (text='เขาได้รถลากทดลองสองคันมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_lexical_only_does_not_remove_preexisting_slot_proofs (text='เขาดื่มโกโก้')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_lexical_only_does_not_remove_preexisting_slot_proofs (text='เขามีแมว 2 ตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_lexical_only_does_not_remove_preexisting_slot_proofs (text='เขาได้รถยนต์มา 2 คัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_lexical_only_does_not_remove_preexisting_slot_proofs (text='เขาได้แมวมาสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='ผมชื่อแมว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='ผมชื่อแมว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='เขากินกำไร')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='เขากินกำไร')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='เขาพูดว่า“เขาได้แมวมาสองตัว”')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='เขาพูดว่า“เขาได้แมวมาสองตัว”')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='เขาได้รถยนต์มา 2 ตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='เขาได้รถยนต์มา 2 ตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='เขาได้แมวมาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r30_graph.R30GraphIntegrityTests.test_scope_classifier_and_search_controls (text='เขาได้แมวมาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_closed_focus_and_scoped_affect_both_survive (text='คุณทำอะไรได้. ผมไปร้านกาแฟมาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_closed_focus_and_scoped_affect_both_survive (text='ฉันมีสมุดใหม่ของพี่สองเล่ม. ผมไปร้อยเอ็ดมาสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_closed_focus_and_scoped_affect_both_survive (text='ฉันไปห้างมาสนุกมาก. เมื่อเช้าเขาไม่กังวลมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_closed_focus_and_scoped_affect_both_survive (text='ผมไปร้อยเอ็ดมาสนุกมาก. ฉันมีสมุดใหม่ของพี่สองเล่ม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_closed_focus_and_scoped_affect_both_survive (text='ผมไปร้านกาแฟมาเหนื่อยมาก. คุณทำอะไรได้')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_closed_focus_and_scoped_affect_both_survive (text='เมื่อเช้าเขาไม่กังวลมาก. ฉันไปห้างมาสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_resource_only_crosses_composition_boundary (report='เขามีน้ำกระเจี๊ยบทดลองสองขวด')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_resource_only_crosses_composition_boundary (report='เมื่อวานเขาดื่มน้ำกระเจี๊ยบทดลองสองขวด')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_spacing_spelling_and_boundary_contrasts (text='ถ้าผมไปร้านกาแฟมาเหนื่อยมาก. คุณทำอะไรได้')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_spacing_spelling_and_boundary_contrasts (text='ผมไปร้านกาแฟมาเหนื่อยมาก คุณทำอะไรได้')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_spacing_spelling_and_boundary_contrasts (text='ผมไปร้านกาแฟมาเหนื่อยมาก แต่คุณทำอะไรได้')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_spacing_spelling_and_boundary_contrasts (text='เขาพูดว่า“ผมไปร้านกาแฟมาเหนื่อยมาก. คุณทำอะไรได้”')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_spacing_spelling_and_boundary_contrasts (text='เมื่อวานเขาคงเหนื่อยมาก.ผมไปห้างมาสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_spacing_spelling_and_boundary_contrasts (text='เมื่อวานเขาคงเหนื่อยมากกก. ผมไปห้างมาสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_two_fragments_remain_distinct (text='ผมไปร้อยเอ็ดมา. ฉันไปห้างมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r32.EvidenceR32Tests.test_two_fragments_remain_distinct (text='ผมไปร้านกาแฟมา. เขาอ่านคู่มือกาแฟมา')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f10_scope_predicate_clause_classifier_and_budget (scope='HYPOTHETICAL')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f10_scope_predicate_clause_classifier_and_budget (scope='QUOTED')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f10_scope_predicate_clause_classifier_and_budget (text='ฉันไปห้างมาสนุกมาก. เขามีลามาสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f10_scope_predicate_clause_classifier_and_budget (text='เขาได้ลามา. ผมมีแมวสองตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='ฉันไปห้างมาสนุกมาก, เขาได้รถยนต์มาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='ฉันไปห้างมาสนุกมาก. เขาดื่มน้ำอัดลม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='ฉันไปห้างมาสนุกมาก. เขาได้รถยนต์มา2คัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='ฉันไปห้างมาสนุกมาก. เขาได้รถยนต์มาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='ฉันไปห้างมาสนุกมาก.เขาได้รถยนต์มาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='ฉันไปห้างมาสนุกมากแต่เขาได้รถยนต์มาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='เขาได้รถยนต์ซอกแซกมาสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='เขาได้รถยนต์มาซอกแซกสองคัน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f1_f4_f6_and_f10_independent_and_dependent_unknowns (text='เขาได้รถยนต์มาสองคัน. ฉันไปห้างมาสนุกมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f2_f5_two_proofs_and_event_time_survive (text='ผมไปร้านกาแฟมาเหนื่อยมาก. เมื่อวานเขาได้แมวมาสองพันตัว')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f2_f5_two_proofs_and_event_time_survive (text='เขาได้แมวมาสองพันตัว. ผมไปร้านกาแฟมาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_f2_f5_two_proofs_and_event_time_survive (text='เมื่อวานเขาได้แมวมาสองพันตัว. ผมไปร้านกาแฟมาเหนื่อยมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_publication_keeps_accepted_plan_and_memory_boundaries (text='ฉันไปห้างมาสนุกมาก. เขาได้รถยนต์มาสองคัน', failure='flush')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_publication_keeps_accepted_plan_and_memory_boundaries (text='ฉันไปห้างมาสนุกมาก. เขาได้รถยนต์มาสองคัน', failure='short')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_publication_keeps_accepted_plan_and_memory_boundaries (text='ฉันไปห้างมาสนุกมาก. เขาได้รถยนต์มาสองคัน', failure=None)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_publication_keeps_accepted_plan_and_memory_boundaries (text='ฉันไปห้างมาสนุกมาก. เขาได้ลามาสองตัว', failure='flush')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_publication_keeps_accepted_plan_and_memory_boundaries (text='ฉันไปห้างมาสนุกมาก. เขาได้ลามาสองตัว', failure='short')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35PilotTests.test_publication_keeps_accepted_plan_and_memory_boundaries (text='ฉันไปห้างมาสนุกมาก. เขาได้ลามาสองตัว', failure=None)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'actor': 'SPEAKER'}, graph_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'actor': 'SPEAKER'}, graph_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'aspect': 'PRIOR'}, graph_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'aspect': 'PRIOR'}, graph_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'modality': 'POSSIBLE'}, graph_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'modality': 'POSSIBLE'}, graph_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'polarity': 'NEGATIVE', 'negates': 'PREDICATE'}, graph_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'polarity': 'NEGATIVE', 'negates': 'PREDICATE'}, graph_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'quantity': (3, 'ตัว')}, graph_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'quantity': (3, 'ตัว')}, graph_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'time': 'PAST'}, graph_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3b_typed_conflict_and_f3e_incomplete_search (updates={'time': 'PAST'}, graph_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='candidate path')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='clause')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='dependency')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='head')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='hypothetical')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='predicate')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='quoted')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='role')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='source')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='taxonomy')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r35.R35ProofArbitrationTests.test_f3c_and_f3d_proof_ownership_and_validity (name='unknown head')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_real_f9_candidates_reach_existing_proof_arbitration_in_both_orders (id='A01', control='R35 F9', reversed=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_real_f9_candidates_reach_existing_proof_arbitration_in_both_orders (id='A01', control='R35 F9', reversed=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_s1_conflicts_survive_both_candidate_orders (id='A01', role=False, comparison='owner set')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_s1_conflicts_survive_both_candidate_orders (id='A01', role=False, reverse=False)",
+      "FAIL",
+      "AssertionError: 0 != 2 : two Frame-bearing readings must pass Runtime admission"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_s1_conflicts_survive_both_candidate_orders (id='A01', role=False, reverse=True)",
+      "FAIL",
+      "AssertionError: 0 != 2 : two Frame-bearing readings must pass Runtime admission"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_s1_conflicts_survive_both_candidate_orders (id='A01', role=True, comparison='owner set')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_s1_conflicts_survive_both_candidate_orders (id='A01', role=True, reverse=False)",
+      "FAIL",
+      "AssertionError: 0 != 2 : two Frame-bearing readings must pass Runtime admission"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_s1_conflicts_survive_both_candidate_orders (id='A01', role=True, reverse=True)",
+      "FAIL",
+      "AssertionError: 0 != 2 : two Frame-bearing readings must pass Runtime admission"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_same_span_graph_proof_cannot_move_between_real_owners (id='A01', borrowed='pwn:3.0:02121620-n')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a01_same_span_graph_proof_cannot_move_between_real_owners (id='A01', borrowed='pwn:3.0:02121808-n')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a02_required_path_limit_does_not_publish_a_supported_frame (id='A02', role=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_a02_required_path_limit_does_not_publish_a_supported_frame (id='A02', role=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='คุณดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='คุณไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='ผมดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='ผมเป็นครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='ผมเป็นครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='ผมไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='ผมไม่เป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='หนังสือไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='เขาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p01_realization_uses_frames_instead_of_surface_text (id='P01', text='เขาไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_ambiguous_plan_keeps_publication_and_memory_boundaries (id='P02', case='A01', sink='complete')",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'COMPLETE', ()) : owned S1 alternatives must reach Arbitration"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_ambiguous_plan_keeps_publication_and_memory_boundaries (id='P02', case='A01', sink='flush_error')",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'COMPLETE', ()) : owned S1 alternatives must reach Arbitration"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_ambiguous_plan_keeps_publication_and_memory_boundaries (id='P02', case='A01', sink='short')",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'COMPLETE', ()) : owned S1 alternatives must reach Arbitration"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_publication_outcomes_and_memory_permission (id='P02', text='ผมเป็นครูไม่ดี', sink='complete')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_publication_outcomes_and_memory_permission (id='P02', text='ผมเป็นครูไม่ดี', sink='flush_error')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_publication_outcomes_and_memory_permission (id='P02', text='ผมเป็นครูไม่ดี', sink='short')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_publication_outcomes_and_memory_permission (id='P02', text='ผมไม่ดี', sink='complete')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_publication_outcomes_and_memory_permission (id='P02', text='ผมไม่ดี', sink='flush_error')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ArbitrationAndPublication.test_p02_publication_outcomes_and_memory_permission (id='P02', text='ผมไม่ดี', sink='short')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ดีปะ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ผม เป็นครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ผมดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ผมดีจ้า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ผมดีอะ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ผมว่าเขาไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ผมเปนครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ผมเปนครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ผมเป็นครูไม่')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='เขาพูดว่า \"ผมดี\"')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='เขาไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploration_keeps_evidence_and_memory_safety (text='ไม่ดีเลย')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ดีปะ', scope='OUTSIDE_S1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ผม เป็นครูไม่ดี', scope='S1_CONSTRUCTION')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ผมดี', scope='S1_CONSTRUCTION')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ผมดีจ้า', scope='S1_CONSTRUCTION')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ผมดีอะ', scope='S1_CONSTRUCTION')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ผมว่าเขาไม่ดี', scope='OUTSIDE_S1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ผมเปนครู', scope='OUTSIDE_S1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ผมเปนครูไม่ดี', scope='OUTSIDE_S1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ผมเป็นครูไม่', scope='OUTSIDE_S1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='เขาพูดว่า \"ผมดี\"', scope='OUTSIDE_S1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='เขาไม่ดี', scope='S1_CONSTRUCTION')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_exploratory_layers_and_scope_boundary (text='ไม่ดีเลย', scope='OUTSIDE_S1')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_spelling_and_reporter_contrasts_do_not_add_unsupported_claims (text='ผมว่าเขาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.ExploratoryThaiInputs.test_spelling_and_reporter_contrasts_do_not_add_unsupported_claims (text='เขาพูดว่า \"ผมดี\"')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_controlled_meaning_changes (first='ผมดี', second='หนังสือดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_controlled_meaning_changes (first='ผมดี', second='เขาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_controlled_meaning_changes (first='ผมเป็นครูดี', second='ผมเป็นครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_controlled_meaning_changes (first='ผมเป็นครูไม่ดี', second='ผมไม่เป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_controlled_meaning_changes (first='ผมไม่ดี', second='ผมเป็นครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G01', text='หนังสือดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G02', text='หนังสือไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G03', text='ผมดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G03', text='ผมไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G04', text='คุณดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G04', text='คุณไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G05', text='เขาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G05', text='เขาไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G06', text='ผมเป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G06', text='ผมเป็นนักเรียน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G07', text='ผมเป็นครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G08', text='ผมเป็นครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G08', text='ผมไม่เป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G09', text='ขนมดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G09', text='ฉันดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='G09', text='ผมเป็นนักศึกษาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='T01', text='ผม ไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='T01', text='ผมเป็น ครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='T01', text='หนังสือ  ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='T02', text='คุณไม่ดีนะ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='T02', text='ผมดีครับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='T02', text='ผมดีคับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='T02', text='หนังสือดีจ้า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_edges_and_raw_nfc_spans (id='T02', text='หนังสือไม่ดีจ้า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G01', text='หนังสือดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G02', text='หนังสือไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G03', text='ผมดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G03', text='ผมไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G04', text='คุณดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G04', text='คุณไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G05', text='เขาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G05', text='เขาไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G06', text='ผมเป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G06', text='ผมเป็นนักเรียน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G07', text='ผมเป็นครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G08', text='ผมเป็นครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G08', text='ผมไม่เป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G09', text='ขนมดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G09', text='ฉันดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='G09', text='ผมเป็นนักศึกษาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='T01', text='ผม ไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='T01', text='ผมเป็น ครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='T01', text='หนังสือ  ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='T02', text='คุณไม่ดีนะ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='T02', text='ผมดีครับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='T02', text='ผมดีคับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='T02', text='หนังสือดีจ้า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_licensed_paths_compose_typed_frames (id='T02', text='หนังสือไม่ดีจ้า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G01', text='หนังสือดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G02', text='หนังสือไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G03', text='ผมดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G03', text='ผมไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G04', text='คุณดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G04', text='คุณไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G05', text='เขาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G05', text='เขาไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G06', text='ผมเป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G06', text='ผมเป็นนักเรียน')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G07', text='ผมเป็นครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G08', text='ผมเป็นครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G08', text='ผมไม่เป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G09', text='ขนมดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G09', text='ฉันดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='G09', text='ผมเป็นนักศึกษาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='T01', text='ผม ไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='T01', text='ผมเป็น ครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='T01', text='หนังสือ  ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='T02', text='คุณไม่ดีนะ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='T02', text='ผมดีครับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='T02', text='ผมดีคับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='T02', text='หนังสือดีจ้า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_selected_plan_and_safe_publication (id='T02', text='หนังสือไม่ดีจ้า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_spacing_preserves_semantics_and_moves_evidence (id='T01', compact='ผมดี', spaced='ผม ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_spacing_preserves_semantics_and_moves_evidence (id='T01', compact='ผมเป็นครูดี', spaced='ผมเป็น ครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_spacing_preserves_semantics_and_moves_evidence (id='T01', compact='ผมไม่ดี', spaced='ผม ไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.GrammarMatrix.test_spacing_preserves_semantics_and_moves_evidence (id='T01', compact='หนังสือดี', spaced='หนังสือ  ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_legacy_questions_keep_questioned_frames (id='B01', text='คุณเขียนจดหมายเป็นไหม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_legacy_questions_keep_questioned_frames (id='B01', text='คุณเป็นใคร')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_legacy_questions_keep_questioned_frames (id='B01', text='หนังสือดีไหม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_legacy_scoped_positive_controls (id='B03', text='ถ้าหนังสือดี ผมจะดีใจมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_legacy_scoped_positive_controls (id='B03', text='เขาพูดว่า“หนังสือดี”')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_observed_homographs_retain_licensing (id='L01', text='คับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_observed_homographs_retain_licensing (id='L01', text='ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_observed_homographs_retain_licensing (id='L01', text='เป็น')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B02', text='ผมดี?')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B02', text='ผมดีไหม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B02', text='ผมเป็นครูดีไหม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B02', text='หนังสือไม่ดีไหม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B04', text='ถ้าหนังสือไม่ดี ผมจะดีใจมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B04', text='เขาพูดว่า“ผมไม่ดี”')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B05', text='ผมว่า')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B05', text='ผมว่าเขาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B05', text='ผมไปตลาด. เขาดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='B05', text='เขาพูดว่า“ผมดี”')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='L02', text='ผมสูง')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='L02', text='ผมเป็นคนดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='L02', text='ผมเป็นซอกแซก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='L02', text='หนังสือคับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='L03', text='หนังสือดั')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='T03', text='ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='T03', text='ผม')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='T03', text='ผมเป็น')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='T03', text='ไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.LicensingAndScopeControls.test_unlicensed_incomplete_and_scoped_inputs_do_not_become_assertions (id='T03', text='ไม่ดีครับ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s01_legacy_json_projection (id='S01', text=' หนังสือดี ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s01_legacy_json_projection (id='S01', text='ถ้าหนังสือดี ผมจะดีใจมาก')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s01_legacy_json_projection (id='S01', text='ผมเป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s01_legacy_json_projection (id='S01', text='เขาพูดว่า“หนังสือดี”')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_wire_preserves_assessment_and_its_selected_owner (id='S02', text='ผม ไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_wire_preserves_assessment_and_its_selected_owner (id='S02', text='ผมเป็น ครูดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_wire_preserves_assessment_and_its_selected_owner (id='S02', text='ผมเป็นครูไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_wire_preserves_assessment_and_its_selected_owner (id='S02', text='ผมไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_wire_preserves_assessment_and_its_selected_owner (id='S02', text='ผมไม่เป็นครู')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_wire_preserves_assessment_and_its_selected_owner (id='S02', text='หนังสือ  ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s1.SerializationMatrix.test_s02_wire_preserves_assessment_and_its_selected_owner (id='S02', text='หนังสือไม่ดี')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_candidate_with_foreign_or_incomplete_boundary_cannot_hide_valid_reading (fault='foreign cue', invalid_first=False)",
+      "FAIL",
+      "+ ('PARTIAL', 'ACKNOWLEDGE_SCOPED')"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_candidate_with_foreign_or_incomplete_boundary_cannot_hide_valid_reading (fault='foreign cue', invalid_first=True)",
+      "FAIL",
+      "+ ('PARTIAL', 'ACKNOWLEDGE_SCOPED')"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_candidate_with_foreign_or_incomplete_boundary_cannot_hide_valid_reading (fault='missing boundary', invalid_first=False)",
+      "FAIL",
+      "+ ('PARTIAL', 'ACKNOWLEDGE_SCOPED')"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_candidate_with_foreign_or_incomplete_boundary_cannot_hide_valid_reading (fault='missing boundary', invalid_first=True)",
+      "FAIL",
+      "+ ('PARTIAL', 'ACKNOWLEDGE_SCOPED')"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_cause_matches_grammar_clause_roles_and_uses_licensed_cue (negative_left=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_cause_matches_grammar_clause_roles_and_uses_licensed_cue (negative_left=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_connected_clauses_without_registered_relation_do_not_compete (missing_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_connected_clauses_without_registered_relation_do_not_compete (missing_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_equivalent_registered_owners_keep_own_evidence_and_distinct_claims_stay_ambiguous (reversed=False)",
+      "FAIL",
+      "+ ('PARTIAL', 'ACKNOWLEDGE_SCOPED')"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_equivalent_registered_owners_keep_own_evidence_and_distinct_claims_stay_ambiguous (reversed=False, distinct=True)",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'CLARIFY_PHRASE')"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_equivalent_registered_owners_keep_own_evidence_and_distinct_claims_stay_ambiguous (reversed=True)",
+      "FAIL",
+      "+ ('PARTIAL', 'ACKNOWLEDGE_SCOPED')"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_equivalent_registered_owners_keep_own_evidence_and_distinct_claims_stay_ambiguous (reversed=True, distinct=True)",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'CLARIFY_PHRASE')"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=('0',), candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=(-1,), candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=(0, 0), candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=(0,), candidate_count=0)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=(0.0,), candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=(2,), candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=(False,), candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=(True,), candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=None, candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_invalid_selected_indices_fail_closed_without_realization (indices=[0], candidate_count=2)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission (immutable=True, repeated=False)",
+      "ERROR",
+      "AttributeError: 'NoneType' object has no attribute 'owner'"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission (immutable=True, repeated=True)",
+      "ERROR",
+      "AttributeError: 'NoneType' object has no attribute 'owner'"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission (location='phrase.part.lexemes', operation='clear')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission (location='ref.evidence', operation='clear')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission (location='ref.evidence', operation='replace')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission (location='references', operation='clear')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission (location='references', operation='reorder')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_mutable_nested_evidence_is_rejected_on_first_and_repeated_admission (location='references', operation='replace')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_resource_only_link_and_quality_licensing (kind='LINK', grounded=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_resource_only_link_and_quality_licensing (kind='LINK', grounded=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_resource_only_link_and_quality_licensing (kind='QUALITY', grounded=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_resource_only_link_and_quality_licensing (kind='QUALITY', grounded=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_visible_endpoint_acts_do_not_replace_required_relation_proof (fault='complete')",
+      "FAIL",
+      "AssertionError: False != True : SNAPSHOT_BINDING_MISSING"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_visible_endpoint_acts_do_not_replace_required_relation_proof (fault='copy')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_visible_endpoint_acts_do_not_replace_required_relation_proof (fault='foreign owner')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_visible_endpoint_acts_do_not_replace_required_relation_proof (fault='missing')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_visible_endpoint_acts_do_not_replace_required_relation_proof (fault='wrong cue omitted')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_visible_endpoint_acts_do_not_replace_required_relation_proof (fault='wrong cue')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_final_integrity.FinalEvidenceIntegrityTests.test_visible_endpoint_acts_do_not_replace_required_relation_proof (fault='wrong endpoint')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m06_reorder_keeps_selection_source_and_plan (owner_index=0, check='PQ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m06_reorder_keeps_selection_source_and_plan (owner_index=0, check='frozen symbolic paths')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m06_reorder_keeps_selection_source_and_plan (owner_index=0, check='selection and projection')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m06_reorder_keeps_selection_source_and_plan (owner_index=1, check='PQ')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m06_reorder_keeps_selection_source_and_plan (owner_index=1, check='frozen symbolic paths')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m06_reorder_keeps_selection_source_and_plan (owner_index=1, check='selection and projection')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies (construction='clause-quality', reverse=False, check='PA')",
+      "FAIL",
+      " : ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies (construction='clause-quality', reverse=False, check='alternatives')",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'COMPLETE', ())"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies (construction='clause-quality', reverse=True, check='PA')",
+      "FAIL",
+      " : ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies (construction='clause-quality', reverse=True, check='alternatives')",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'COMPLETE', ())"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies (construction='role-quality vs role-predicate', reverse=False, check='PA')",
+      "FAIL",
+      " : ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies (construction='role-quality vs role-predicate', reverse=False, check='alternatives')",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'COMPLETE', ())"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies (construction='role-quality vs role-predicate', reverse=True, check='PA')",
+      "FAIL",
+      " : ผมยังจับใจความไม่ได้ครับ ลองเล่าอีกแบบได้ไหมครับ?"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_m07_keeps_two_owned_readings_and_clarifies (construction='role-quality vs role-predicate', reverse=True, check='alternatives')",
+      "FAIL",
+      "+ ('AMBIGUOUS', 'COMPLETE', ())"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_rejects_equal_cross_owner_evidence_and_missing_owner (fault='equal cross-owner QUALITY and NEG')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_rejects_equal_cross_owner_evidence_and_missing_owner (fault='missing selected owner')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n05_rejects_equal_cross_owner_evidence_and_missing_owner (fault='missing typed assessment projection')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_partial_evidence_stays_inside_its_clause (unknown_scope='independent fragment')",
+      "FAIL",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_partial_evidence_stays_inside_its_clause (unknown_scope='overlaps assessment')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_rejects_cross_clause_sources (fault='Act from another clause')",
+      "FAIL",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_rejects_cross_clause_sources (fault='Relation endpoint in unrelated clause')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_rejects_cross_clause_sources (fault='cross-clause negation')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_rejects_cross_clause_sources (fault='cross-clause quality')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_n06_rejects_cross_clause_sources (fault='owned Relation skips the intervening clause')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_t10_preserves_owned_pq_and_frozen_basis (check='PQ')",
+      "FAIL",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_r36_s2_phase1.CandidateOwnershipTests.test_s2_t10_preserves_owned_pq_and_frozen_basis (check='frozen symbolic paths')",
+      "FAIL",
+      "AssertionError: {'assessment.evidence_refs.quality', 'frame.polarity', 'owner.acts', 'assessment.evidence_refs.negation', 'assessment.evidence_refs.subject', 'assessment.attachment'} not less than or equal to set() : actual Plan.basis: ()"
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='edge beyond final offset')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='edge ends inside protected token')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='empty bucket')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='invalid alternate edge')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='missing start')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='missing successor')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='wrong bucket type')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.LatticeCoverageTests.test_graph_invalid_adjacency_is_rejected (fault='wrong edge start')",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_fgi_p01_foreign_registration_cannot_veto_valid_projection (valid_index=0)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_fgi_p01_foreign_registration_cannot_veto_valid_projection (valid_index=1)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='DESTINATION', fragment_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='DESTINATION', fragment_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='ORIGIN', fragment_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='ORIGIN', fragment_first=True)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='THEME', fragment_first=False)",
+      "PASS",
+      ""
+    ],
+    [
+      "subtest",
+      "tests.test_thai_pilot_snapshot_graph_repair.SnapshotSelectionTests.test_p0_c14_and_a08_use_the_issued_owner_and_reject_mutations (role='THEME', fragment_first=True)",
+      "PASS",
+      ""
+    ]
+  ]
+}

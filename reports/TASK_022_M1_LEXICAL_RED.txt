@@ -1,0 +1,104 @@
+.E.EEEEFFFFFF
+======================================================================
+ERROR: test_licensed_preference_improves_actual_response (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_licensed_preference_improves_actual_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 69, in test_licensed_preference_improves_actual_response
+    frame, = turn.analysis.frames
+    ^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_transfer_across_animals_and_equivalent_senses (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_transfer_across_animals_and_equivalent_senses) (word='กระต่าย')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 85, in test_transfer_across_animals_and_equivalent_senses
+    frame, = turn.analysis.frames
+    ^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_transfer_across_animals_and_equivalent_senses (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_transfer_across_animals_and_equivalent_senses) (word='แมว')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 85, in test_transfer_across_animals_and_equivalent_senses
+    frame, = turn.analysis.frames
+    ^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_transfer_across_animals_and_equivalent_senses (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_transfer_across_animals_and_equivalent_senses) (word='เต่า')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 85, in test_transfer_across_animals_and_equivalent_senses
+    frame, = turn.analysis.frames
+    ^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_transfer_across_animals_and_equivalent_senses (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_transfer_across_animals_and_equivalent_senses) (word='ปลาวาฬ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 85, in test_transfer_across_animals_and_equivalent_senses
+    frame, = turn.analysis.frames
+    ^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+FAIL: test_whole_resource_spans_reach_grammar_with_competing_exact_paths (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_whole_resource_spans_reach_grammar_with_competing_exact_paths) (raw='หมา')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 57, in test_whole_resource_spans_reach_grammar_with_competing_exact_paths
+    self.assertIn("LEXICAL_EVIDENCE", {step.stage for step in result.recovery})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'LEXICAL_EVIDENCE' not found in {'ORTHOGRAPHY', 'EXACT', 'GRAPH'}
+
+======================================================================
+FAIL: test_whole_resource_spans_reach_grammar_with_competing_exact_paths (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_whole_resource_spans_reach_grammar_with_competing_exact_paths) (raw='หมาผม')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 57, in test_whole_resource_spans_reach_grammar_with_competing_exact_paths
+    self.assertIn("LEXICAL_EVIDENCE", {step.stage for step in result.recovery})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'LEXICAL_EVIDENCE' not found in {'ORTHOGRAPHY', 'EXACT', 'GRAPH'}
+
+======================================================================
+FAIL: test_whole_resource_spans_reach_grammar_with_competing_exact_paths (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_whole_resource_spans_reach_grammar_with_competing_exact_paths) (raw='พาหมา')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 57, in test_whole_resource_spans_reach_grammar_with_competing_exact_paths
+    self.assertIn("LEXICAL_EVIDENCE", {step.stage for step in result.recovery})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'LEXICAL_EVIDENCE' not found in {'ORTHOGRAPHY', 'EXACT', 'GRAPH'}
+
+======================================================================
+FAIL: test_whole_resource_spans_reach_grammar_with_competing_exact_paths (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_whole_resource_spans_reach_grammar_with_competing_exact_paths) (raw='โรงเรียน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 57, in test_whole_resource_spans_reach_grammar_with_competing_exact_paths
+    self.assertIn("LEXICAL_EVIDENCE", {step.stage for step in result.recovery})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'LEXICAL_EVIDENCE' not found in {'ORTHOGRAPHY', 'EXACT', 'GRAPH'}
+
+======================================================================
+FAIL: test_whole_resource_spans_reach_grammar_with_competing_exact_paths (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_whole_resource_spans_reach_grammar_with_competing_exact_paths) (raw='ห้าง')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 57, in test_whole_resource_spans_reach_grammar_with_competing_exact_paths
+    self.assertIn("LEXICAL_EVIDENCE", {step.stage for step in result.recovery})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'LEXICAL_EVIDENCE' not found in {'ORTHOGRAPHY', 'EXACT', 'GRAPH'}
+
+======================================================================
+FAIL: test_whole_resource_spans_reach_grammar_with_competing_exact_paths (tests.test_task_022_lexical_evidence.LexicalEvidenceTests.test_whole_resource_spans_reach_grammar_with_competing_exact_paths) (raw='ขนมหวาน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_lexical_evidence.py", line 57, in test_whole_resource_spans_reach_grammar_with_competing_exact_paths
+    self.assertIn("LEXICAL_EVIDENCE", {step.stage for step in result.recovery})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'LEXICAL_EVIDENCE' not found in {'ORTHOGRAPHY', 'EXACT', 'GRAPH'}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.738s
+
+FAILED (failures=6, errors=5)

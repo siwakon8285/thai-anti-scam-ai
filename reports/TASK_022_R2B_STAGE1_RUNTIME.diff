@@ -1,0 +1,173 @@
+--- a/experiments/thai_pilot/experimental_context.py
++++ b/experiments/thai_pilot/experimental_context.py
+@@ -332,7 +332,14 @@
+         topic_binding = None
+         marker, origin = _published_pending(live, projected)
+         if initial.status != "ABSTAIN":
+-            reading = language.read(initial, knowledge, key, _analyze_request)
++            active = _active_project(state)
++            subject = None
++            if active is not None:
++                focus_turn = state.focus.turn
++                if (focus_turn.session_id, focus_turn.generation, focus_turn.attempt + 1) == (
++                        key.session_id, key.generation, key.attempt):
++                    subject = active.subject
++            reading = language.read(initial, knowledge, key, _analyze_request, project_subject=subject)
+             if reading is None:
+                 reading = language.from_pending(marker, initial.view, knowledge, key)
+                 if (reading is not None and reading.predicate in memory.PROJECT_SLOTS
+--- a/experiments/thai_pilot/memory_language.py
++++ b/experiments/thai_pilot/memory_language.py
+@@ -1,6 +1,6 @@
+ """Bounded Thai memory constructions and the Pilot's evidence-bearing admission."""
+ 
+-from dataclasses import dataclass, field
++from dataclasses import dataclass, field, replace
+ from hashlib import sha256
+ import re
+ 
+@@ -48,9 +48,28 @@
+     ("SET", None, rf"(?:{_SELF}\s*)?{_SLOT}\s*คือ\s*{_DETAIL}"),
+     ("CORRECT", None, rf"(?:{_SELF}\s*)?(?P<cue>เปลี่ยน|แก้)\s*{_SLOT}\s*เป็น\s*{_DETAIL}"),
+     ("SET", "METHOD", rf"(?:{_SELF}\s*)?(?P<cue>ใช้)\s*(?P<detail>[a-zA-Z0-9ก-๙]+(?:\s+\d+)?)"),
+-    ("SET", "INTENT", rf"(?:{_SELF}\s*)?(?P<cue>อยากให้)\s*(?:มัน\s*)?(?P<detail>[ก-๙a-zA-Z0-9 ]{{1,80}}?)(?:\s*ด้วย)?"),
+     ("SET", "OPINION", rf"(?:{_SELF}\s*)?(?P<cue>คิดว่า)\s*{_DETAIL}"),
+ ))
++_PROJECT_DESIRE = re.compile(
++    rf"(?:{_SELF}\s*)?(?P<cue>อยากให้)\s*(?:(?P<project_ref>มัน|{_PROJECT_KIND}\s*นี้)\s*)?"
++    r"(?P<detail>[ก-๙a-zA-Z0-9 ]{1,80}?)(?:\s*ด้วย)?"
++)
++# Project sublanguage. Each construction licenses the role of the project
++# from its operands. An arbitrary clause following the desire cue has no license.
++_PROJECT_OPERATIONS = r"ติดตั้ง|เปิดใช้|ใช้งาน|เข้าถึง|ทดสอบ"
++_PROJECT_CHANGE = r"พัฒนา|ปรับปรุง|แก้ไข|ทดสอบ|เผยแพร่"
++_PROJECT_EASE = r"ง่าย|สะดวก"
++_PROJECT_DESIRE_PAYLOADS = (
++    ("PROJECT_OPERATION", "REFERENCE", (),
++     re.compile(rf"(?P<operation>{_PROJECT_OPERATIONS})\s*(?P<quality>{_PROJECT_EASE})")),
++    ("TEAM_HANDOFF", "IMPLICIT", (),
++     re.compile(rf"(?P<team>ทีมงาน|ทีม|ผู้ดูแล)\s*(?P<transfer>เอา\s*ไป)\s*"
++                rf"(?P<operation>{_PROJECT_CHANGE})\s*(?P<continuation>ต่อ)")),
++    ("SITE_FEATURE", None, ("สวน", "สนาม", "อาคาร", "พื้นที่"),
++     re.compile(r"(?P<existential>มี)\s*(?P<feature>ทางเดิน|ทางเข้า|ทางออก|ทางลาด|ที่นั่ง)")),
++    ("VOLUME_LOOKUP", None, ("ห้องสมุด", "คลังหนังสือ", "ชั้นหนังสือ"),
++     re.compile(rf"(?P<operation>หา|ค้น)\s*(?P<volume>เล่ม)\s*(?P<quality>{_PROJECT_EASE})")),
++)
+ _DETAIL_QUESTION_OR_CHOICE = re.compile(r"หรือ|\sแต่\s|(?:ไหม|มั้ย|อะไร|ใคร|ที่ไหน|เมื่อไหร่)(?:นะ|ดี)?$")
+ _METHOD_WITHOUT_OBJECT = frozenset(("ได้", "ไม่ได้", "อยู่", "ได้แล้ว", "ไปแล้ว", "อันนั้น", "มัน", "ตัวเดิม"))
+ _FUTURE_EVENT = re.compile(r"^(?:จะ|กำลังจะ|ตั้งใจจะ|พรุ่งนี้|วันหน้า)")
+@@ -284,7 +303,33 @@
+     return "ACTIVE"
+ 
+ 
+-def _project_continuation(view, knowledge, key):
++def _project_desire(view, knowledge, key, project_subject):
++    if project_subject is None or not (match := _PROJECT_DESIRE.fullmatch(view.nfc)):
++        return None
++    start = match.start("detail")
++    explicit = match["project_ref"] is not None
++    for construction, reference, subjects, pattern in _PROJECT_DESIRE_PAYLOADS:
++        if (reference == "REFERENCE" and not explicit or reference == "IMPLICIT" and explicit
++                or subjects and not project_subject.startswith(subjects)):
++            continue
++        payload = pattern.fullmatch(match["detail"].rstrip())
++        if payload is None:
++            continue
++        reading = _project_command(view, knowledge, key, match, "SET", "INTENT",
++                                   contextual=True, reference="ACTIVE")
++        if reading is None or reading.source is None:
++            return None
++        operands = tuple(view.span(start + a, start + b) for a, b in
++                         (payload.span(role) for role in payload.groupdict()))
++        if any(part.raw_span is None for part in operands):
++            return None
++        source = replace(reading.source, construction=f"{reading.source.construction}_{construction}",
++                         spans=tuple(dict.fromkeys((*reading.source.spans, *operands))))
++        return replace(reading, source=source)
++    return None
++
++
++def _project_continuation(view, knowledge, key, project_subject):
+     text = view.nfc
+     if match := _PROJECT_INTRO.fullmatch(text):
+         return _project_command(view, knowledge, key, match, "SET", "PROJECT", contextual=True)
+@@ -304,10 +349,10 @@
+             predicate = default or _PROJECT_SLOTS[match["slot"]]
+             return _project_command(view, knowledge, key, match, op, predicate, contextual=True,
+                                     reference="ACTIVE")
+-    return None
+-
+-
+-def _semantic_reading(analysis, knowledge, key, analyze):
++    return _project_desire(view, knowledge, key, project_subject)
++
++
++def _semantic_reading(analysis, knowledge, key, analyze, project_subject):
+     view = analysis.view
+     raw = view.nfc
+     if match := _PROJECT_RETURN.fullmatch(raw):
+@@ -338,17 +383,18 @@
+                                    selector=(("concept", frame.concept), ("temporal_label", anchor)))
+     if match := _REMEMBER.fullmatch(raw):
+         return _frame_write(analysis, knowledge, key, match, analyze)
+-    return _project_continuation(view, knowledge, key)
+-
+-
+-def read(analysis, knowledge, key, analyze):
++    return _project_continuation(view, knowledge, key, project_subject)
++
++
++def read(analysis, knowledge, key, analyze, *, project_subject=None):
+     if analysis.status == "ABSTAIN" or len(analysis.view.nfc) > _MAX_CLAIM_LENGTH:
+         return None
+     for op, predicate, pattern in _PATTERNS:
+         if match := pattern.fullmatch(analysis.view.nfc):
+             reading = _counted_reading(analysis, knowledge, key, op, predicate, match)
+             return reading if reading.reason != "UNRESOLVED_ENTITY" else None
+-    return _semantic_reading(analysis, knowledge, key, analyze)
++    subject = project_subject if analysis.status in ("SUPPORTED", "UNSUPPORTED") else None
++    return _semantic_reading(analysis, knowledge, key, analyze, subject)
+ 
+ 
+ def pending_tag(reading):
+--- a/scripts/experiments/owner_human_evaluation_r2.py
++++ b/scripts/experiments/owner_human_evaluation_r2.py
+@@ -249,14 +249,27 @@
+                 row["INPUT_TRACE"].update(pilot_raw=turn.analysis.view.raw, pilot_nfc=turn.analysis.view.nfc,
+                                           normalized=turn.analysis.view.nfc)
+             self._state = turn.state
++            reading = turn.memory_proposal
++            memory_reading = EMPTY
++            if reading is not None:
++                source = reading.source
++                memory_reading = {
++                    **fields_of(reading, "op", "predicate", "reference", "label"),
++                    "payload": fields_of(reading.value, "label", "modality"),
++                    "construction": _value(source.construction if source else None),
++                    "antecedent": _value(source.antecedent.turn_id if source and source.antecedent else None),
++                    "raw_spans": tuple(piece.raw_span for piece in source.spans) if source else (),
++                }
+             row.update(PLAN=turn.strategy, RESPONSE=_value(turn.text), CONTEXT=_value(turn.context_origin),
+                        PUBLICATION=turn.publication, DELIVERED=_value(sink.getvalue()),
+                        DIALOGUE_LINK=fields_of(turn.dialogue_link, "kind", "source_turn", "interpretation",
+                                                "source_spans", "answer_spans", "source_rules", "answer_rules",
+                                                "question_id"),
+                        PENDING=fields_of(turn.state.conversation.dialogue.pending, "id", "shape", "predicate"),
+-                       MEMORY={"op": EMPTY if turn.memory_proposal is None else turn.memory_proposal.op,
+-                               "status": turn.memory_status, "validation": turn.memory_validation},
++                       MEMORY={"op": EMPTY if reading is None else reading.op,
++                               "status": turn.memory_status, "validation": turn.memory_validation,
++                               "reading": memory_reading,
++                               "write_proposal": "PREPARED" if turn.memory_validation == "WRITE" else EMPTY},
+                        RESOLVED_FRAMES=_pilot_frames(turn.resolved_frames))
+             if turn.memory_plan is not None:
+                 row["MEMORY"]["basis"] = turn.memory_plan.basis
+@@ -271,6 +284,8 @@
+                 "published_strategy": turn.strategy,
+                 "response_provenance": turn.response_provenance,
+                 "pilot_plan": plan_trace,
++                "memory_plan": EMPTY if turn.memory_plan is None else
++                               fields_of(turn.memory_plan, "strategy", "goal", "basis", "answer_availability"),
+             }
+             return
+ 

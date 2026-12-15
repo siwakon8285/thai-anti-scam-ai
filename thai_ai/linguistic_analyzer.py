@@ -237,23 +237,27 @@ def _summarize(segments, candidates):
 
 def analyze(text: str, *, context: AnalysisContext | None = None) -> Analysis:
     """Analyze one turn using an optional immutable discourse snapshot."""
-    normalized = normalize_text(text)
+    return _analyze_normalized(normalize_text(text), context, _collect_candidates)
+
+
+def _analyze_normalized(normalized, context, collect, *, resource_id=_RESOURCE):
+    text = normalized.raw_text
     validate_context(context)
     stamp = None if context is None else context.stamp
     kind = normalized.kind.upper()
     if kind != "CONTENT":
         issue = Issue("EMPTY_INPUT" if kind == "EMPTY" else "FORMAT_ONLY")
-        return Analysis(_RESOURCE, kind, "NO_ANALYSIS", (), (), (), (issue,), stamp)
+        return Analysis(resource_id, kind, "NO_ANALYSIS", (), (), (), (issue,), stamp)
     try:
         stripped = text.strip()
         offset = len(text) - len(text.lstrip()) if normalized.matching_text == stripped else None
         view = TextView(text, normalized.matching_text, offset)
-        segments, proposed = _collect_candidates(view, context)
+        segments, proposed = collect(view, context)
         by_id = _check_segments(segments, view)
         if len({item.id for item in proposed}) != len(proposed):
             raise ValueError("duplicate_candidate")
         candidates = _arbitrate(proposed, by_id, view, context)
         status, selected, issues = _summarize(segments, candidates)
-        return Analysis(_RESOURCE, kind, status, segments, candidates, selected, issues, stamp)
+        return Analysis(resource_id, kind, status, segments, candidates, selected, issues, stamp)
     except Exception:
         raise AnalysisProcessingError("linguistic_analysis_failed") from None

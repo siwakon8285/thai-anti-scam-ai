@@ -1,0 +1,221 @@
+test_activity_keeps_theme_and_location_separate (tests.test_task_022_m3_everyday.EverydayConversationTests.test_activity_keeps_theme_and_location_separate) ... FAIL
+test_attachment_cannot_be_relabelled_after_grammar (tests.test_task_022_m3_everyday.EverydayConversationTests.test_attachment_cannot_be_relabelled_after_grammar) ... ERROR
+test_negation_order_and_uncertainty (tests.test_task_022_m3_everyday.EverydayConversationTests.test_negation_order_and_uncertainty) ... 
+  test_negation_order_and_uncertainty (tests.test_task_022_m3_everyday.EverydayConversationTests.test_negation_order_and_uncertainty) (text='ผมไม่อยากไปเที่ยวทะเลกับเพื่อน') ... FAIL
+  test_negation_order_and_uncertainty (tests.test_task_022_m3_everyday.EverydayConversationTests.test_negation_order_and_uncertainty) (text='ผมอยากไม่ไปเที่ยวทะเลกับเพื่อน') ... FAIL
+  test_negation_order_and_uncertainty (tests.test_task_022_m3_everyday.EverydayConversationTests.test_negation_order_and_uncertainty) (text='พรุ่งนี้ผมอาจไปเที่ยวตลาดกับเพื่อน') ... FAIL
+test_order_and_register_contrasts (tests.test_task_022_m3_everyday.EverydayConversationTests.test_order_and_register_contrasts) ... 
+  test_order_and_register_contrasts (tests.test_task_022_m3_everyday.EverydayConversationTests.test_order_and_register_contrasts) (text='พรุ่งนี้ฉันจะไปเดินเล่นที่สวนกับแม่') ... FAIL
+  test_order_and_register_contrasts (tests.test_task_022_m3_everyday.EverydayConversationTests.test_order_and_register_contrasts) (text='ฉันพรุ่งนี้จะไปเดินเล่นกับแม่ที่สวน') ... FAIL
+test_order_and_register_contrasts (tests.test_task_022_m3_everyday.EverydayConversationTests.test_order_and_register_contrasts) ... FAIL
+test_past_third_party_and_question_do_not_trigger_well_wish (tests.test_task_022_m3_everyday.EverydayConversationTests.test_past_third_party_and_question_do_not_trigger_well_wish) ... FAIL
+test_preference_and_feelings_keep_distinct_goals (tests.test_task_022_m3_everyday.EverydayConversationTests.test_preference_and_feelings_keep_distinct_goals) ... FAIL
+test_published_clarification_does_not_supply_event_roles (tests.test_task_022_m3_everyday.EverydayConversationTests.test_published_clarification_does_not_supply_event_roles) ... FAIL
+test_resource_only_transfer (tests.test_task_022_m3_everyday.EverydayConversationTests.test_resource_only_transfer) ... ERROR
+test_speaker_desire_composes_destination_and_companion (tests.test_task_022_m3_everyday.EverydayConversationTests.test_speaker_desire_composes_destination_and_companion) ... FAIL
+test_unknown_place_and_role_question (tests.test_task_022_m3_everyday.EverydayConversationTests.test_unknown_place_and_role_question) ... FAIL
+
+======================================================================
+ERROR: test_attachment_cannot_be_relabelled_after_grammar (tests.test_task_022_m3_everyday.EverydayConversationTests.test_attachment_cannot_be_relabelled_after_grammar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 136, in test_attachment_cannot_be_relabelled_after_grammar
+    candidate = analysis.candidates[analysis.selected_indices[0]]
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: tuple index out of range
+
+======================================================================
+ERROR: test_resource_only_transfer (tests.test_task_022_m3_everyday.EverydayConversationTests.test_resource_only_transfer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 114, in test_resource_only_transfer
+    from experiments.thai_pilot.knowledge_r17 import everyday_knowledge
+ImportError: cannot import name 'everyday_knowledge' from 'experiments.thai_pilot.knowledge_r17' (/Users/siwakornbundi/Project/thai-anti-scam-ai/experiments/thai_pilot/knowledge_r17.py)
+
+======================================================================
+FAIL: test_activity_keeps_theme_and_location_separate (tests.test_task_022_m3_everyday.EverydayConversationTests.test_activity_keeps_theme_and_location_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 51, in test_activity_keeps_theme_and_location_separate
+    turn = self.check_event("ผมอ่านหนังสือที่บ้านกับเพื่อน", "READ", "SPEAKER", None, "ASSERTED",
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            {"LOCATION": "บ้าน", "COMPANION": "เพื่อน"}, "RESPOND_TO_SHARING")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 21, in check_event
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_negation_order_and_uncertainty (tests.test_task_022_m3_everyday.EverydayConversationTests.test_negation_order_and_uncertainty) (text='ผมไม่อยากไปเที่ยวทะเลกับเพื่อน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 64, in test_negation_order_and_uncertainty
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_negation_order_and_uncertainty (tests.test_task_022_m3_everyday.EverydayConversationTests.test_negation_order_and_uncertainty) (text='ผมอยากไม่ไปเที่ยวทะเลกับเพื่อน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 64, in test_negation_order_and_uncertainty
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_negation_order_and_uncertainty (tests.test_task_022_m3_everyday.EverydayConversationTests.test_negation_order_and_uncertainty) (text='พรุ่งนี้ผมอาจไปเที่ยวตลาดกับเพื่อน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 64, in test_negation_order_and_uncertainty
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_order_and_register_contrasts (tests.test_task_022_m3_everyday.EverydayConversationTests.test_order_and_register_contrasts) (text='พรุ่งนี้ฉันจะไปเดินเล่นที่สวนกับแม่')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 45, in test_order_and_register_contrasts
+    self.check_event(text, "WALK", "SPEAKER", "FUTURE", "INTENDED",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"LOCATION": "สวน", "COMPANION": "แม่"}, "WELL_WISH")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 21, in check_event
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_order_and_register_contrasts (tests.test_task_022_m3_everyday.EverydayConversationTests.test_order_and_register_contrasts) (text='ฉันพรุ่งนี้จะไปเดินเล่นกับแม่ที่สวน')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 45, in test_order_and_register_contrasts
+    self.check_event(text, "WALK", "SPEAKER", "FUTURE", "INTENDED",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"LOCATION": "สวน", "COMPANION": "แม่"}, "WELL_WISH")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 21, in check_event
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_order_and_register_contrasts (tests.test_task_022_m3_everyday.EverydayConversationTests.test_order_and_register_contrasts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 47, in test_order_and_register_contrasts
+    self.check_event("พรุ่งนี้จะไปเที่ยวภูเขากับพี่คับ", "OUTING", None, "FUTURE", "INTENDED",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"DESTINATION": "ภูเขา", "COMPANION": "พี่"}, "WELL_WISH")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 21, in check_event
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_past_third_party_and_question_do_not_trigger_well_wish (tests.test_task_022_m3_everyday.EverydayConversationTests.test_past_third_party_and_question_do_not_trigger_well_wish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 70, in test_past_third_party_and_question_do_not_trigger_well_wish
+    self.check_event("เมื่อวานไปเที่ยวตลาดกับพี่", "OUTING", None, "PAST", "ASSERTED",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"DESTINATION": "ตลาด", "COMPANION": "พี่"}, "RESPOND_TO_SHARING")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 21, in check_event
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_preference_and_feelings_keep_distinct_goals (tests.test_task_022_m3_everyday.EverydayConversationTests.test_preference_and_feelings_keep_distinct_goals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 91, in test_preference_and_feelings_keep_distinct_goals
+    self.assertEqual(turn.strategy, "ACKNOWLEDGE_PREFERENCE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'ACKNOWLEDGE_PREFERENCE'
+- UNSUPPORTED
++ ACKNOWLEDGE_PREFERENCE
+
+
+======================================================================
+FAIL: test_published_clarification_does_not_supply_event_roles (tests.test_task_022_m3_everyday.EverydayConversationTests.test_published_clarification_does_not_supply_event_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 105, in test_published_clarification_does_not_supply_event_roles
+    self.assertEqual(shifted.strategy, "WELL_WISH")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'WELL_WISH'
+- UNSUPPORTED
++ WELL_WISH
+
+
+======================================================================
+FAIL: test_speaker_desire_composes_destination_and_companion (tests.test_task_022_m3_everyday.EverydayConversationTests.test_speaker_desire_composes_destination_and_companion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 36, in test_speaker_desire_composes_destination_and_companion
+    turn = self.check_event("วันนี้ผมอยากไปเที่ยวทะเลกับเพื่อน", "OUTING", "SPEAKER", "PRESENT", "DESIRED",
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            {"DESTINATION": "ทะเล", "COMPANION": "เพื่อน"}, "WELL_WISH")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 21, in check_event
+    self.assertEqual(turn.analysis.status, "SUPPORTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'SUPPORTED'
+- UNSUPPORTED
+? --
++ SUPPORTED
+
+
+======================================================================
+FAIL: test_unknown_place_and_role_question (tests.test_task_022_m3_everyday.EverydayConversationTests.test_unknown_place_and_role_question)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 86, in test_unknown_place_and_role_question
+    self.assertEqual(turn.strategy, "CLARIFY_EVENT_ROLE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'CLARIFY_EVENT_ROLE'
+- UNSUPPORTED
++ CLARIFY_EVENT_ROLE
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.707s
+
+FAILED (failures=12, errors=2)

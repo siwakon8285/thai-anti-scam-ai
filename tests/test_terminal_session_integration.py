@@ -88,7 +88,7 @@ class TerminalSessionIntegrationTests(unittest.TestCase):
             reset_spy = spy_api("reset_session", RESET, reset)
             stack.enter_context(redirect_stdout(output))
             stack.enter_context(redirect_stderr(output))
-            status = run_chat.chat(prompt, display, feedback_directory=self.reports, recent=recent)
+            status = run_chat.chat(prompt, display, feedback_directory=self.reports, recent=recent, contextual=False)
         return status, output.getvalue(), turn_spy.call_args_list, reset_spy.call_args_list
 
     def check_requests(self, calls, inputs, versions):

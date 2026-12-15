@@ -1,0 +1,32 @@
+test_decline_is_local_and_distinct_from_close (tests.test_task_022_m3_everyday.EverydayConversationTests.test_decline_is_local_and_distinct_from_close) ... 
+  test_decline_is_local_and_distinct_from_close (tests.test_task_022_m3_everyday.EverydayConversationTests.test_decline_is_local_and_distinct_from_close) (text='ไม่เอาครับ') ... FAIL
+  test_decline_is_local_and_distinct_from_close (tests.test_task_022_m3_everyday.EverydayConversationTests.test_decline_is_local_and_distinct_from_close) (text='ขอผ่านคับ') ... FAIL
+
+======================================================================
+FAIL: test_decline_is_local_and_distinct_from_close (tests.test_task_022_m3_everyday.EverydayConversationTests.test_decline_is_local_and_distinct_from_close) (text='ไม่เอาครับ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 116, in test_decline_is_local_and_distinct_from_close
+    self.assertEqual(turn.strategy, "ACKNOWLEDGE_DECLINE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'ACKNOWLEDGE_DECLINE'
+- UNSUPPORTED
++ ACKNOWLEDGE_DECLINE
+
+
+======================================================================
+FAIL: test_decline_is_local_and_distinct_from_close (tests.test_task_022_m3_everyday.EverydayConversationTests.test_decline_is_local_and_distinct_from_close) (text='ขอผ่านคับ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/siwakornbundi/Project/thai-anti-scam-ai/tests/test_task_022_m3_everyday.py", line 116, in test_decline_is_local_and_distinct_from_close
+    self.assertEqual(turn.strategy, "ACKNOWLEDGE_DECLINE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNSUPPORTED' != 'ACKNOWLEDGE_DECLINE'
+- UNSUPPORTED
++ ACKNOWLEDGE_DECLINE
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.664s
+
+FAILED (failures=2)

@@ -1,0 +1,21 @@
+{"type":"manifest","schema":"thai-lexical-kb.1","version":"project.r30"}
+{"type":"source","id":"R30_PROJECT_RESOURCE","version":"R30","license":"Project-authored; project terms","origin":"Thai cardinal place values, toponym contrast and READ complement","review":"PROJECT_REVIEWED"}
+{"type":"lexeme","id":"r30.hundred","canonical":"ร้อย","kind":"CARDINAL_WORD","source":"R30_PROJECT_RESOURCE"}
+{"type":"sense","id":"r30.hundred.sense","lexeme":"r30.hundred","status":"GROUNDED","concept":"100"}
+{"type":"form","surface":"ร้อย","sense":"r30.hundred.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"r30.thousand","canonical":"พัน","kind":"CARDINAL_WORD","source":"R30_PROJECT_RESOURCE"}
+{"type":"sense","id":"r30.thousand.sense","lexeme":"r30.thousand","status":"GROUNDED","concept":"1000"}
+{"type":"form","surface":"พัน","sense":"r30.thousand.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"r30.ten_thousand","canonical":"หมื่น","kind":"CARDINAL_WORD","source":"R30_PROJECT_RESOURCE"}
+{"type":"sense","id":"r30.ten_thousand.sense","lexeme":"r30.ten_thousand","status":"GROUNDED","concept":"10000"}
+{"type":"form","surface":"หมื่น","sense":"r30.ten_thousand.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"r30.hundred_thousand","canonical":"แสน","kind":"CARDINAL_WORD","source":"R30_PROJECT_RESOURCE"}
+{"type":"sense","id":"r30.hundred_thousand.sense","lexeme":"r30.hundred_thousand","status":"GROUNDED","concept":"100000"}
+{"type":"form","surface":"แสน","sense":"r30.hundred_thousand.sense","register":"UNMARKED"}
+{"type":"lexeme","id":"r30.million","canonical":"ล้าน","kind":"CARDINAL_WORD","source":"R30_PROJECT_RESOURCE"}
+{"type":"sense","id":"r30.million.sense","lexeme":"r30.million","status":"GROUNDED","concept":"1000000"}
+{"type":"form","surface":"ล้าน","sense":"r30.million.sense","register":"UNMARKED"}
+{"type":"complement","predicate":"READ","theme":"สมุด","result":"READ"}
+{"type":"lexeme","id":"r30.roi_et","canonical":"ร้อยเอ็ด","kind":"TOPONYM","source":"R30_PROJECT_RESOURCE"}
+{"type":"sense","id":"r30.roi_et.sense","lexeme":"r30.roi_et","status":"GROUNDED","concept":"ร้อยเอ็ด"}
+{"type":"form","surface":"ร้อยเอ็ด","sense":"r30.roi_et.sense","register":"UNMARKED"}
